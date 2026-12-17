@@ -310,3 +310,91 @@ export const Sfx: React.FC<{ em: number; som: "tick" | "swoosh" | "subida" | "im
     </Sequence>
   );
 };
+
+// Título no retângulo azul com barra verde (design system Presságio): o retângulo desliza da
+// esquerda, a barra lima cresce de baixo para cima e o texto sobe. Obrigatório como título de
+// cada cena de conteúdo. `*palavra*` sai em dourado claro.
+export const TituloCaixa: React.FC<{
+  ini: number;
+  titulo: string;
+  sobre?: string; // sobretítulo em caixa alta (dourado)
+  tamanho?: number;
+  largura?: number | string; // padrão: ajusta ao texto
+  style?: React.CSSProperties;
+}> = ({ ini, titulo, sobre, tamanho = 72, largura, style }) => {
+  const f = useF();
+  const caixa = prog(f, ini, 20);
+  const barra = prog(f, ini + 8, 18);
+  const texto = prog(f, ini + 10, 18);
+  const partes = titulo.split(/(\*[^*]+\*)/).filter(Boolean);
+  return (
+    <div
+      style={{
+        position: "relative",
+        alignSelf: "flex-start",
+        width: largura,
+        maxWidth: "100%",
+        background: COR.navy,
+        borderRadius: 18,
+        border: `1.5px solid ${COR.vidroBorda}`,
+        boxShadow: "0 24px 50px rgba(2,6,20,0.5)",
+        padding: `${tamanho * 0.36}px ${tamanho * 0.6}px ${tamanho * 0.4}px ${tamanho * 0.6 + 14}px`,
+        overflow: "hidden",
+        translate: `${(1 - caixa) * -110}% 0px`,
+        opacity: Math.min(1, caixa * 2),
+        ...style,
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: 12,
+          background: COR.lima,
+          transformOrigin: "50% 100%",
+          scale: `1 ${barra}`,
+        }}
+      />
+      {sobre ? (
+        <div
+          style={{
+            fontFamily: FONTE_TEXTO,
+            fontWeight: 700,
+            fontSize: Math.max(18, tamanho * 0.3),
+            letterSpacing: Math.max(4, tamanho * 0.08),
+            textTransform: "uppercase",
+            color: COR.douradoClaro,
+            marginBottom: tamanho * 0.12,
+            opacity: texto,
+          }}
+        >
+          {sobre}
+        </div>
+      ) : null}
+      <div
+        style={{
+          fontFamily: FONTE_TITULO,
+          fontWeight: 800,
+          fontSize: tamanho,
+          lineHeight: 1.08,
+          letterSpacing: -tamanho * 0.02,
+          color: COR.tinta,
+          opacity: texto,
+          translate: `0px ${(1 - texto) * tamanho * 0.5}px`,
+        }}
+      >
+        {partes.map((parte, i) =>
+          parte.startsWith("*") ? (
+            <span key={i} style={{ color: COR.douradoClaro }}>
+              {parte.slice(1, -1)}
+            </span>
+          ) : (
+            <React.Fragment key={i}>{parte}</React.Fragment>
+          ),
+        )}
+      </div>
+    </div>
+  );
+};

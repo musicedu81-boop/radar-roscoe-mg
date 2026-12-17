@@ -36,6 +36,15 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      {/* A mesma pesquisa em 9:16: as cenas recompõem o layout pelo formato */}
+      <Composition
+        id="PesquisaPressagioVertical"
+        component={Pesquisa}
+        durationInFrames={DURACAO_PESQUISA}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };

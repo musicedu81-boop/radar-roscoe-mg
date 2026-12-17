@@ -4,495 +4,231 @@
  "cenas": [
   {
    "id": "capa",
-   "compassos": 10,
-   "fimNarracao": 528,
+   "compassos": 4,
+   "fimNarracao": 180,
    "frases": [
     {
-     "legenda": "Presságio 360. Por que pesquisar em 2027. Medir o governo, corrigir a rejeição e posicionar a reeleição.",
-     "inicio": 48,
-     "fim": 295
-    },
-    {
-     "legenda": "Em Timóteo, com o prefeito Capitão Vítor Prado. Quatro ondas, de janeiro de 2027 a janeiro de 2028.",
-     "inicio": 305,
-     "fim": 528
+     "legenda": "Por que pesquisar em 2027? Quatro ondas para medir o governo em Timóteo.",
+     "inicio": 30,
+     "fim": 180
     }
    ],
    "legendas": [
     {
-     "text": " Presságio",
-     "startMs": 1600,
-     "endMs": 2320,
-     "timestampMs": 1960,
-     "confidence": null
-    },
-    {
-     "text": " 360.",
-     "startMs": 2320,
-     "endMs": 3220,
-     "timestampMs": 2770,
-     "confidence": null
-    },
-    {
      "text": " Por",
-     "startMs": 3680,
-     "endMs": 3840,
-     "timestampMs": 3760,
+     "startMs": 1000,
+     "endMs": 1160,
+     "timestampMs": 1080,
      "confidence": null
     },
     {
      "text": " que",
-     "startMs": 3840,
-     "endMs": 4080,
-     "timestampMs": 3960,
+     "startMs": 1160,
+     "endMs": 1320,
+     "timestampMs": 1240,
      "confidence": null
     },
     {
      "text": " pesquisar",
-     "startMs": 4080,
-     "endMs": 4720,
-     "timestampMs": 4400,
+     "startMs": 1320,
+     "endMs": 1960,
+     "timestampMs": 1640,
      "confidence": null
     },
     {
      "text": " em",
-     "startMs": 4720,
-     "endMs": 4880,
-     "timestampMs": 4800,
+     "startMs": 1960,
+     "endMs": 2120,
+     "timestampMs": 2040,
      "confidence": null
     },
     {
-     "text": " 2027.",
-     "startMs": 4880,
-     "endMs": 5780,
-     "timestampMs": 5330,
-     "confidence": null
-    },
-    {
-     "text": " Medir",
-     "startMs": 5780,
-     "endMs": 6640,
-     "timestampMs": 6210,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 6640,
-     "endMs": 6800,
-     "timestampMs": 6720,
-     "confidence": null
-    },
-    {
-     "text": " governo,",
-     "startMs": 6800,
-     "endMs": 7280,
-     "timestampMs": 7040,
-     "confidence": null
-    },
-    {
-     "text": " corrigir",
-     "startMs": 7280,
-     "endMs": 7760,
-     "timestampMs": 7520,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 7760,
-     "endMs": 7840,
-     "timestampMs": 7800,
-     "confidence": null
-    },
-    {
-     "text": " rejeição",
-     "startMs": 7840,
-     "endMs": 8400,
-     "timestampMs": 8120,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 8400,
-     "endMs": 8560,
-     "timestampMs": 8480,
-     "confidence": null
-    },
-    {
-     "text": " posicionar",
-     "startMs": 8560,
-     "endMs": 9120,
-     "timestampMs": 8840,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 9120,
-     "endMs": 9200,
-     "timestampMs": 9160,
-     "confidence": null
-    },
-    {
-     "text": " reeleição.",
-     "startMs": 9200,
-     "endMs": 9824,
-     "timestampMs": 9512,
-     "confidence": null
-    },
-    {
-     "text": " Em",
-     "startMs": 10164,
-     "endMs": 10404,
-     "timestampMs": 10284,
-     "confidence": null
-    },
-    {
-     "text": " Timóteo,",
-     "startMs": 10404,
-     "endMs": 11044,
-     "timestampMs": 10724,
-     "confidence": null
-    },
-    {
-     "text": " com",
-     "startMs": 11044,
-     "endMs": 11124,
-     "timestampMs": 11084,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 11124,
-     "endMs": 11204,
-     "timestampMs": 11164,
-     "confidence": null
-    },
-    {
-     "text": " prefeito",
-     "startMs": 11204,
-     "endMs": 11684,
-     "timestampMs": 11444,
-     "confidence": null
-    },
-    {
-     "text": " Capitão",
-     "startMs": 11684,
-     "endMs": 12004,
-     "timestampMs": 11844,
-     "confidence": null
-    },
-    {
-     "text": " Vítor",
-     "startMs": 12004,
-     "endMs": 12324,
-     "timestampMs": 12164,
-     "confidence": null
-    },
-    {
-     "text": " Prado.",
-     "startMs": 12324,
-     "endMs": 12884,
-     "timestampMs": 12604,
+     "text": " 2027?",
+     "startMs": 2120,
+     "endMs": 3020,
+     "timestampMs": 2570,
      "confidence": null
     },
     {
      "text": " Quatro",
-     "startMs": 12884,
-     "endMs": 13204,
-     "timestampMs": 13044,
+     "startMs": 3320,
+     "endMs": 3720,
+     "timestampMs": 3520,
      "confidence": null
     },
     {
-     "text": " ondas,",
-     "startMs": 13204,
-     "endMs": 13604,
-     "timestampMs": 13404,
+     "text": " ondas",
+     "startMs": 3720,
+     "endMs": 4120,
+     "timestampMs": 3920,
      "confidence": null
     },
     {
-     "text": " de",
-     "startMs": 13604,
-     "endMs": 13764,
-     "timestampMs": 13684,
+     "text": " para",
+     "startMs": 4120,
+     "endMs": 4280,
+     "timestampMs": 4200,
      "confidence": null
     },
     {
-     "text": " janeiro",
-     "startMs": 13764,
-     "endMs": 14244,
-     "timestampMs": 14004,
+     "text": " medir",
+     "startMs": 4280,
+     "endMs": 4680,
+     "timestampMs": 4480,
      "confidence": null
     },
     {
-     "text": " de",
-     "startMs": 14244,
-     "endMs": 14404,
-     "timestampMs": 14324,
+     "text": " o",
+     "startMs": 4680,
+     "endMs": 4760,
+     "timestampMs": 4720,
      "confidence": null
     },
     {
-     "text": " 2027",
-     "startMs": 14404,
-     "endMs": 15304,
-     "timestampMs": 14854,
+     "text": " governo",
+     "startMs": 4760,
+     "endMs": 5080,
+     "timestampMs": 4920,
      "confidence": null
     },
     {
-     "text": " a",
-     "startMs": 15684,
-     "endMs": 15844,
-     "timestampMs": 15764,
+     "text": " em",
+     "startMs": 5080,
+     "endMs": 5240,
+     "timestampMs": 5160,
      "confidence": null
     },
     {
-     "text": " janeiro",
-     "startMs": 15844,
-     "endMs": 16324,
-     "timestampMs": 16084,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 16324,
-     "endMs": 16484,
-     "timestampMs": 16404,
-     "confidence": null
-    },
-    {
-     "text": " 2028.",
-     "startMs": 16484,
-     "endMs": 17384,
-     "timestampMs": 16934,
+     "text": " Timóteo.",
+     "startMs": 5240,
+     "endMs": 6000,
+     "timestampMs": 5620,
      "confidence": null
     }
    ]
   },
   {
    "id": "cenario",
-   "compassos": 6,
-   "fimNarracao": 297,
+   "compassos": 3,
+   "fimNarracao": 131,
    "frases": [
     {
-     "legenda": "Ponto de partida. Circula uma pesquisa que não é nossa, e não conhecemos o método. A rejeição é sentida, mas ninguém mediu. A primeira onda cria a nossa linha de base.",
+     "legenda": "A pesquisa que circula não é nossa. A Onda 1 cria a nossa linha de base.",
      "inicio": 10,
-     "fim": 297
+     "fim": 131
     }
    ],
    "legendas": [
     {
-     "text": " Ponto",
-     "startMs": 430,
-     "endMs": 750,
-     "timestampMs": 590,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 750,
-     "endMs": 910,
-     "timestampMs": 830,
-     "confidence": null
-    },
-    {
-     "text": " partida.",
-     "startMs": 910,
-     "endMs": 1630,
-     "timestampMs": 1270,
-     "confidence": null
-    },
-    {
-     "text": " Circula",
-     "startMs": 1630,
-     "endMs": 2190,
-     "timestampMs": 1910,
-     "confidence": null
-    },
-    {
-     "text": " uma",
-     "startMs": 2190,
-     "endMs": 2350,
-     "timestampMs": 2270,
+     "text": " A",
+     "startMs": 350,
+     "endMs": 510,
+     "timestampMs": 430,
      "confidence": null
     },
     {
      "text": " pesquisa",
-     "startMs": 2350,
-     "endMs": 2750,
-     "timestampMs": 2550,
+     "startMs": 510,
+     "endMs": 910,
+     "timestampMs": 710,
      "confidence": null
     },
     {
      "text": " que",
+     "startMs": 910,
+     "endMs": 1070,
+     "timestampMs": 990,
+     "confidence": null
+    },
+    {
+     "text": " circula",
+     "startMs": 1070,
+     "endMs": 1550,
+     "timestampMs": 1310,
+     "confidence": null
+    },
+    {
+     "text": " não",
+     "startMs": 1550,
+     "endMs": 1710,
+     "timestampMs": 1630,
+     "confidence": null
+    },
+    {
+     "text": " é",
+     "startMs": 1710,
+     "endMs": 1870,
+     "timestampMs": 1790,
+     "confidence": null
+    },
+    {
+     "text": " nossa.",
+     "startMs": 1870,
+     "endMs": 2270,
+     "timestampMs": 2070,
+     "confidence": null
+    },
+    {
+     "text": " A",
+     "startMs": 2270,
+     "endMs": 2430,
+     "timestampMs": 2350,
+     "confidence": null
+    },
+    {
+     "text": " Onda",
+     "startMs": 2430,
+     "endMs": 2750,
+     "timestampMs": 2590,
+     "confidence": null
+    },
+    {
+     "text": " 1",
      "startMs": 2750,
      "endMs": 2910,
      "timestampMs": 2830,
      "confidence": null
     },
     {
-     "text": " não",
+     "text": " cria",
      "startMs": 2910,
-     "endMs": 2990,
-     "timestampMs": 2950,
-     "confidence": null
-    },
-    {
-     "text": " é",
-     "startMs": 2990,
-     "endMs": 3150,
+     "endMs": 3230,
      "timestampMs": 3070,
      "confidence": null
     },
     {
-     "text": " nossa,",
-     "startMs": 3150,
-     "endMs": 3550,
-     "timestampMs": 3350,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 3550,
-     "endMs": 3710,
-     "timestampMs": 3630,
-     "confidence": null
-    },
-    {
-     "text": " não",
-     "startMs": 3710,
-     "endMs": 3870,
-     "timestampMs": 3790,
-     "confidence": null
-    },
-    {
-     "text": " conhecemos",
-     "startMs": 3870,
-     "endMs": 4510,
-     "timestampMs": 4190,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 4510,
-     "endMs": 4590,
-     "timestampMs": 4550,
-     "confidence": null
-    },
-    {
-     "text": " método.",
-     "startMs": 4590,
-     "endMs": 4990,
-     "timestampMs": 4790,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 4990,
-     "endMs": 5150,
-     "timestampMs": 5070,
-     "confidence": null
-    },
-    {
-     "text": " rejeição",
-     "startMs": 5150,
-     "endMs": 5630,
-     "timestampMs": 5390,
-     "confidence": null
-    },
-    {
-     "text": " é",
-     "startMs": 5630,
-     "endMs": 5870,
-     "timestampMs": 5750,
-     "confidence": null
-    },
-    {
-     "text": " sentida,",
-     "startMs": 5870,
-     "endMs": 6430,
-     "timestampMs": 6150,
-     "confidence": null
-    },
-    {
-     "text": " mas",
-     "startMs": 6430,
-     "endMs": 6590,
-     "timestampMs": 6510,
-     "confidence": null
-    },
-    {
-     "text": " ninguém",
-     "startMs": 6590,
-     "endMs": 6990,
-     "timestampMs": 6790,
-     "confidence": null
-    },
-    {
-     "text": " mediu.",
-     "startMs": 6990,
-     "endMs": 7630,
-     "timestampMs": 7310,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 7630,
-     "endMs": 7790,
-     "timestampMs": 7710,
-     "confidence": null
-    },
-    {
-     "text": " primeira",
-     "startMs": 7790,
-     "endMs": 8190,
-     "timestampMs": 7990,
-     "confidence": null
-    },
-    {
-     "text": " onda",
-     "startMs": 8190,
-     "endMs": 8510,
-     "timestampMs": 8350,
-     "confidence": null
-    },
-    {
-     "text": " cria",
-     "startMs": 8510,
-     "endMs": 8830,
-     "timestampMs": 8670,
-     "confidence": null
-    },
-    {
      "text": " a",
-     "startMs": 8830,
-     "endMs": 8910,
-     "timestampMs": 8870,
+     "startMs": 3230,
+     "endMs": 3310,
+     "timestampMs": 3270,
      "confidence": null
     },
     {
      "text": " nossa",
-     "startMs": 8910,
-     "endMs": 9150,
-     "timestampMs": 9030,
+     "startMs": 3310,
+     "endMs": 3550,
+     "timestampMs": 3430,
      "confidence": null
     },
     {
      "text": " linha",
-     "startMs": 9150,
-     "endMs": 9390,
-     "timestampMs": 9270,
+     "startMs": 3550,
+     "endMs": 3870,
+     "timestampMs": 3710,
      "confidence": null
     },
     {
      "text": " de",
-     "startMs": 9390,
-     "endMs": 9550,
-     "timestampMs": 9470,
+     "startMs": 3870,
+     "endMs": 4030,
+     "timestampMs": 3950,
      "confidence": null
     },
     {
      "text": " base.",
-     "startMs": 9550,
-     "endMs": 9900,
-     "timestampMs": 9725,
+     "startMs": 4030,
+     "endMs": 4360,
+     "timestampMs": 4195,
      "confidence": null
     }
    ]
@@ -611,13 +347,13 @@
   },
   {
    "id": "dupla-regua",
-   "compassos": 6,
-   "fimNarracao": 295,
+   "compassos": 4,
+   "fimNarracao": 165,
    "frases": [
     {
-     "legenda": "Duas réguas para o mesmo mandato. A primeira mede a Prefeitura, a segunda mede o prefeito, e a terceira mostra a diferença. A rejeição automática soma Ruim e Péssimo.",
+     "legenda": "Duas réguas: uma mede a Prefeitura, outra mede o prefeito. Rejeição é Ruim mais Péssimo.",
      "inicio": 10,
-     "fim": 295
+     "fim": 165
     }
    ],
    "legendas": [
@@ -629,49 +365,42 @@
      "confidence": null
     },
     {
-     "text": " réguas",
+     "text": " réguas:",
      "startMs": 670,
-     "endMs": 1150,
-     "timestampMs": 910,
+     "endMs": 1070,
+     "timestampMs": 870,
      "confidence": null
     },
     {
-     "text": " para",
-     "startMs": 1150,
+     "text": " uma",
+     "startMs": 1070,
      "endMs": 1310,
-     "timestampMs": 1230,
+     "timestampMs": 1190,
      "confidence": null
     },
     {
-     "text": " o",
+     "text": " mede",
      "startMs": 1310,
-     "endMs": 1470,
-     "timestampMs": 1390,
-     "confidence": null
-    },
-    {
-     "text": " mesmo",
-     "startMs": 1470,
      "endMs": 1710,
-     "timestampMs": 1590,
+     "timestampMs": 1510,
      "confidence": null
     },
     {
-     "text": " mandato.",
+     "text": " a",
      "startMs": 1710,
-     "endMs": 2270,
-     "timestampMs": 1990,
+     "endMs": 1790,
+     "timestampMs": 1750,
      "confidence": null
     },
     {
-     "text": " A",
-     "startMs": 2270,
+     "text": " Prefeitura,",
+     "startMs": 1790,
      "endMs": 2430,
-     "timestampMs": 2350,
+     "timestampMs": 2110,
      "confidence": null
     },
     {
-     "text": " primeira",
+     "text": " outra",
      "startMs": 2430,
      "endMs": 2750,
      "timestampMs": 2590,
@@ -680,1300 +409,1230 @@
     {
      "text": " mede",
      "startMs": 2750,
-     "endMs": 3230,
-     "timestampMs": 2990,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 3230,
-     "endMs": 3310,
-     "timestampMs": 3270,
-     "confidence": null
-    },
-    {
-     "text": " Prefeitura,",
-     "startMs": 3310,
-     "endMs": 4030,
-     "timestampMs": 3670,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 4030,
-     "endMs": 4110,
-     "timestampMs": 4070,
-     "confidence": null
-    },
-    {
-     "text": " segunda",
-     "startMs": 4110,
-     "endMs": 4430,
-     "timestampMs": 4270,
-     "confidence": null
-    },
-    {
-     "text": " mede",
-     "startMs": 4430,
-     "endMs": 4910,
-     "timestampMs": 4670,
+     "endMs": 3150,
+     "timestampMs": 2950,
      "confidence": null
     },
     {
      "text": " o",
-     "startMs": 4910,
-     "endMs": 4990,
-     "timestampMs": 4950,
+     "startMs": 3150,
+     "endMs": 3230,
+     "timestampMs": 3190,
      "confidence": null
     },
     {
-     "text": " prefeito,",
-     "startMs": 4990,
-     "endMs": 5550,
-     "timestampMs": 5270,
+     "text": " prefeito.",
+     "startMs": 3230,
+     "endMs": 3790,
+     "timestampMs": 3510,
      "confidence": null
     },
     {
-     "text": " e",
-     "startMs": 5550,
-     "endMs": 5710,
-     "timestampMs": 5630,
+     "text": " Rejeição",
+     "startMs": 3790,
+     "endMs": 4270,
+     "timestampMs": 4030,
      "confidence": null
     },
     {
-     "text": " a",
-     "startMs": 5710,
-     "endMs": 5790,
-     "timestampMs": 5750,
-     "confidence": null
-    },
-    {
-     "text": " terceira",
-     "startMs": 5790,
-     "endMs": 6270,
-     "timestampMs": 6030,
-     "confidence": null
-    },
-    {
-     "text": " mostra",
-     "startMs": 6270,
-     "endMs": 6670,
-     "timestampMs": 6470,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 6670,
-     "endMs": 6750,
-     "timestampMs": 6710,
-     "confidence": null
-    },
-    {
-     "text": " diferença.",
-     "startMs": 6750,
-     "endMs": 7230,
-     "timestampMs": 6990,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 7230,
-     "endMs": 7390,
-     "timestampMs": 7310,
-     "confidence": null
-    },
-    {
-     "text": " rejeição",
-     "startMs": 7390,
-     "endMs": 7950,
-     "timestampMs": 7670,
-     "confidence": null
-    },
-    {
-     "text": " automática",
-     "startMs": 7950,
-     "endMs": 8670,
-     "timestampMs": 8310,
-     "confidence": null
-    },
-    {
-     "text": " soma",
-     "startMs": 8670,
-     "endMs": 8990,
-     "timestampMs": 8830,
+     "text": " é",
+     "startMs": 4270,
+     "endMs": 4430,
+     "timestampMs": 4350,
      "confidence": null
     },
     {
      "text": " Ruim",
-     "startMs": 8990,
-     "endMs": 9230,
-     "timestampMs": 9110,
+     "startMs": 4430,
+     "endMs": 4750,
+     "timestampMs": 4590,
      "confidence": null
     },
     {
-     "text": " e",
-     "startMs": 9230,
-     "endMs": 9390,
-     "timestampMs": 9310,
+     "text": " mais",
+     "startMs": 4750,
+     "endMs": 4990,
+     "timestampMs": 4870,
      "confidence": null
     },
     {
      "text": " Péssimo.",
-     "startMs": 9390,
-     "endMs": 9819,
-     "timestampMs": 9604,
+     "startMs": 4990,
+     "endMs": 5484,
+     "timestampMs": 5237,
      "confidence": null
     }
    ]
   },
   {
    "id": "leitura-diferenca",
-   "compassos": 7,
-   "fimNarracao": 368,
+   "compassos": 4,
+   "fimNarracao": 164,
    "frases": [
     {
-     "legenda": "Cada combinação pede uma ação. Prefeitura acima: aproximar o prefeito das entregas. Prefeito acima: corrigir a secretaria mais fraca. Os dois em alta: proteger. Os dois em baixa: grupo focal.",
+     "legenda": "Cada combinação pede uma ação: aproximar, corrigir, proteger ou investigar com grupo focal.",
      "inicio": 10,
-     "fim": 368
+     "fim": 164
     }
    ],
    "legendas": [
     {
      "text": " Cada",
      "startMs": 350,
-     "endMs": 750,
-     "timestampMs": 550,
+     "endMs": 670,
+     "timestampMs": 510,
      "confidence": null
     },
     {
      "text": " combinação",
-     "startMs": 750,
-     "endMs": 1390,
-     "timestampMs": 1070,
-     "confidence": null
-    },
-    {
-     "text": " pede",
-     "startMs": 1390,
-     "endMs": 1790,
-     "timestampMs": 1590,
-     "confidence": null
-    },
-    {
-     "text": " uma",
-     "startMs": 1790,
-     "endMs": 1950,
-     "timestampMs": 1870,
-     "confidence": null
-    },
-    {
-     "text": " ação.",
-     "startMs": 1950,
-     "endMs": 2350,
-     "timestampMs": 2150,
-     "confidence": null
-    },
-    {
-     "text": " Prefeitura",
-     "startMs": 2350,
-     "endMs": 2990,
-     "timestampMs": 2670,
-     "confidence": null
-    },
-    {
-     "text": " acima:",
-     "startMs": 2990,
-     "endMs": 3390,
-     "timestampMs": 3190,
-     "confidence": null
-    },
-    {
-     "text": " aproximar",
-     "startMs": 3550,
-     "endMs": 4190,
-     "timestampMs": 3870,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 4190,
-     "endMs": 4270,
-     "timestampMs": 4230,
-     "confidence": null
-    },
-    {
-     "text": " prefeito",
-     "startMs": 4270,
-     "endMs": 4750,
-     "timestampMs": 4510,
-     "confidence": null
-    },
-    {
-     "text": " das",
-     "startMs": 4750,
-     "endMs": 4910,
-     "timestampMs": 4830,
-     "confidence": null
-    },
-    {
-     "text": " entregas.",
-     "startMs": 4910,
-     "endMs": 5550,
-     "timestampMs": 5230,
-     "confidence": null
-    },
-    {
-     "text": " Prefeito",
-     "startMs": 5550,
-     "endMs": 6030,
-     "timestampMs": 5790,
-     "confidence": null
-    },
-    {
-     "text": " acima:",
-     "startMs": 6030,
-     "endMs": 6510,
-     "timestampMs": 6270,
-     "confidence": null
-    },
-    {
-     "text": " corrigir",
-     "startMs": 6510,
-     "endMs": 6990,
-     "timestampMs": 6750,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 6990,
-     "endMs": 7070,
-     "timestampMs": 7030,
-     "confidence": null
-    },
-    {
-     "text": " secretaria",
-     "startMs": 7070,
-     "endMs": 7790,
-     "timestampMs": 7430,
-     "confidence": null
-    },
-    {
-     "text": " mais",
-     "startMs": 7790,
-     "endMs": 7950,
-     "timestampMs": 7870,
-     "confidence": null
-    },
-    {
-     "text": " fraca.",
-     "startMs": 7950,
-     "endMs": 8510,
-     "timestampMs": 8230,
-     "confidence": null
-    },
-    {
-     "text": " Os",
-     "startMs": 8510,
-     "endMs": 8670,
-     "timestampMs": 8590,
-     "confidence": null
-    },
-    {
-     "text": " dois",
-     "startMs": 8670,
-     "endMs": 8910,
-     "timestampMs": 8790,
-     "confidence": null
-    },
-    {
-     "text": " em",
-     "startMs": 9070,
-     "endMs": 9230,
-     "timestampMs": 9150,
-     "confidence": null
-    },
-    {
-     "text": " alta:",
-     "startMs": 9230,
-     "endMs": 9710,
-     "timestampMs": 9470,
-     "confidence": null
-    },
-    {
-     "text": " proteger.",
-     "startMs": 9710,
-     "endMs": 10350,
-     "timestampMs": 10030,
-     "confidence": null
-    },
-    {
-     "text": " Os",
-     "startMs": 10350,
-     "endMs": 10510,
-     "timestampMs": 10430,
-     "confidence": null
-    },
-    {
-     "text": " dois",
-     "startMs": 10510,
-     "endMs": 10750,
-     "timestampMs": 10630,
-     "confidence": null
-    },
-    {
-     "text": " em",
-     "startMs": 10910,
-     "endMs": 10990,
-     "timestampMs": 10950,
-     "confidence": null
-    },
-    {
-     "text": " baixa:",
-     "startMs": 10990,
-     "endMs": 11390,
-     "timestampMs": 11190,
-     "confidence": null
-    },
-    {
-     "text": " grupo",
-     "startMs": 11390,
-     "endMs": 11790,
-     "timestampMs": 11590,
-     "confidence": null
-    },
-    {
-     "text": " focal.",
-     "startMs": 11790,
-     "endMs": 12261,
-     "timestampMs": 12026,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "rejeicao",
-   "compassos": 5,
-   "fimNarracao": 262,
-   "frases": [
-    {
-     "legenda": "Dois tipos de rejeição. A rejeição por desempenho é recuperável, e é o alvo. A rejeição de lado é pouco recuperável: respeito, sem confronto.",
-     "inicio": 10,
-     "fim": 262
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Dois",
-     "startMs": 350,
-     "endMs": 750,
-     "timestampMs": 550,
-     "confidence": null
-    },
-    {
-     "text": " tipos",
-     "startMs": 750,
-     "endMs": 1150,
-     "timestampMs": 950,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 1150,
-     "endMs": 1310,
-     "timestampMs": 1230,
-     "confidence": null
-    },
-    {
-     "text": " rejeição.",
-     "startMs": 1310,
-     "endMs": 2110,
-     "timestampMs": 1710,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 2110,
-     "endMs": 2190,
-     "timestampMs": 2150,
-     "confidence": null
-    },
-    {
-     "text": " rejeição",
-     "startMs": 2190,
-     "endMs": 2750,
-     "timestampMs": 2470,
-     "confidence": null
-    },
-    {
-     "text": " por",
-     "startMs": 2750,
-     "endMs": 2910,
-     "timestampMs": 2830,
-     "confidence": null
-    },
-    {
-     "text": " desempenho",
-     "startMs": 2910,
-     "endMs": 3470,
-     "timestampMs": 3190,
-     "confidence": null
-    },
-    {
-     "text": " é",
-     "startMs": 3470,
-     "endMs": 3630,
-     "timestampMs": 3550,
-     "confidence": null
-    },
-    {
-     "text": " recuperável,",
-     "startMs": 3630,
-     "endMs": 4270,
-     "timestampMs": 3950,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 4270,
-     "endMs": 4430,
-     "timestampMs": 4350,
-     "confidence": null
-    },
-    {
-     "text": " é",
-     "startMs": 4430,
-     "endMs": 4590,
-     "timestampMs": 4510,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 4590,
-     "endMs": 4750,
-     "timestampMs": 4670,
-     "confidence": null
-    },
-    {
-     "text": " alvo.",
-     "startMs": 4750,
-     "endMs": 5230,
-     "timestampMs": 4990,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 5230,
-     "endMs": 5310,
-     "timestampMs": 5270,
-     "confidence": null
-    },
-    {
-     "text": " rejeição",
-     "startMs": 5310,
-     "endMs": 5790,
-     "timestampMs": 5550,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 5790,
-     "endMs": 5950,
-     "timestampMs": 5870,
-     "confidence": null
-    },
-    {
-     "text": " lado",
-     "startMs": 5950,
-     "endMs": 6270,
-     "timestampMs": 6110,
-     "confidence": null
-    },
-    {
-     "text": " é",
-     "startMs": 6270,
-     "endMs": 6430,
-     "timestampMs": 6350,
-     "confidence": null
-    },
-    {
-     "text": " pouco",
-     "startMs": 6430,
-     "endMs": 6750,
-     "timestampMs": 6590,
-     "confidence": null
-    },
-    {
-     "text": " recuperável:",
-     "startMs": 6750,
-     "endMs": 7550,
-     "timestampMs": 7150,
-     "confidence": null
-    },
-    {
-     "text": " respeito,",
-     "startMs": 7550,
-     "endMs": 8110,
-     "timestampMs": 7830,
-     "confidence": null
-    },
-    {
-     "text": " sem",
-     "startMs": 8110,
-     "endMs": 8270,
-     "timestampMs": 8190,
-     "confidence": null
-    },
-    {
-     "text": " confronto.",
-     "startMs": 8270,
-     "endMs": 8730,
-     "timestampMs": 8500,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "metodo",
-   "compassos": 5,
-   "fimNarracao": 207,
-   "frases": [
-    {
-     "legenda": "Do dado à decisão, em ciclos de 90 dias: medir, entender, agir e provar. Relatório sem plano é planilha.",
-     "inicio": 10,
-     "fim": 207
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Do",
-     "startMs": 350,
-     "endMs": 510,
-     "timestampMs": 430,
-     "confidence": null
-    },
-    {
-     "text": " dado",
-     "startMs": 510,
-     "endMs": 830,
-     "timestampMs": 670,
-     "confidence": null
-    },
-    {
-     "text": " à",
-     "startMs": 830,
-     "endMs": 910,
+     "startMs": 670,
+     "endMs": 1070,
      "timestampMs": 870,
      "confidence": null
     },
     {
-     "text": " decisão,",
-     "startMs": 910,
-     "endMs": 1470,
-     "timestampMs": 1190,
-     "confidence": null
-    },
-    {
-     "text": " em",
-     "startMs": 1470,
-     "endMs": 1630,
-     "timestampMs": 1550,
-     "confidence": null
-    },
-    {
-     "text": " ciclos",
-     "startMs": 1630,
-     "endMs": 2030,
-     "timestampMs": 1830,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 2030,
-     "endMs": 2110,
-     "timestampMs": 2070,
-     "confidence": null
-    },
-    {
-     "text": " 90",
-     "startMs": 2110,
-     "endMs": 2510,
-     "timestampMs": 2310,
-     "confidence": null
-    },
-    {
-     "text": " dias:",
-     "startMs": 2510,
-     "endMs": 2910,
-     "timestampMs": 2710,
-     "confidence": null
-    },
-    {
-     "text": " medir,",
-     "startMs": 2910,
-     "endMs": 3470,
-     "timestampMs": 3190,
-     "confidence": null
-    },
-    {
-     "text": " entender,",
-     "startMs": 3470,
-     "endMs": 4030,
-     "timestampMs": 3750,
-     "confidence": null
-    },
-    {
-     "text": " agir",
-     "startMs": 4030,
-     "endMs": 4350,
-     "timestampMs": 4190,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 4350,
-     "endMs": 4510,
-     "timestampMs": 4430,
-     "confidence": null
-    },
-    {
-     "text": " provar.",
-     "startMs": 4510,
-     "endMs": 4990,
-     "timestampMs": 4750,
-     "confidence": null
-    },
-    {
-     "text": " Relatório",
-     "startMs": 4990,
-     "endMs": 5550,
-     "timestampMs": 5270,
-     "confidence": null
-    },
-    {
-     "text": " sem",
-     "startMs": 5550,
-     "endMs": 5950,
-     "timestampMs": 5750,
-     "confidence": null
-    },
-    {
-     "text": " plano",
-     "startMs": 5950,
-     "endMs": 6190,
-     "timestampMs": 6070,
-     "confidence": null
-    },
-    {
-     "text": " é",
-     "startMs": 6190,
-     "endMs": 6350,
-     "timestampMs": 6270,
-     "confidence": null
-    },
-    {
-     "text": " planilha.",
-     "startMs": 6350,
-     "endMs": 6910,
-     "timestampMs": 6630,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "segmentacao",
-   "compassos": 6,
-   "fimNarracao": 286,
-   "frases": [
-    {
-     "legenda": "Três públicos. A, consolidados: fidelizar. B, indecisos: converter com entrega e proximidade. C, críticos: recuperar quem rejeita por desempenho.",
-     "inicio": 10,
-     "fim": 286
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Três",
-     "startMs": 350,
-     "endMs": 830,
-     "timestampMs": 590,
-     "confidence": null
-    },
-    {
-     "text": " públicos.",
-     "startMs": 830,
-     "endMs": 1550,
-     "timestampMs": 1190,
-     "confidence": null
-    },
-    {
-     "text": " A,",
-     "startMs": 1550,
-     "endMs": 1870,
-     "timestampMs": 1710,
-     "confidence": null
-    },
-    {
-     "text": " consolidados:",
-     "startMs": 1870,
-     "endMs": 2670,
-     "timestampMs": 2270,
-     "confidence": null
-    },
-    {
-     "text": " fidelizar.",
-     "startMs": 2670,
-     "endMs": 3310,
-     "timestampMs": 2990,
-     "confidence": null
-    },
-    {
-     "text": " B,",
-     "startMs": 3310,
-     "endMs": 3630,
-     "timestampMs": 3470,
-     "confidence": null
-    },
-    {
-     "text": " indecisos:",
-     "startMs": 3630,
-     "endMs": 4350,
-     "timestampMs": 3990,
-     "confidence": null
-    },
-    {
-     "text": " converter",
-     "startMs": 4350,
-     "endMs": 4910,
-     "timestampMs": 4630,
-     "confidence": null
-    },
-    {
-     "text": " com",
-     "startMs": 4910,
-     "endMs": 5150,
-     "timestampMs": 5030,
-     "confidence": null
-    },
-    {
-     "text": " entrega",
-     "startMs": 5150,
-     "endMs": 5550,
-     "timestampMs": 5350,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 5550,
-     "endMs": 5710,
-     "timestampMs": 5630,
-     "confidence": null
-    },
-    {
-     "text": " proximidade.",
-     "startMs": 5710,
-     "endMs": 6510,
-     "timestampMs": 6110,
-     "confidence": null
-    },
-    {
-     "text": " C,",
-     "startMs": 6510,
-     "endMs": 6830,
-     "timestampMs": 6670,
-     "confidence": null
-    },
-    {
-     "text": " críticos:",
-     "startMs": 6830,
-     "endMs": 7390,
-     "timestampMs": 7110,
-     "confidence": null
-    },
-    {
-     "text": " recuperar",
-     "startMs": 7390,
-     "endMs": 7950,
-     "timestampMs": 7670,
-     "confidence": null
-    },
-    {
-     "text": " quem",
-     "startMs": 7950,
-     "endMs": 8270,
-     "timestampMs": 8110,
-     "confidence": null
-    },
-    {
-     "text": " rejeita",
-     "startMs": 8270,
-     "endMs": 8750,
-     "timestampMs": 8510,
-     "confidence": null
-    },
-    {
-     "text": " por",
-     "startMs": 8750,
-     "endMs": 8910,
-     "timestampMs": 8830,
-     "confidence": null
-    },
-    {
-     "text": " desempenho.",
-     "startMs": 8910,
-     "endMs": 9540,
-     "timestampMs": 9225,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "calendario",
-   "compassos": 6,
-   "fimNarracao": 309,
-   "frases": [
-    {
-     "legenda": "Quatro ondas em treze meses. Janeiro de 2027, maio, setembro, e janeiro de 2028. Três com 1.000 entrevistas, a última com 1.200.",
-     "inicio": 10,
-     "fim": 309
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Quatro",
-     "startMs": 350,
-     "endMs": 750,
-     "timestampMs": 550,
-     "confidence": null
-    },
-    {
-     "text": " ondas",
-     "startMs": 750,
-     "endMs": 1150,
-     "timestampMs": 950,
-     "confidence": null
-    },
-    {
-     "text": " em",
-     "startMs": 1150,
-     "endMs": 1390,
-     "timestampMs": 1270,
-     "confidence": null
-    },
-    {
-     "text": " treze",
-     "startMs": 1390,
-     "endMs": 1710,
-     "timestampMs": 1550,
-     "confidence": null
-    },
-    {
-     "text": " meses.",
-     "startMs": 1710,
-     "endMs": 2350,
-     "timestampMs": 2030,
-     "confidence": null
-    },
-    {
-     "text": " Janeiro",
-     "startMs": 2350,
-     "endMs": 2910,
-     "timestampMs": 2630,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 2910,
-     "endMs": 2990,
-     "timestampMs": 2950,
-     "confidence": null
-    },
-    {
-     "text": " 2027,",
-     "startMs": 2990,
-     "endMs": 3890,
-     "timestampMs": 3440,
-     "confidence": null
-    },
-    {
-     "text": " maio,",
-     "startMs": 4190,
-     "endMs": 4670,
-     "timestampMs": 4430,
-     "confidence": null
-    },
-    {
-     "text": " setembro,",
-     "startMs": 4670,
-     "endMs": 5230,
-     "timestampMs": 4950,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 5230,
-     "endMs": 5390,
-     "timestampMs": 5310,
-     "confidence": null
-    },
-    {
-     "text": " janeiro",
-     "startMs": 5390,
-     "endMs": 5790,
-     "timestampMs": 5590,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 5790,
-     "endMs": 5950,
-     "timestampMs": 5870,
-     "confidence": null
-    },
-    {
-     "text": " 2028.",
-     "startMs": 5950,
-     "endMs": 6850,
-     "timestampMs": 6400,
-     "confidence": null
-    },
-    {
-     "text": " Três",
-     "startMs": 7070,
-     "endMs": 7390,
-     "timestampMs": 7230,
-     "confidence": null
-    },
-    {
-     "text": " com",
-     "startMs": 7390,
-     "endMs": 7550,
-     "timestampMs": 7470,
-     "confidence": null
-    },
-    {
-     "text": " 1.000",
-     "startMs": 7550,
-     "endMs": 7870,
-     "timestampMs": 7710,
-     "confidence": null
-    },
-    {
-     "text": " entrevistas,",
-     "startMs": 7870,
-     "endMs": 8590,
-     "timestampMs": 8230,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 8590,
-     "endMs": 8750,
-     "timestampMs": 8670,
-     "confidence": null
-    },
-    {
-     "text": " última",
-     "startMs": 8750,
-     "endMs": 9150,
-     "timestampMs": 8950,
-     "confidence": null
-    },
-    {
-     "text": " com",
-     "startMs": 9150,
-     "endMs": 9310,
-     "timestampMs": 9230,
-     "confidence": null
-    },
-    {
-     "text": " 1.200.",
-     "startMs": 9310,
-     "endMs": 10210,
-     "timestampMs": 9760,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "questionario",
-   "compassos": 5,
-   "fimNarracao": 264,
-   "frases": [
-    {
-     "legenda": "Matriz de conteúdo. A Onda 1 mede tudo. Da Onda 2 em diante o foco muda, mas o núcleo de perguntas se mantém, para comparar com a base.",
-     "inicio": 10,
-     "fim": 264
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Matriz",
-     "startMs": 350,
-     "endMs": 990,
-     "timestampMs": 670,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 990,
-     "endMs": 1150,
-     "timestampMs": 1070,
-     "confidence": null
-    },
-    {
-     "text": " conteúdo.",
-     "startMs": 1150,
-     "endMs": 1950,
-     "timestampMs": 1550,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 1950,
-     "endMs": 2110,
-     "timestampMs": 2030,
-     "confidence": null
-    },
-    {
-     "text": " Onda",
-     "startMs": 2110,
-     "endMs": 2510,
-     "timestampMs": 2310,
-     "confidence": null
-    },
-    {
-     "text": " 1",
-     "startMs": 2510,
-     "endMs": 2750,
-     "timestampMs": 2630,
-     "confidence": null
-    },
-    {
-     "text": " mede",
-     "startMs": 2750,
-     "endMs": 3150,
-     "timestampMs": 2950,
-     "confidence": null
-    },
-    {
-     "text": " tudo.",
-     "startMs": 3150,
-     "endMs": 3390,
-     "timestampMs": 3270,
-     "confidence": null
-    },
-    {
-     "text": " Da",
-     "startMs": 3390,
-     "endMs": 3550,
-     "timestampMs": 3470,
-     "confidence": null
-    },
-    {
-     "text": " Onda",
-     "startMs": 3550,
-     "endMs": 3870,
-     "timestampMs": 3710,
-     "confidence": null
-    },
-    {
-     "text": " 2",
-     "startMs": 3870,
-     "endMs": 4110,
-     "timestampMs": 3990,
-     "confidence": null
-    },
-    {
-     "text": " em",
-     "startMs": 4270,
-     "endMs": 4430,
-     "timestampMs": 4350,
-     "confidence": null
-    },
-    {
-     "text": " diante",
-     "startMs": 4430,
-     "endMs": 4830,
-     "timestampMs": 4630,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 4830,
-     "endMs": 4910,
-     "timestampMs": 4870,
-     "confidence": null
-    },
-    {
-     "text": " foco",
-     "startMs": 4910,
-     "endMs": 5310,
-     "timestampMs": 5110,
-     "confidence": null
-    },
-    {
-     "text": " muda,",
-     "startMs": 5310,
-     "endMs": 5790,
-     "timestampMs": 5550,
-     "confidence": null
-    },
-    {
-     "text": " mas",
-     "startMs": 5790,
-     "endMs": 5950,
-     "timestampMs": 5870,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 5950,
-     "endMs": 6030,
-     "timestampMs": 5990,
-     "confidence": null
-    },
-    {
-     "text": " núcleo",
-     "startMs": 6030,
-     "endMs": 6510,
-     "timestampMs": 6270,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 6510,
-     "endMs": 6590,
-     "timestampMs": 6550,
-     "confidence": null
-    },
-    {
-     "text": " perguntas",
-     "startMs": 6590,
-     "endMs": 6990,
-     "timestampMs": 6790,
-     "confidence": null
-    },
-    {
-     "text": " se",
-     "startMs": 6990,
-     "endMs": 7150,
-     "timestampMs": 7070,
-     "confidence": null
-    },
-    {
-     "text": " mantém,",
-     "startMs": 7150,
-     "endMs": 7630,
-     "timestampMs": 7390,
-     "confidence": null
-    },
-    {
-     "text": " para",
-     "startMs": 7630,
-     "endMs": 7790,
-     "timestampMs": 7710,
-     "confidence": null
-    },
-    {
-     "text": " comparar",
-     "startMs": 7790,
-     "endMs": 8190,
-     "timestampMs": 7990,
-     "confidence": null
-    },
-    {
-     "text": " com",
-     "startMs": 8190,
-     "endMs": 8350,
-     "timestampMs": 8270,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 8350,
-     "endMs": 8430,
-     "timestampMs": 8390,
-     "confidence": null
-    },
-    {
-     "text": " base.",
-     "startMs": 8430,
-     "endMs": 8790,
-     "timestampMs": 8610,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "metodologia",
-   "compassos": 6,
-   "fimNarracao": 308,
-   "frases": [
-    {
-     "legenda": "Como medimos: 1.000 entrevistas domiciliares por onda, com cotas por sexo, idade, escolaridade e região. A margem de erro estimada é de 3,1 pontos percentuais.",
-     "inicio": 10,
-     "fim": 308
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Como",
-     "startMs": 350,
-     "endMs": 590,
-     "timestampMs": 470,
-     "confidence": null
-    },
-    {
-     "text": " medimos:",
-     "startMs": 590,
-     "endMs": 1070,
-     "timestampMs": 830,
-     "confidence": null
-    },
-    {
-     "text": " 1.000",
+     "text": " pede",
      "startMs": 1070,
      "endMs": 1470,
      "timestampMs": 1270,
      "confidence": null
     },
     {
-     "text": " entrevistas",
+     "text": " uma",
      "startMs": 1470,
-     "endMs": 1870,
-     "timestampMs": 1670,
+     "endMs": 1710,
+     "timestampMs": 1590,
      "confidence": null
     },
     {
-     "text": " domiciliares",
-     "startMs": 1870,
-     "endMs": 2590,
-     "timestampMs": 2230,
+     "text": " ação:",
+     "startMs": 1710,
+     "endMs": 2110,
+     "timestampMs": 1910,
+     "confidence": null
+    },
+    {
+     "text": " aproximar,",
+     "startMs": 2110,
+     "endMs": 2750,
+     "timestampMs": 2430,
+     "confidence": null
+    },
+    {
+     "text": " corrigir,",
+     "startMs": 2750,
+     "endMs": 3390,
+     "timestampMs": 3070,
+     "confidence": null
+    },
+    {
+     "text": " proteger",
+     "startMs": 3390,
+     "endMs": 3870,
+     "timestampMs": 3630,
+     "confidence": null
+    },
+    {
+     "text": " ou",
+     "startMs": 3870,
+     "endMs": 4030,
+     "timestampMs": 3950,
+     "confidence": null
+    },
+    {
+     "text": " investigar",
+     "startMs": 4030,
+     "endMs": 4510,
+     "timestampMs": 4270,
+     "confidence": null
+    },
+    {
+     "text": " com",
+     "startMs": 4510,
+     "endMs": 4670,
+     "timestampMs": 4590,
+     "confidence": null
+    },
+    {
+     "text": " grupo",
+     "startMs": 4750,
+     "endMs": 5070,
+     "timestampMs": 4910,
+     "confidence": null
+    },
+    {
+     "text": " focal.",
+     "startMs": 5070,
+     "endMs": 5481,
+     "timestampMs": 5276,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "rejeicao",
+   "compassos": 4,
+   "fimNarracao": 176,
+   "frases": [
+    {
+     "legenda": "Rejeição por desempenho é recuperável: é o alvo. Rejeição de lado pede respeito, sem confronto.",
+     "inicio": 10,
+     "fim": 176
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Rejeição",
+     "startMs": 350,
+     "endMs": 910,
+     "timestampMs": 630,
      "confidence": null
     },
     {
      "text": " por",
-     "startMs": 2590,
-     "endMs": 2830,
-     "timestampMs": 2710,
+     "startMs": 910,
+     "endMs": 1070,
+     "timestampMs": 990,
      "confidence": null
     },
     {
-     "text": " onda,",
+     "text": " desempenho",
+     "startMs": 1070,
+     "endMs": 1630,
+     "timestampMs": 1350,
+     "confidence": null
+    },
+    {
+     "text": " é",
+     "startMs": 1630,
+     "endMs": 1790,
+     "timestampMs": 1710,
+     "confidence": null
+    },
+    {
+     "text": " recuperável:",
+     "startMs": 1790,
+     "endMs": 2430,
+     "timestampMs": 2110,
+     "confidence": null
+    },
+    {
+     "text": " é",
+     "startMs": 2430,
+     "endMs": 2590,
+     "timestampMs": 2510,
+     "confidence": null
+    },
+    {
+     "text": " o",
+     "startMs": 2590,
+     "endMs": 2750,
+     "timestampMs": 2670,
+     "confidence": null
+    },
+    {
+     "text": " alvo.",
+     "startMs": 2750,
+     "endMs": 3230,
+     "timestampMs": 2990,
+     "confidence": null
+    },
+    {
+     "text": " Rejeição",
+     "startMs": 3230,
+     "endMs": 3630,
+     "timestampMs": 3430,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 3630,
+     "endMs": 3790,
+     "timestampMs": 3710,
+     "confidence": null
+    },
+    {
+     "text": " lado",
+     "startMs": 3790,
+     "endMs": 4110,
+     "timestampMs": 3950,
+     "confidence": null
+    },
+    {
+     "text": " pede",
+     "startMs": 4110,
+     "endMs": 4510,
+     "timestampMs": 4310,
+     "confidence": null
+    },
+    {
+     "text": " respeito,",
+     "startMs": 4510,
+     "endMs": 5070,
+     "timestampMs": 4790,
+     "confidence": null
+    },
+    {
+     "text": " sem",
+     "startMs": 5070,
+     "endMs": 5310,
+     "timestampMs": 5190,
+     "confidence": null
+    },
+    {
+     "text": " confronto.",
+     "startMs": 5310,
+     "endMs": 5858,
+     "timestampMs": 5584,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "metodo",
+   "compassos": 4,
+   "fimNarracao": 170,
+   "frases": [
+    {
+     "legenda": "Ciclos de 90 dias: medir, entender, agir e provar. Relatório sem plano é planilha.",
+     "inicio": 10,
+     "fim": 170
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Ciclos",
+     "startMs": 350,
+     "endMs": 830,
+     "timestampMs": 590,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 830,
+     "endMs": 910,
+     "timestampMs": 870,
+     "confidence": null
+    },
+    {
+     "text": " 90",
+     "startMs": 910,
+     "endMs": 1230,
+     "timestampMs": 1070,
+     "confidence": null
+    },
+    {
+     "text": " dias:",
+     "startMs": 1230,
+     "endMs": 1710,
+     "timestampMs": 1470,
+     "confidence": null
+    },
+    {
+     "text": " medir,",
+     "startMs": 1710,
+     "endMs": 2270,
+     "timestampMs": 1990,
+     "confidence": null
+    },
+    {
+     "text": " entender,",
+     "startMs": 2270,
+     "endMs": 2830,
+     "timestampMs": 2550,
+     "confidence": null
+    },
+    {
+     "text": " agir",
      "startMs": 2830,
      "endMs": 3150,
      "timestampMs": 2990,
      "confidence": null
     },
     {
-     "text": " com",
+     "text": " e",
      "startMs": 3150,
      "endMs": 3310,
      "timestampMs": 3230,
      "confidence": null
     },
     {
-     "text": " cotas",
+     "text": " provar.",
+     "startMs": 3310,
+     "endMs": 3710,
+     "timestampMs": 3510,
+     "confidence": null
+    },
+    {
+     "text": " Relatório",
+     "startMs": 3710,
+     "endMs": 4350,
+     "timestampMs": 4030,
+     "confidence": null
+    },
+    {
+     "text": " sem",
+     "startMs": 4350,
+     "endMs": 4750,
+     "timestampMs": 4550,
+     "confidence": null
+    },
+    {
+     "text": " plano",
+     "startMs": 4750,
+     "endMs": 4990,
+     "timestampMs": 4870,
+     "confidence": null
+    },
+    {
+     "text": " é",
+     "startMs": 4990,
+     "endMs": 5150,
+     "timestampMs": 5070,
+     "confidence": null
+    },
+    {
+     "text": " planilha.",
+     "startMs": 5150,
+     "endMs": 5680,
+     "timestampMs": 5415,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "segmentacao",
+   "compassos": 4,
+   "fimNarracao": 178,
+   "frases": [
+    {
+     "legenda": "Três públicos: A, fidelizar. B, converter. C, recuperar quem rejeita por desempenho.",
+     "inicio": 10,
+     "fim": 178
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Três",
+     "startMs": 350,
+     "endMs": 750,
+     "timestampMs": 550,
+     "confidence": null
+    },
+    {
+     "text": " públicos:",
+     "startMs": 750,
+     "endMs": 1230,
+     "timestampMs": 990,
+     "confidence": null
+    },
+    {
+     "text": " A,",
+     "startMs": 1230,
+     "endMs": 1390,
+     "timestampMs": 1310,
+     "confidence": null
+    },
+    {
+     "text": " fidelizar.",
+     "startMs": 1390,
+     "endMs": 2190,
+     "timestampMs": 1790,
+     "confidence": null
+    },
+    {
+     "text": " B,",
+     "startMs": 2190,
+     "endMs": 2590,
+     "timestampMs": 2390,
+     "confidence": null
+    },
+    {
+     "text": " converter.",
+     "startMs": 2590,
+     "endMs": 3310,
+     "timestampMs": 2950,
+     "confidence": null
+    },
+    {
+     "text": " C,",
+     "startMs": 3310,
+     "endMs": 3710,
+     "timestampMs": 3510,
+     "confidence": null
+    },
+    {
+     "text": " recuperar",
+     "startMs": 3710,
+     "endMs": 4270,
+     "timestampMs": 3990,
+     "confidence": null
+    },
+    {
+     "text": " quem",
+     "startMs": 4270,
+     "endMs": 4590,
+     "timestampMs": 4430,
+     "confidence": null
+    },
+    {
+     "text": " rejeita",
+     "startMs": 4590,
+     "endMs": 5150,
+     "timestampMs": 4870,
+     "confidence": null
+    },
+    {
+     "text": " por",
+     "startMs": 5150,
+     "endMs": 5310,
+     "timestampMs": 5230,
+     "confidence": null
+    },
+    {
+     "text": " desempenho.",
+     "startMs": 5310,
+     "endMs": 5920,
+     "timestampMs": 5615,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "calendario",
+   "compassos": 4,
+   "fimNarracao": 186,
+   "frases": [
+    {
+     "legenda": "Janeiro, maio e setembro, com 1.000 entrevistas. Janeiro de 2028, com 1.200.",
+     "inicio": 10,
+     "fim": 186
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Janeiro,",
+     "startMs": 350,
+     "endMs": 910,
+     "timestampMs": 630,
+     "confidence": null
+    },
+    {
+     "text": " maio",
+     "startMs": 910,
+     "endMs": 1230,
+     "timestampMs": 1070,
+     "confidence": null
+    },
+    {
+     "text": " e",
+     "startMs": 1230,
+     "endMs": 1390,
+     "timestampMs": 1310,
+     "confidence": null
+    },
+    {
+     "text": " setembro,",
+     "startMs": 1390,
+     "endMs": 1870,
+     "timestampMs": 1630,
+     "confidence": null
+    },
+    {
+     "text": " com",
+     "startMs": 1870,
+     "endMs": 2030,
+     "timestampMs": 1950,
+     "confidence": null
+    },
+    {
+     "text": " 1.000",
+     "startMs": 2030,
+     "endMs": 2350,
+     "timestampMs": 2190,
+     "confidence": null
+    },
+    {
+     "text": " entrevistas.",
+     "startMs": 2350,
+     "endMs": 3150,
+     "timestampMs": 2750,
+     "confidence": null
+    },
+    {
+     "text": " Janeiro",
+     "startMs": 3150,
+     "endMs": 3630,
+     "timestampMs": 3390,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 3630,
+     "endMs": 3790,
+     "timestampMs": 3710,
+     "confidence": null
+    },
+    {
+     "text": " 2028,",
+     "startMs": 3790,
+     "endMs": 4690,
+     "timestampMs": 4240,
+     "confidence": null
+    },
+    {
+     "text": " com",
+     "startMs": 5070,
+     "endMs": 5230,
+     "timestampMs": 5150,
+     "confidence": null
+    },
+    {
+     "text": " 1.200.",
+     "startMs": 5230,
+     "endMs": 6130,
+     "timestampMs": 5680,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "questionario",
+   "compassos": 4,
+   "fimNarracao": 163,
+   "frases": [
+    {
+     "legenda": "A Onda 1 mede tudo. Depois o foco muda, mas o núcleo de perguntas fica, para comparar.",
+     "inicio": 10,
+     "fim": 163
+    }
+   ],
+   "legendas": [
+    {
+     "text": " A",
+     "startMs": 350,
+     "endMs": 510,
+     "timestampMs": 430,
+     "confidence": null
+    },
+    {
+     "text": " Onda",
+     "startMs": 510,
+     "endMs": 830,
+     "timestampMs": 670,
+     "confidence": null
+    },
+    {
+     "text": " 1",
+     "startMs": 830,
+     "endMs": 910,
+     "timestampMs": 870,
+     "confidence": null
+    },
+    {
+     "text": " mede",
+     "startMs": 910,
+     "endMs": 1390,
+     "timestampMs": 1150,
+     "confidence": null
+    },
+    {
+     "text": " tudo.",
+     "startMs": 1390,
+     "endMs": 1710,
+     "timestampMs": 1550,
+     "confidence": null
+    },
+    {
+     "text": " Depois",
+     "startMs": 1710,
+     "endMs": 2110,
+     "timestampMs": 1910,
+     "confidence": null
+    },
+    {
+     "text": " o",
+     "startMs": 2110,
+     "endMs": 2190,
+     "timestampMs": 2150,
+     "confidence": null
+    },
+    {
+     "text": " foco",
+     "startMs": 2190,
+     "endMs": 2590,
+     "timestampMs": 2390,
+     "confidence": null
+    },
+    {
+     "text": " muda,",
+     "startMs": 2590,
+     "endMs": 3070,
+     "timestampMs": 2830,
+     "confidence": null
+    },
+    {
+     "text": " mas",
+     "startMs": 3070,
+     "endMs": 3230,
+     "timestampMs": 3150,
+     "confidence": null
+    },
+    {
+     "text": " o",
+     "startMs": 3230,
+     "endMs": 3310,
+     "timestampMs": 3270,
+     "confidence": null
+    },
+    {
+     "text": " núcleo",
+     "startMs": 3310,
+     "endMs": 3790,
+     "timestampMs": 3550,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 3790,
+     "endMs": 3870,
+     "timestampMs": 3830,
+     "confidence": null
+    },
+    {
+     "text": " perguntas",
+     "startMs": 3870,
+     "endMs": 4430,
+     "timestampMs": 4150,
+     "confidence": null
+    },
+    {
+     "text": " fica,",
+     "startMs": 4430,
+     "endMs": 4750,
+     "timestampMs": 4590,
+     "confidence": null
+    },
+    {
+     "text": " para",
+     "startMs": 4750,
+     "endMs": 4910,
+     "timestampMs": 4830,
+     "confidence": null
+    },
+    {
+     "text": " comparar.",
+     "startMs": 4910,
+     "endMs": 5420,
+     "timestampMs": 5165,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "metodologia",
+   "compassos": 4,
+   "fimNarracao": 170,
+   "frases": [
+    {
+     "legenda": "1.000 entrevistas domiciliares por onda, com cotas. Margem de erro de 3,1 pontos.",
+     "inicio": 10,
+     "fim": 170
+    }
+   ],
+   "legendas": [
+    {
+     "text": " 1.000",
+     "startMs": 350,
+     "endMs": 670,
+     "timestampMs": 510,
+     "confidence": null
+    },
+    {
+     "text": " entrevistas",
+     "startMs": 670,
+     "endMs": 1150,
+     "timestampMs": 910,
+     "confidence": null
+    },
+    {
+     "text": " domiciliares",
+     "startMs": 1150,
+     "endMs": 1870,
+     "timestampMs": 1510,
+     "confidence": null
+    },
+    {
+     "text": " por",
+     "startMs": 1870,
+     "endMs": 2110,
+     "timestampMs": 1990,
+     "confidence": null
+    },
+    {
+     "text": " onda,",
+     "startMs": 2110,
+     "endMs": 2430,
+     "timestampMs": 2270,
+     "confidence": null
+    },
+    {
+     "text": " com",
+     "startMs": 2430,
+     "endMs": 2590,
+     "timestampMs": 2510,
+     "confidence": null
+    },
+    {
+     "text": " cotas.",
+     "startMs": 2590,
+     "endMs": 3230,
+     "timestampMs": 2910,
+     "confidence": null
+    },
+    {
+     "text": " Margem",
+     "startMs": 3230,
+     "endMs": 3630,
+     "timestampMs": 3430,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 3630,
+     "endMs": 3870,
+     "timestampMs": 3750,
+     "confidence": null
+    },
+    {
+     "text": " erro",
+     "startMs": 3870,
+     "endMs": 4190,
+     "timestampMs": 4030,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 4190,
+     "endMs": 4350,
+     "timestampMs": 4270,
+     "confidence": null
+    },
+    {
+     "text": " 3,1",
+     "startMs": 4350,
+     "endMs": 5230,
+     "timestampMs": 4790,
+     "confidence": null
+    },
+    {
+     "text": " pontos.",
+     "startMs": 5230,
+     "endMs": 5680,
+     "timestampMs": 5455,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "plano-acao",
+   "compassos": 4,
+   "fimNarracao": 172,
+   "frases": [
+    {
+     "legenda": "Cada número vira ação: presença no território, plano de 90 dias e comunicação de resultado.",
+     "inicio": 10,
+     "fim": 172
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Cada",
+     "startMs": 350,
+     "endMs": 590,
+     "timestampMs": 470,
+     "confidence": null
+    },
+    {
+     "text": " número",
+     "startMs": 590,
+     "endMs": 910,
+     "timestampMs": 750,
+     "confidence": null
+    },
+    {
+     "text": " vira",
+     "startMs": 910,
+     "endMs": 1310,
+     "timestampMs": 1110,
+     "confidence": null
+    },
+    {
+     "text": " ação:",
+     "startMs": 1310,
+     "endMs": 1790,
+     "timestampMs": 1550,
+     "confidence": null
+    },
+    {
+     "text": " presença",
+     "startMs": 1790,
+     "endMs": 2190,
+     "timestampMs": 1990,
+     "confidence": null
+    },
+    {
+     "text": " no",
+     "startMs": 2190,
+     "endMs": 2350,
+     "timestampMs": 2270,
+     "confidence": null
+    },
+    {
+     "text": " território,",
+     "startMs": 2350,
+     "endMs": 3070,
+     "timestampMs": 2710,
+     "confidence": null
+    },
+    {
+     "text": " plano",
+     "startMs": 3070,
+     "endMs": 3390,
+     "timestampMs": 3230,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 3390,
+     "endMs": 3550,
+     "timestampMs": 3470,
+     "confidence": null
+    },
+    {
+     "text": " 90",
+     "startMs": 3550,
+     "endMs": 3950,
+     "timestampMs": 3750,
+     "confidence": null
+    },
+    {
+     "text": " dias",
+     "startMs": 3950,
+     "endMs": 4270,
+     "timestampMs": 4110,
+     "confidence": null
+    },
+    {
+     "text": " e",
+     "startMs": 4270,
+     "endMs": 4510,
+     "timestampMs": 4390,
+     "confidence": null
+    },
+    {
+     "text": " comunicação",
+     "startMs": 4510,
+     "endMs": 5070,
+     "timestampMs": 4790,
+     "confidence": null
+    },
+    {
+     "text": " de",
+     "startMs": 5070,
+     "endMs": 5230,
+     "timestampMs": 5150,
+     "confidence": null
+    },
+    {
+     "text": " resultado.",
+     "startMs": 5230,
+     "endMs": 5720,
+     "timestampMs": 5475,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "estrategia-entrega",
+   "compassos": 4,
+   "fimNarracao": 193,
+   "frases": [
+    {
+     "legenda": "Anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito.",
+     "inicio": 10,
+     "fim": 193
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Anunciar",
+     "startMs": 430,
+     "endMs": 990,
+     "timestampMs": 710,
+     "confidence": null
+    },
+    {
+     "text": " antes,",
+     "startMs": 990,
+     "endMs": 1390,
+     "timestampMs": 1190,
+     "confidence": null
+    },
+    {
+     "text": " mostrar",
+     "startMs": 1390,
+     "endMs": 1870,
+     "timestampMs": 1630,
+     "confidence": null
+    },
+    {
+     "text": " durante,",
+     "startMs": 1870,
+     "endMs": 2350,
+     "timestampMs": 2110,
+     "confidence": null
+    },
+    {
+     "text": " entregar",
+     "startMs": 2350,
+     "endMs": 2830,
+     "timestampMs": 2590,
+     "confidence": null
+    },
+    {
+     "text": " e",
+     "startMs": 2830,
+     "endMs": 2990,
+     "timestampMs": 2910,
+     "confidence": null
+    },
+    {
+     "text": " provar.",
+     "startMs": 2990,
+     "endMs": 3390,
+     "timestampMs": 3190,
+     "confidence": null
+    },
+    {
+     "text": " A",
+     "startMs": 3390,
+     "endMs": 3550,
+     "timestampMs": 3470,
+     "confidence": null
+    },
+    {
+     "text": " pesquisa",
+     "startMs": 3550,
+     "endMs": 3950,
+     "timestampMs": 3750,
+     "confidence": null
+    },
+    {
+     "text": " mede",
+     "startMs": 3950,
+     "endMs": 4430,
+     "timestampMs": 4190,
+     "confidence": null
+    },
+    {
+     "text": " conhecimento,",
+     "startMs": 4430,
+     "endMs": 5230,
+     "timestampMs": 4830,
+     "confidence": null
+    },
+    {
+     "text": " atribuição",
+     "startMs": 5230,
+     "endMs": 5790,
+     "timestampMs": 5510,
+     "confidence": null
+    },
+    {
+     "text": " e",
+     "startMs": 5790,
+     "endMs": 5950,
+     "timestampMs": 5870,
+     "confidence": null
+    },
+    {
+     "text": " efeito.",
+     "startMs": 5950,
+     "endMs": 6446,
+     "timestampMs": 6198,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "reeleicao",
+   "compassos": 4,
+   "fimNarracao": 200,
+   "frases": [
+    {
+     "legenda": "Em 2027, medir, corrigir e construir a narrativa. Em 2028, chegar pronto.",
+     "inicio": 10,
+     "fim": 200
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Em",
+     "startMs": 350,
+     "endMs": 590,
+     "timestampMs": 470,
+     "confidence": null
+    },
+    {
+     "text": " 2027,",
+     "startMs": 590,
+     "endMs": 1490,
+     "timestampMs": 1040,
+     "confidence": null
+    },
+    {
+     "text": " medir,",
+     "startMs": 1870,
+     "endMs": 2510,
+     "timestampMs": 2190,
+     "confidence": null
+    },
+    {
+     "text": " corrigir",
+     "startMs": 2510,
+     "endMs": 2990,
+     "timestampMs": 2750,
+     "confidence": null
+    },
+    {
+     "text": " e",
+     "startMs": 2990,
+     "endMs": 3070,
+     "timestampMs": 3030,
+     "confidence": null
+    },
+    {
+     "text": " construir",
+     "startMs": 3070,
+     "endMs": 3470,
+     "timestampMs": 3270,
+     "confidence": null
+    },
+    {
+     "text": " a",
+     "startMs": 3470,
+     "endMs": 3550,
+     "timestampMs": 3510,
+     "confidence": null
+    },
+    {
+     "text": " narrativa.",
+     "startMs": 3550,
+     "endMs": 4350,
+     "timestampMs": 3950,
+     "confidence": null
+    },
+    {
+     "text": " Em",
+     "startMs": 4350,
+     "endMs": 4590,
+     "timestampMs": 4470,
+     "confidence": null
+    },
+    {
+     "text": " 2028,",
+     "startMs": 4590,
+     "endMs": 5490,
+     "timestampMs": 5040,
+     "confidence": null
+    },
+    {
+     "text": " chegar",
+     "startMs": 5790,
+     "endMs": 6190,
+     "timestampMs": 5990,
+     "confidence": null
+    },
+    {
+     "text": " pronto.",
+     "startMs": 6190,
+     "endMs": 6674,
+     "timestampMs": 6432,
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "inteligencia-continua",
+   "compassos": 4,
+   "fimNarracao": 157,
+   "frases": [
+    {
+     "legenda": "Entre as ondas, um radar contínuo: clipping, demandas, votação por zona e grupos focais.",
+     "inicio": 10,
+     "fim": 157
+    }
+   ],
+   "legendas": [
+    {
+     "text": " Entre",
+     "startMs": 350,
+     "endMs": 590,
+     "timestampMs": 470,
+     "confidence": null
+    },
+    {
+     "text": " as",
+     "startMs": 590,
+     "endMs": 750,
+     "timestampMs": 670,
+     "confidence": null
+    },
+    {
+     "text": " ondas,",
+     "startMs": 750,
+     "endMs": 1150,
+     "timestampMs": 950,
+     "confidence": null
+    },
+    {
+     "text": " um",
+     "startMs": 1150,
+     "endMs": 1310,
+     "timestampMs": 1230,
+     "confidence": null
+    },
+    {
+     "text": " radar",
+     "startMs": 1310,
+     "endMs": 1630,
+     "timestampMs": 1470,
+     "confidence": null
+    },
+    {
+     "text": " contínuo:",
+     "startMs": 1630,
+     "endMs": 2190,
+     "timestampMs": 1910,
+     "confidence": null
+    },
+    {
+     "text": " clipping,",
+     "startMs": 2190,
+     "endMs": 2750,
+     "timestampMs": 2470,
+     "confidence": null
+    },
+    {
+     "text": " demandas,",
+     "startMs": 2750,
+     "endMs": 3310,
+     "timestampMs": 3030,
+     "confidence": null
+    },
+    {
+     "text": " votação",
      "startMs": 3310,
      "endMs": 3790,
      "timestampMs": 3550,
@@ -1987,1414 +1646,259 @@
      "confidence": null
     },
     {
-     "text": " sexo,",
+     "text": " zona",
      "startMs": 3950,
-     "endMs": 4430,
-     "timestampMs": 4190,
-     "confidence": null
-    },
-    {
-     "text": " idade,",
-     "startMs": 4430,
-     "endMs": 4990,
-     "timestampMs": 4710,
-     "confidence": null
-    },
-    {
-     "text": " escolaridade",
-     "startMs": 4990,
-     "endMs": 5710,
-     "timestampMs": 5350,
+     "endMs": 4190,
+     "timestampMs": 4070,
      "confidence": null
     },
     {
      "text": " e",
-     "startMs": 5710,
-     "endMs": 5870,
-     "timestampMs": 5790,
-     "confidence": null
-    },
-    {
-     "text": " região.",
-     "startMs": 5870,
-     "endMs": 6350,
-     "timestampMs": 6110,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 6350,
-     "endMs": 6510,
-     "timestampMs": 6430,
-     "confidence": null
-    },
-    {
-     "text": " margem",
-     "startMs": 6510,
-     "endMs": 6830,
-     "timestampMs": 6670,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 6830,
-     "endMs": 6990,
-     "timestampMs": 6910,
-     "confidence": null
-    },
-    {
-     "text": " erro",
-     "startMs": 6990,
-     "endMs": 7310,
-     "timestampMs": 7150,
-     "confidence": null
-    },
-    {
-     "text": " estimada",
-     "startMs": 7310,
-     "endMs": 7870,
-     "timestampMs": 7590,
-     "confidence": null
-    },
-    {
-     "text": " é",
-     "startMs": 7870,
-     "endMs": 8030,
-     "timestampMs": 7950,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 8030,
-     "endMs": 8190,
-     "timestampMs": 8110,
-     "confidence": null
-    },
-    {
-     "text": " 3,1",
-     "startMs": 8190,
-     "endMs": 9070,
-     "timestampMs": 8630,
-     "confidence": null
-    },
-    {
-     "text": " pontos",
-     "startMs": 9070,
-     "endMs": 9470,
-     "timestampMs": 9270,
-     "confidence": null
-    },
-    {
-     "text": " percentuais.",
-     "startMs": 9470,
-     "endMs": 10270,
-     "timestampMs": 9870,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "plano-acao",
-   "compassos": 7,
-   "fimNarracao": 375,
-   "frases": [
-    {
-     "legenda": "Do número ao plano de ação. Rejeição alta numa região pede presença do prefeito no território. Secretaria mal avaliada pede plano de 90 dias. Entrega desconhecida pede comunicação de resultado.",
-     "inicio": 10,
-     "fim": 375
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Do",
-     "startMs": 350,
-     "endMs": 590,
-     "timestampMs": 470,
-     "confidence": null
-    },
-    {
-     "text": " número",
-     "startMs": 590,
-     "endMs": 990,
-     "timestampMs": 790,
-     "confidence": null
-    },
-    {
-     "text": " ao",
-     "startMs": 990,
-     "endMs": 1230,
-     "timestampMs": 1110,
-     "confidence": null
-    },
-    {
-     "text": " plano",
-     "startMs": 1230,
-     "endMs": 1470,
-     "timestampMs": 1350,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 1470,
-     "endMs": 1550,
-     "timestampMs": 1510,
-     "confidence": null
-    },
-    {
-     "text": " ação.",
-     "startMs": 1550,
-     "endMs": 1950,
-     "timestampMs": 1750,
-     "confidence": null
-    },
-    {
-     "text": " Rejeição",
-     "startMs": 1950,
-     "endMs": 2510,
-     "timestampMs": 2230,
-     "confidence": null
-    },
-    {
-     "text": " alta",
-     "startMs": 2510,
-     "endMs": 2830,
-     "timestampMs": 2670,
-     "confidence": null
-    },
-    {
-     "text": " numa",
-     "startMs": 2830,
-     "endMs": 3150,
-     "timestampMs": 2990,
-     "confidence": null
-    },
-    {
-     "text": " região",
-     "startMs": 3150,
-     "endMs": 3550,
-     "timestampMs": 3350,
-     "confidence": null
-    },
-    {
-     "text": " pede",
-     "startMs": 3550,
-     "endMs": 4030,
-     "timestampMs": 3790,
-     "confidence": null
-    },
-    {
-     "text": " presença",
-     "startMs": 4030,
-     "endMs": 4510,
+     "startMs": 4190,
+     "endMs": 4350,
      "timestampMs": 4270,
      "confidence": null
     },
     {
-     "text": " do",
-     "startMs": 4510,
-     "endMs": 4590,
-     "timestampMs": 4550,
-     "confidence": null
-    },
-    {
-     "text": " prefeito",
-     "startMs": 4590,
-     "endMs": 5150,
-     "timestampMs": 4870,
-     "confidence": null
-    },
-    {
-     "text": " no",
-     "startMs": 5150,
-     "endMs": 5310,
-     "timestampMs": 5230,
-     "confidence": null
-    },
-    {
-     "text": " território.",
-     "startMs": 5310,
-     "endMs": 5870,
-     "timestampMs": 5590,
-     "confidence": null
-    },
-    {
-     "text": " Secretaria",
-     "startMs": 5870,
-     "endMs": 6590,
-     "timestampMs": 6230,
-     "confidence": null
-    },
-    {
-     "text": " mal",
-     "startMs": 6590,
-     "endMs": 6830,
-     "timestampMs": 6710,
-     "confidence": null
-    },
-    {
-     "text": " avaliada",
-     "startMs": 6830,
-     "endMs": 7470,
-     "timestampMs": 7150,
-     "confidence": null
-    },
-    {
-     "text": " pede",
-     "startMs": 7470,
-     "endMs": 7870,
-     "timestampMs": 7670,
-     "confidence": null
-    },
-    {
-     "text": " plano",
-     "startMs": 7870,
-     "endMs": 8190,
-     "timestampMs": 8030,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 8190,
-     "endMs": 8350,
-     "timestampMs": 8270,
-     "confidence": null
-    },
-    {
-     "text": " 90",
-     "startMs": 8350,
-     "endMs": 8750,
-     "timestampMs": 8550,
-     "confidence": null
-    },
-    {
-     "text": " dias.",
-     "startMs": 8750,
-     "endMs": 9310,
-     "timestampMs": 9030,
-     "confidence": null
-    },
-    {
-     "text": " Entrega",
-     "startMs": 9310,
-     "endMs": 9790,
-     "timestampMs": 9550,
-     "confidence": null
-    },
-    {
-     "text": " desconhecida",
-     "startMs": 9790,
-     "endMs": 10670,
-     "timestampMs": 10230,
-     "confidence": null
-    },
-    {
-     "text": " pede",
-     "startMs": 10670,
-     "endMs": 11150,
-     "timestampMs": 10910,
-     "confidence": null
-    },
-    {
-     "text": " comunicação",
-     "startMs": 11150,
-     "endMs": 11710,
-     "timestampMs": 11430,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 11710,
-     "endMs": 11870,
-     "timestampMs": 11790,
-     "confidence": null
-    },
-    {
-     "text": " resultado.",
-     "startMs": 11870,
-     "endMs": 12504,
-     "timestampMs": 12187,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "estrategia-entrega",
-   "compassos": 5,
-   "fimNarracao": 259,
-   "frases": [
-    {
-     "legenda": "Mostrar o que está sendo feito: anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito na avaliação.",
-     "inicio": 10,
-     "fim": 259
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Mostrar",
-     "startMs": 350,
-     "endMs": 750,
-     "timestampMs": 550,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 750,
-     "endMs": 830,
-     "timestampMs": 790,
-     "confidence": null
-    },
-    {
-     "text": " que",
-     "startMs": 830,
-     "endMs": 990,
-     "timestampMs": 910,
-     "confidence": null
-    },
-    {
-     "text": " está",
-     "startMs": 990,
-     "endMs": 1150,
-     "timestampMs": 1070,
-     "confidence": null
-    },
-    {
-     "text": " sendo",
-     "startMs": 1150,
-     "endMs": 1470,
-     "timestampMs": 1310,
-     "confidence": null
-    },
-    {
-     "text": " feito:",
-     "startMs": 1470,
-     "endMs": 1950,
-     "timestampMs": 1710,
-     "confidence": null
-    },
-    {
-     "text": " anunciar",
-     "startMs": 1950,
-     "endMs": 2510,
-     "timestampMs": 2230,
-     "confidence": null
-    },
-    {
-     "text": " antes,",
-     "startMs": 2510,
-     "endMs": 2990,
-     "timestampMs": 2750,
-     "confidence": null
-    },
-    {
-     "text": " mostrar",
-     "startMs": 2990,
-     "endMs": 3390,
-     "timestampMs": 3190,
-     "confidence": null
-    },
-    {
-     "text": " durante,",
-     "startMs": 3390,
-     "endMs": 3870,
-     "timestampMs": 3630,
-     "confidence": null
-    },
-    {
-     "text": " entregar",
-     "startMs": 3870,
-     "endMs": 4350,
-     "timestampMs": 4110,
-     "confidence": null
-    },
-    {
-     "text": " e",
+     "text": " grupos",
      "startMs": 4350,
-     "endMs": 4510,
-     "timestampMs": 4430,
-     "confidence": null
-    },
-    {
-     "text": " provar.",
-     "startMs": 4510,
-     "endMs": 4910,
-     "timestampMs": 4710,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 4910,
-     "endMs": 4990,
-     "timestampMs": 4950,
-     "confidence": null
-    },
-    {
-     "text": " pesquisa",
-     "startMs": 4990,
-     "endMs": 5390,
-     "timestampMs": 5190,
-     "confidence": null
-    },
-    {
-     "text": " mede",
-     "startMs": 5390,
-     "endMs": 5870,
-     "timestampMs": 5630,
-     "confidence": null
-    },
-    {
-     "text": " conhecimento,",
-     "startMs": 5870,
-     "endMs": 6670,
-     "timestampMs": 6270,
-     "confidence": null
-    },
-    {
-     "text": " atribuição",
-     "startMs": 6670,
-     "endMs": 7310,
-     "timestampMs": 6990,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 7310,
-     "endMs": 7470,
-     "timestampMs": 7390,
-     "confidence": null
-    },
-    {
-     "text": " efeito",
-     "startMs": 7470,
-     "endMs": 7870,
-     "timestampMs": 7670,
-     "confidence": null
-    },
-    {
-     "text": " na",
-     "startMs": 7870,
-     "endMs": 8030,
-     "timestampMs": 7950,
-     "confidence": null
-    },
-    {
-     "text": " avaliação.",
-     "startMs": 8030,
-     "endMs": 8642,
-     "timestampMs": 8336,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "reeleicao",
-   "compassos": 7,
-   "fimNarracao": 337,
-   "frases": [
-    {
-     "legenda": "Do mandato para a reeleição. No primeiro semestre de 2027, medir e corrigir. No segundo, construir a narrativa. Em 2028, chegar pronto, com a Onda 4 em janeiro.",
-     "inicio": 10,
-     "fim": 337
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Do",
-     "startMs": 350,
-     "endMs": 590,
-     "timestampMs": 470,
-     "confidence": null
-    },
-    {
-     "text": " mandato",
-     "startMs": 590,
-     "endMs": 990,
-     "timestampMs": 790,
-     "confidence": null
-    },
-    {
-     "text": " para",
-     "startMs": 990,
-     "endMs": 1070,
-     "timestampMs": 1030,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 1070,
-     "endMs": 1150,
-     "timestampMs": 1110,
-     "confidence": null
-    },
-    {
-     "text": " reeleição.",
-     "startMs": 1150,
-     "endMs": 1950,
-     "timestampMs": 1550,
-     "confidence": null
-    },
-    {
-     "text": " No",
-     "startMs": 1950,
-     "endMs": 2110,
-     "timestampMs": 2030,
-     "confidence": null
-    },
-    {
-     "text": " primeiro",
-     "startMs": 2110,
-     "endMs": 2350,
-     "timestampMs": 2230,
-     "confidence": null
-    },
-    {
-     "text": " semestre",
-     "startMs": 2350,
-     "endMs": 2830,
-     "timestampMs": 2590,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 2830,
-     "endMs": 2990,
-     "timestampMs": 2910,
-     "confidence": null
-    },
-    {
-     "text": " 2027,",
-     "startMs": 2990,
-     "endMs": 3890,
-     "timestampMs": 3440,
-     "confidence": null
-    },
-    {
-     "text": " medir",
-     "startMs": 4270,
-     "endMs": 4750,
+     "endMs": 4670,
      "timestampMs": 4510,
      "confidence": null
     },
     {
-     "text": " e",
-     "startMs": 4750,
-     "endMs": 4830,
-     "timestampMs": 4790,
-     "confidence": null
-    },
-    {
-     "text": " corrigir.",
-     "startMs": 4830,
-     "endMs": 5550,
-     "timestampMs": 5190,
-     "confidence": null
-    },
-    {
-     "text": " No",
-     "startMs": 5550,
-     "endMs": 5710,
-     "timestampMs": 5630,
-     "confidence": null
-    },
-    {
-     "text": " segundo,",
-     "startMs": 5710,
-     "endMs": 6270,
-     "timestampMs": 5990,
-     "confidence": null
-    },
-    {
-     "text": " construir",
-     "startMs": 6270,
-     "endMs": 6750,
-     "timestampMs": 6510,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 6750,
-     "endMs": 6910,
-     "timestampMs": 6830,
-     "confidence": null
-    },
-    {
-     "text": " narrativa.",
-     "startMs": 6910,
-     "endMs": 7550,
-     "timestampMs": 7230,
-     "confidence": null
-    },
-    {
-     "text": " Em",
-     "startMs": 7550,
-     "endMs": 7790,
-     "timestampMs": 7670,
-     "confidence": null
-    },
-    {
-     "text": " 2028,",
-     "startMs": 7790,
-     "endMs": 8690,
-     "timestampMs": 8240,
-     "confidence": null
-    },
-    {
-     "text": " chegar",
-     "startMs": 8990,
-     "endMs": 9390,
-     "timestampMs": 9190,
-     "confidence": null
-    },
-    {
-     "text": " pronto,",
-     "startMs": 9390,
-     "endMs": 9630,
-     "timestampMs": 9510,
-     "confidence": null
-    },
-    {
-     "text": " com",
-     "startMs": 9630,
-     "endMs": 9790,
-     "timestampMs": 9710,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 9790,
-     "endMs": 10030,
-     "timestampMs": 9910,
-     "confidence": null
-    },
-    {
-     "text": " Onda",
-     "startMs": 10030,
-     "endMs": 10350,
-     "timestampMs": 10190,
-     "confidence": null
-    },
-    {
-     "text": " 4",
-     "startMs": 10350,
-     "endMs": 10590,
-     "timestampMs": 10470,
-     "confidence": null
-    },
-    {
-     "text": " em",
-     "startMs": 10590,
-     "endMs": 10750,
-     "timestampMs": 10670,
-     "confidence": null
-    },
-    {
-     "text": " janeiro.",
-     "startMs": 10750,
-     "endMs": 11233,
-     "timestampMs": 10992,
-     "confidence": null
-    }
-   ]
-  },
-  {
-   "id": "inteligencia-continua",
-   "compassos": 7,
-   "fimNarracao": 351,
-   "frases": [
-    {
-     "legenda": "Entre uma onda e outra, um radar contínuo: clipping diário, demandas das secretarias, votação de 2024 por zona e grupos focais. A pesquisa mede o quê, o grupo focal explica o porquê.",
-     "inicio": 10,
-     "fim": 351
-    }
-   ],
-   "legendas": [
-    {
-     "text": " Entre",
-     "startMs": 350,
-     "endMs": 590,
-     "timestampMs": 470,
-     "confidence": null
-    },
-    {
-     "text": " uma",
-     "startMs": 590,
-     "endMs": 830,
-     "timestampMs": 710,
-     "confidence": null
-    },
-    {
-     "text": " onda",
-     "startMs": 830,
-     "endMs": 1070,
-     "timestampMs": 950,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 1070,
-     "endMs": 1230,
-     "timestampMs": 1150,
-     "confidence": null
-    },
-    {
-     "text": " outra,",
-     "startMs": 1230,
-     "endMs": 1550,
-     "timestampMs": 1390,
-     "confidence": null
-    },
-    {
-     "text": " um",
-     "startMs": 1550,
-     "endMs": 1710,
-     "timestampMs": 1630,
-     "confidence": null
-    },
-    {
-     "text": " radar",
-     "startMs": 1710,
-     "endMs": 2110,
-     "timestampMs": 1910,
-     "confidence": null
-    },
-    {
-     "text": " contínuo:",
-     "startMs": 2110,
-     "endMs": 2670,
-     "timestampMs": 2390,
-     "confidence": null
-    },
-    {
-     "text": " clipping",
-     "startMs": 2670,
-     "endMs": 3150,
-     "timestampMs": 2910,
-     "confidence": null
-    },
-    {
-     "text": " diário,",
-     "startMs": 3150,
-     "endMs": 3630,
-     "timestampMs": 3390,
-     "confidence": null
-    },
-    {
-     "text": " demandas",
-     "startMs": 3630,
-     "endMs": 4030,
-     "timestampMs": 3830,
-     "confidence": null
-    },
-    {
-     "text": " das",
-     "startMs": 4030,
-     "endMs": 4190,
-     "timestampMs": 4110,
-     "confidence": null
-    },
-    {
-     "text": " secretarias,",
-     "startMs": 4190,
-     "endMs": 5090,
-     "timestampMs": 4640,
-     "confidence": null
-    },
-    {
-     "text": " votação",
-     "startMs": 5150,
-     "endMs": 5550,
-     "timestampMs": 5350,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 5550,
-     "endMs": 5710,
-     "timestampMs": 5630,
-     "confidence": null
-    },
-    {
-     "text": " 2024",
-     "startMs": 5710,
-     "endMs": 6610,
-     "timestampMs": 6160,
-     "confidence": null
-    },
-    {
-     "text": " por",
-     "startMs": 6830,
-     "endMs": 7070,
-     "timestampMs": 6950,
-     "confidence": null
-    },
-    {
-     "text": " zona",
-     "startMs": 7070,
-     "endMs": 7470,
-     "timestampMs": 7270,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 7470,
-     "endMs": 7630,
-     "timestampMs": 7550,
-     "confidence": null
-    },
-    {
-     "text": " grupos",
-     "startMs": 7630,
-     "endMs": 7950,
-     "timestampMs": 7790,
-     "confidence": null
-    },
-    {
      "text": " focais.",
-     "startMs": 7950,
-     "endMs": 8590,
-     "timestampMs": 8270,
-     "confidence": null
-    },
-    {
-     "text": " A",
-     "startMs": 8590,
-     "endMs": 8750,
-     "timestampMs": 8670,
-     "confidence": null
-    },
-    {
-     "text": " pesquisa",
-     "startMs": 8750,
-     "endMs": 9230,
-     "timestampMs": 8990,
-     "confidence": null
-    },
-    {
-     "text": " mede",
-     "startMs": 9230,
-     "endMs": 9630,
-     "timestampMs": 9430,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 9630,
-     "endMs": 9710,
-     "timestampMs": 9670,
-     "confidence": null
-    },
-    {
-     "text": " quê,",
-     "startMs": 9710,
-     "endMs": 10030,
-     "timestampMs": 9870,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 10030,
-     "endMs": 10190,
-     "timestampMs": 10110,
-     "confidence": null
-    },
-    {
-     "text": " grupo",
-     "startMs": 10190,
-     "endMs": 10430,
-     "timestampMs": 10310,
-     "confidence": null
-    },
-    {
-     "text": " focal",
-     "startMs": 10430,
-     "endMs": 10830,
-     "timestampMs": 10630,
-     "confidence": null
-    },
-    {
-     "text": " explica",
-     "startMs": 10830,
-     "endMs": 11230,
-     "timestampMs": 11030,
-     "confidence": null
-    },
-    {
-     "text": " o",
-     "startMs": 11230,
-     "endMs": 11310,
-     "timestampMs": 11270,
-     "confidence": null
-    },
-    {
-     "text": " porquê.",
-     "startMs": 11310,
-     "endMs": 11696,
-     "timestampMs": 11503,
+     "startMs": 4670,
+     "endMs": 5240,
+     "timestampMs": 4955,
      "confidence": null
     }
    ]
   },
   {
    "id": "blindagem-juridica",
-   "compassos": 8,
-   "fimNarracao": 418,
+   "compassos": 4,
+   "fimNarracao": 183,
    "frases": [
     {
-     "legenda": "Dentro da lei desde o primeiro dia. Dados internos em 2027, sem divulgar intenção de voto. Nenhum recurso público. Contratação externa. Tudo validado pela assessoria jurídica eleitoral antes de ir a campo.",
+     "legenda": "Dentro da lei: dados internos, nenhum recurso público, contratação externa e validação jurídica.",
      "inicio": 10,
-     "fim": 418
+     "fim": 183
     }
    ],
    "legendas": [
     {
      "text": " Dentro",
      "startMs": 350,
-     "endMs": 750,
-     "timestampMs": 550,
+     "endMs": 670,
+     "timestampMs": 510,
      "confidence": null
     },
     {
      "text": " da",
+     "startMs": 670,
+     "endMs": 750,
+     "timestampMs": 710,
+     "confidence": null
+    },
+    {
+     "text": " lei:",
      "startMs": 750,
-     "endMs": 910,
-     "timestampMs": 830,
+     "endMs": 1150,
+     "timestampMs": 950,
      "confidence": null
     },
     {
-     "text": " lei",
-     "startMs": 910,
-     "endMs": 1230,
-     "timestampMs": 1070,
-     "confidence": null
-    },
-    {
-     "text": " desde",
-     "startMs": 1230,
+     "text": " dados",
+     "startMs": 1150,
      "endMs": 1550,
-     "timestampMs": 1390,
+     "timestampMs": 1350,
      "confidence": null
     },
     {
-     "text": " o",
+     "text": " internos,",
      "startMs": 1550,
-     "endMs": 1710,
-     "timestampMs": 1630,
-     "confidence": null
-    },
-    {
-     "text": " primeiro",
-     "startMs": 1710,
-     "endMs": 2030,
+     "endMs": 2190,
      "timestampMs": 1870,
      "confidence": null
     },
     {
-     "text": " dia.",
-     "startMs": 2030,
-     "endMs": 2510,
-     "timestampMs": 2270,
-     "confidence": null
-    },
-    {
-     "text": " Dados",
-     "startMs": 2510,
-     "endMs": 2910,
-     "timestampMs": 2710,
-     "confidence": null
-    },
-    {
-     "text": " internos",
-     "startMs": 2910,
-     "endMs": 3390,
-     "timestampMs": 3150,
-     "confidence": null
-    },
-    {
-     "text": " em",
-     "startMs": 3390,
-     "endMs": 3550,
-     "timestampMs": 3470,
-     "confidence": null
-    },
-    {
-     "text": " 2027,",
-     "startMs": 3550,
-     "endMs": 4450,
-     "timestampMs": 4000,
-     "confidence": null
-    },
-    {
-     "text": " sem",
-     "startMs": 4910,
-     "endMs": 5150,
-     "timestampMs": 5030,
-     "confidence": null
-    },
-    {
-     "text": " divulgar",
-     "startMs": 5150,
-     "endMs": 5790,
-     "timestampMs": 5470,
-     "confidence": null
-    },
-    {
-     "text": " intenção",
-     "startMs": 5790,
-     "endMs": 6190,
-     "timestampMs": 5990,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 6190,
-     "endMs": 6350,
-     "timestampMs": 6270,
-     "confidence": null
-    },
-    {
-     "text": " voto.",
-     "startMs": 6350,
-     "endMs": 6830,
-     "timestampMs": 6590,
-     "confidence": null
-    },
-    {
-     "text": " Nenhum",
-     "startMs": 6830,
-     "endMs": 7390,
-     "timestampMs": 7110,
+     "text": " nenhum",
+     "startMs": 2190,
+     "endMs": 2590,
+     "timestampMs": 2390,
      "confidence": null
     },
     {
      "text": " recurso",
-     "startMs": 7390,
-     "endMs": 7950,
-     "timestampMs": 7670,
+     "startMs": 2590,
+     "endMs": 3070,
+     "timestampMs": 2830,
      "confidence": null
     },
     {
-     "text": " público.",
-     "startMs": 7950,
-     "endMs": 8670,
-     "timestampMs": 8310,
+     "text": " público,",
+     "startMs": 3070,
+     "endMs": 3710,
+     "timestampMs": 3390,
      "confidence": null
     },
     {
-     "text": " Contratação",
-     "startMs": 8670,
-     "endMs": 9470,
-     "timestampMs": 9070,
+     "text": " contratação",
+     "startMs": 3710,
+     "endMs": 4350,
+     "timestampMs": 4030,
      "confidence": null
     },
     {
-     "text": " externa.",
-     "startMs": 9470,
-     "endMs": 10110,
-     "timestampMs": 9790,
+     "text": " externa",
+     "startMs": 4350,
+     "endMs": 4830,
+     "timestampMs": 4590,
      "confidence": null
     },
     {
-     "text": " Tudo",
-     "startMs": 10110,
-     "endMs": 10350,
-     "timestampMs": 10230,
+     "text": " e",
+     "startMs": 4830,
+     "endMs": 4990,
+     "timestampMs": 4910,
      "confidence": null
     },
     {
-     "text": " validado",
-     "startMs": 10350,
-     "endMs": 10910,
-     "timestampMs": 10630,
+     "text": " validação",
+     "startMs": 4990,
+     "endMs": 5470,
+     "timestampMs": 5230,
      "confidence": null
     },
     {
-     "text": " pela",
-     "startMs": 10910,
-     "endMs": 11150,
-     "timestampMs": 11030,
-     "confidence": null
-    },
-    {
-     "text": " assessoria",
-     "startMs": 11150,
-     "endMs": 11710,
-     "timestampMs": 11430,
-     "confidence": null
-    },
-    {
-     "text": " jurídica",
-     "startMs": 11710,
-     "endMs": 12270,
-     "timestampMs": 11990,
-     "confidence": null
-    },
-    {
-     "text": " eleitoral",
-     "startMs": 12270,
-     "endMs": 12910,
-     "timestampMs": 12590,
-     "confidence": null
-    },
-    {
-     "text": " antes",
-     "startMs": 12910,
-     "endMs": 13150,
-     "timestampMs": 13030,
-     "confidence": null
-    },
-    {
-     "text": " de",
-     "startMs": 13150,
-     "endMs": 13310,
-     "timestampMs": 13230,
-     "confidence": null
-    },
-    {
-     "text": " ir",
-     "startMs": 13310,
-     "endMs": 13470,
-     "timestampMs": 13390,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 13470,
-     "endMs": 13630,
-     "timestampMs": 13550,
-     "confidence": null
-    },
-    {
-     "text": " campo.",
-     "startMs": 13630,
-     "endMs": 13940,
-     "timestampMs": 13785,
+     "text": " jurídica.",
+     "startMs": 5470,
+     "endMs": 6089,
+     "timestampMs": 5779,
      "confidence": null
     }
    ]
   },
   {
    "id": "proximos-passos",
-   "compassos": 7,
-   "fimNarracao": 349,
+   "compassos": 4,
+   "fimNarracao": 158,
    "frases": [
     {
-     "legenda": "Próximos passos. Até 23 de dezembro, auditar a pesquisa do adversário. Em janeiro, fechar contrato, instituto e questionário. De 25 a 30 de janeiro, a Onda 1 vai a campo.",
+     "legenda": "Próximos passos: auditar, contratar e, em 25 de janeiro, a Onda 1 vai a campo.",
      "inicio": 10,
-     "fim": 349
+     "fim": 158
     }
    ],
    "legendas": [
     {
      "text": " Próximos",
      "startMs": 350,
-     "endMs": 990,
-     "timestampMs": 670,
+     "endMs": 830,
+     "timestampMs": 590,
      "confidence": null
     },
     {
-     "text": " passos.",
-     "startMs": 990,
-     "endMs": 1710,
-     "timestampMs": 1350,
+     "text": " passos:",
+     "startMs": 830,
+     "endMs": 1230,
+     "timestampMs": 1030,
      "confidence": null
     },
     {
-     "text": " Até",
-     "startMs": 1710,
-     "endMs": 2110,
-     "timestampMs": 1910,
+     "text": " auditar,",
+     "startMs": 1230,
+     "endMs": 1870,
+     "timestampMs": 1550,
      "confidence": null
     },
     {
-     "text": " 23",
-     "startMs": 2110,
-     "endMs": 2830,
-     "timestampMs": 2470,
+     "text": " contratar",
+     "startMs": 1870,
+     "endMs": 2430,
+     "timestampMs": 2150,
      "confidence": null
     },
     {
-     "text": " de",
-     "startMs": 2830,
+     "text": " e,",
+     "startMs": 2430,
+     "endMs": 2670,
+     "timestampMs": 2550,
+     "confidence": null
+    },
+    {
+     "text": " em",
+     "startMs": 2670,
      "endMs": 2910,
-     "timestampMs": 2870,
-     "confidence": null
-    },
-    {
-     "text": " dezembro,",
-     "startMs": 2910,
-     "endMs": 3630,
-     "timestampMs": 3270,
-     "confidence": null
-    },
-    {
-     "text": " auditar",
-     "startMs": 3630,
-     "endMs": 4190,
-     "timestampMs": 3910,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 4190,
-     "endMs": 4270,
-     "timestampMs": 4230,
-     "confidence": null
-    },
-    {
-     "text": " pesquisa",
-     "startMs": 4270,
-     "endMs": 4670,
-     "timestampMs": 4470,
-     "confidence": null
-    },
-    {
-     "text": " do",
-     "startMs": 4670,
-     "endMs": 4830,
-     "timestampMs": 4750,
-     "confidence": null
-    },
-    {
-     "text": " adversário.",
-     "startMs": 4830,
-     "endMs": 5550,
-     "timestampMs": 5190,
-     "confidence": null
-    },
-    {
-     "text": " Em",
-     "startMs": 5550,
-     "endMs": 5710,
-     "timestampMs": 5630,
-     "confidence": null
-    },
-    {
-     "text": " janeiro,",
-     "startMs": 5710,
-     "endMs": 6270,
-     "timestampMs": 5990,
-     "confidence": null
-    },
-    {
-     "text": " fechar",
-     "startMs": 6270,
-     "endMs": 6670,
-     "timestampMs": 6470,
-     "confidence": null
-    },
-    {
-     "text": " contrato,",
-     "startMs": 6670,
-     "endMs": 7230,
-     "timestampMs": 6950,
-     "confidence": null
-    },
-    {
-     "text": " instituto",
-     "startMs": 7230,
-     "endMs": 7790,
-     "timestampMs": 7510,
-     "confidence": null
-    },
-    {
-     "text": " e",
-     "startMs": 7790,
-     "endMs": 7950,
-     "timestampMs": 7870,
-     "confidence": null
-    },
-    {
-     "text": " questionário.",
-     "startMs": 7950,
-     "endMs": 8670,
-     "timestampMs": 8310,
-     "confidence": null
-    },
-    {
-     "text": " De",
-     "startMs": 8670,
-     "endMs": 8830,
-     "timestampMs": 8750,
+     "timestampMs": 2790,
      "confidence": null
     },
     {
      "text": " 25",
-     "startMs": 8830,
-     "endMs": 9470,
-     "timestampMs": 9150,
-     "confidence": null
-    },
-    {
-     "text": " a",
-     "startMs": 9470,
-     "endMs": 9630,
-     "timestampMs": 9550,
-     "confidence": null
-    },
-    {
-     "text": " 30",
-     "startMs": 9630,
-     "endMs": 9950,
-     "timestampMs": 9790,
+     "startMs": 2910,
+     "endMs": 3470,
+     "timestampMs": 3190,
      "confidence": null
     },
     {
      "text": " de",
-     "startMs": 9950,
-     "endMs": 10030,
-     "timestampMs": 9990,
+     "startMs": 3470,
+     "endMs": 3550,
+     "timestampMs": 3510,
      "confidence": null
     },
     {
      "text": " janeiro,",
-     "startMs": 10030,
-     "endMs": 10510,
-     "timestampMs": 10270,
+     "startMs": 3550,
+     "endMs": 4030,
+     "timestampMs": 3790,
      "confidence": null
     },
     {
      "text": " a",
-     "startMs": 10510,
-     "endMs": 10670,
-     "timestampMs": 10590,
+     "startMs": 4030,
+     "endMs": 4190,
+     "timestampMs": 4110,
      "confidence": null
     },
     {
      "text": " Onda",
-     "startMs": 10670,
-     "endMs": 10990,
-     "timestampMs": 10830,
+     "startMs": 4190,
+     "endMs": 4510,
+     "timestampMs": 4350,
      "confidence": null
     },
     {
      "text": " 1",
-     "startMs": 10990,
-     "endMs": 11070,
-     "timestampMs": 11030,
+     "startMs": 4510,
+     "endMs": 4670,
+     "timestampMs": 4590,
      "confidence": null
     },
     {
      "text": " vai",
-     "startMs": 11070,
-     "endMs": 11310,
-     "timestampMs": 11190,
+     "startMs": 4670,
+     "endMs": 4910,
+     "timestampMs": 4790,
      "confidence": null
     },
     {
      "text": " a",
-     "startMs": 11310,
-     "endMs": 11390,
-     "timestampMs": 11350,
+     "startMs": 4910,
+     "endMs": 4990,
+     "timestampMs": 4950,
      "confidence": null
     },
     {
      "text": " campo.",
-     "startMs": 11390,
-     "endMs": 11640,
-     "timestampMs": 11515,
+     "startMs": 4990,
+     "endMs": 5265,
+     "timestampMs": 5127,
      "confidence": null
     }
    ]
   }
  ],
- "mapaTrilha": "IIIIIIIIIR MMMMMM MMMM AAAAAA AAAAAAA MMMMM MMMMM AAAAAA AAAAAA MMMMM MMMMMM AAAAAAA MMMMM AAAAAAA MMMMMMM MMMMMMMM MMMMMMF"
+ "mapaTrilha": "IIIR MMM MMMM AAAA AAAA MMMM MMMM AAAA AAAA MMMM MMMM AAAA MMMM AAAA MMMM MMMM MMMF"
 }

@@ -1,6 +1,6 @@
 # Guia de arte · Pesquisa Presságio 360 em motion (16:9, com narração)
 
-Motion 16:9 (1920x1080, 30 fps, 214 s, 17 cenas) que apresenta o Plano Estratégico de Pesquisas
+Motion 16:9 (1920x1080) **e 9:16 (1080x1920)**, 30 fps, 134 s, 17 cenas de 6 a 8 s, que apresenta o Plano Estratégico de Pesquisas
 2027 do Presságio 360 ao prefeito Capitão Vítor Prado (Timóteo, MG). **Mesma linguagem do vídeo do
 planejamento** (`src/apresentacao`, veja `src/apresentacao/GUIA.md`): fundo escuro, uma ideia forte
 por cena, tipografia grande, números que contam, gráficos que se constroem na fala, momentos em 3D,
@@ -43,35 +43,59 @@ matriz), não resultados.
   últimos 6 quadros ficam sob o corte seguinte. Duração da cena em f: compassos x 60.
 - **A animação segue a fala**: cada elemento entra 4 a 8 quadros antes de a voz dizer a palavra
   (`p("palavra")`). O que a fala não cita entra no tempo musical (múltiplos de 15).
+- A fala é curta (cerca de 5 s por cena): a tela mostra mais do que a voz diz. Use \`p()\` para os
+  beats que a fala cita e tempos musicais para o resto. Se uma palavra do brief não está na fala
+  nova, \`p()\` lança erro: use o tempo musical.
 - Depois da última frase, a cena fica num estado final limpo e legível até o corte. Um movimento
   lento contínuo (câmera, deriva, brilho) evita tela parada.
 
 | # | id | Compassos | Quadros | Início global | Frases (f de início · legenda) |
 |---|---|---|---|---|---|
-| 1 | capa | 10 | 600 | 0 | 48 Presságio 360. Por que pesquisar em 2027. Medir o governo, corrigir a rejeição e posicionar a reeleição. · 305 Em Timóteo, com o prefeito Capitão Vítor Prado. Quatro ondas, de janeiro de 2027 a janeiro de 2028. |
-| 2 | cenario | 6 | 360 | 600 | 10 Ponto de partida. Circula uma pesquisa que não é nossa, e não conhecemos o método. A rejeição é sentida, mas ninguém mediu. A primeira onda cria a nossa linha de base. |
-| 3 | escopo | 4 | 240 | 960 | 10 Seis frentes de medição: Prefeitura, prefeito, secretarias, intenção de voto, Câmara Municipal e reeleição. |
-| 4 | dupla-regua | 6 | 360 | 1200 | 10 Duas réguas para o mesmo mandato. A primeira mede a Prefeitura, a segunda mede o prefeito, e a terceira mostra a diferença. A rejeição automática soma Ruim e Péssimo. |
-| 5 | leitura-diferenca | 7 | 420 | 1560 | 10 Cada combinação pede uma ação. Prefeitura acima: aproximar o prefeito das entregas. Prefeito acima: corrigir a secretaria mais fraca. Os dois em alta: proteger. Os dois em baixa: grupo focal. |
-| 6 | rejeicao | 5 | 300 | 1980 | 10 Dois tipos de rejeição. A rejeição por desempenho é recuperável, e é o alvo. A rejeição de lado é pouco recuperável: respeito, sem confronto. |
-| 7 | metodo | 5 | 300 | 2280 | 10 Do dado à decisão, em ciclos de 90 dias: medir, entender, agir e provar. Relatório sem plano é planilha. |
-| 8 | segmentacao | 6 | 360 | 2580 | 10 Três públicos. A, consolidados: fidelizar. B, indecisos: converter com entrega e proximidade. C, críticos: recuperar quem rejeita por desempenho. |
-| 9 | calendario | 6 | 360 | 2940 | 10 Quatro ondas em treze meses. Janeiro de 2027, maio, setembro, e janeiro de 2028. Três com 1.000 entrevistas, a última com 1.200. |
-| 10 | questionario | 5 | 300 | 3300 | 10 Matriz de conteúdo. A Onda 1 mede tudo. Da Onda 2 em diante o foco muda, mas o núcleo de perguntas se mantém, para comparar com a base. |
-| 11 | metodologia | 6 | 360 | 3600 | 10 Como medimos: 1.000 entrevistas domiciliares por onda, com cotas por sexo, idade, escolaridade e região. A margem de erro estimada é de 3,1 pontos percentuais. |
-| 12 | plano-acao | 7 | 420 | 3960 | 10 Do número ao plano de ação. Rejeição alta numa região pede presença do prefeito no território. Secretaria mal avaliada pede plano de 90 dias. Entrega desconhecida pede comunicação de resultado. |
-| 13 | estrategia-entrega | 5 | 300 | 4380 | 10 Mostrar o que está sendo feito: anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito na avaliação. |
-| 14 | reeleicao | 7 | 420 | 4680 | 10 Do mandato para a reeleição. No primeiro semestre de 2027, medir e corrigir. No segundo, construir a narrativa. Em 2028, chegar pronto, com a Onda 4 em janeiro. |
-| 15 | inteligencia-continua | 7 | 420 | 5100 | 10 Entre uma onda e outra, um radar contínuo: clipping diário, demandas das secretarias, votação de 2024 por zona e grupos focais. A pesquisa mede o quê, o grupo focal explica o porquê. |
-| 16 | blindagem-juridica | 8 | 480 | 5520 | 10 Dentro da lei desde o primeiro dia. Dados internos em 2027, sem divulgar intenção de voto. Nenhum recurso público. Contratação externa. Tudo validado pela assessoria jurídica eleitoral antes de ir a campo. |
-| 17 | proximos-passos | 7 | 420 | 6000 | 10 Próximos passos. Até 23 de dezembro, auditar a pesquisa do adversário. Em janeiro, fechar contrato, instituto e questionário. De 25 a 30 de janeiro, a Onda 1 vai a campo. |
+| 1 | capa | 4 | 240 | 0 | 30 Por que pesquisar em 2027? Quatro ondas para medir o governo em Timóteo. |
+| 2 | cenario | 3 | 180 | 240 | 10 A pesquisa que circula não é nossa. A Onda 1 cria a nossa linha de base. |
+| 3 | escopo | 4 | 240 | 420 | 10 Seis frentes de medição: Prefeitura, prefeito, secretarias, intenção de voto, Câmara Municipal e reeleição. |
+| 4 | dupla-regua | 4 | 240 | 660 | 10 Duas réguas: uma mede a Prefeitura, outra mede o prefeito. Rejeição é Ruim mais Péssimo. |
+| 5 | leitura-diferenca | 4 | 240 | 900 | 10 Cada combinação pede uma ação: aproximar, corrigir, proteger ou investigar com grupo focal. |
+| 6 | rejeicao | 4 | 240 | 1140 | 10 Rejeição por desempenho é recuperável: é o alvo. Rejeição de lado pede respeito, sem confronto. |
+| 7 | metodo | 4 | 240 | 1380 | 10 Ciclos de 90 dias: medir, entender, agir e provar. Relatório sem plano é planilha. |
+| 8 | segmentacao | 4 | 240 | 1620 | 10 Três públicos: A, fidelizar. B, converter. C, recuperar quem rejeita por desempenho. |
+| 9 | calendario | 4 | 240 | 1860 | 10 Janeiro, maio e setembro, com 1.000 entrevistas. Janeiro de 2028, com 1.200. |
+| 10 | questionario | 4 | 240 | 2100 | 10 A Onda 1 mede tudo. Depois o foco muda, mas o núcleo de perguntas fica, para comparar. |
+| 11 | metodologia | 4 | 240 | 2340 | 10 1.000 entrevistas domiciliares por onda, com cotas. Margem de erro de 3,1 pontos. |
+| 12 | plano-acao | 4 | 240 | 2580 | 10 Cada número vira ação: presença no território, plano de 90 dias e comunicação de resultado. |
+| 13 | estrategia-entrega | 4 | 240 | 2820 | 10 Anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito. |
+| 14 | reeleicao | 4 | 240 | 3060 | 10 Em 2027, medir, corrigir e construir a narrativa. Em 2028, chegar pronto. |
+| 15 | inteligencia-continua | 4 | 240 | 3300 | 10 Entre as ondas, um radar contínuo: clipping, demandas, votação por zona e grupos focais. |
+| 16 | blindagem-juridica | 4 | 240 | 3540 | 10 Dentro da lei: dados internos, nenhum recurso público, contratação externa e validação jurídica. |
+| 17 | proximos-passos | 4 | 240 | 3780 | 10 Próximos passos: auditar, contratar e, em 25 de janeiro, a Onda 1 vai a campo. |
 
 Quadro global = início global + f.
+
+## Pedido do cliente (obrigatório em todas as cenas)
+
+- **Título de cada cena de conteúdo no retângulo azul com barra verde**: \`TituloCaixa\` (o retângulo
+  desliza da esquerda, a barra lima cresce, o texto sobe; \`sobre\` = sobretítulo dourado; 56 a 80 px).
+  Use-o em vez do \`Titulo\` solto nas cenas 2 a 17. A abertura pode usar o \`Titulo\` herói.
+- Cards entram em sequência; KPIs e números contam de zero ao valor (\`Contador\`); a escala da
+  dupla régua se preenche; linhas de tabela e as quatro ondas do calendário entram em ordem.
+- O fundo #FBFAF7 (\`COR.papel\`) aparece nos cartões claros de dado (\`Cartao3D variante="claro"\`
+  usa branco; prefira \`COR.papel\` via \`style\` quando fizer sentido). O palco segue escuro, como no
+  vídeo do planejamento.
+
+## Dois formatos (obrigatório)
+
+A mesma cena roda nas composições \`PesquisaPressagio\` (1920x1080) e \`PesquisaPressagioVertical\`
+(1080x1920). Leia o formato com \`useFormato()\` de \`motion/formato.ts\` (\`vertical\`, \`largura\`,
+\`altura\`, \`margem\`, \`conteudo {x0,x1,y0,y1}\`, \`legenda\`) e \`useV()\` (\`v(horizontal, vertical)\`).
+No horizontal, lado a lado; no vertical, empilhado (título no alto, peça principal no meio, apoio
+embaixo), tipos um pouco maiores. Vertical: conteúdo x 72 a 1008, y 230 a 1440; legenda y 1480 a
+1700; HUD topo até y 200 e base a partir de y 1740. Nunca posicione com números fixos de 1920/1080
+sem passar pelo formato. Confira stills dos dois.
 
 ## Tela 16:9
 
 - HUD: topo y 0 a 112 (assinatura à esquerda, marca à direita) e base y 1010 a 1080 (seção e
-  progresso). A abertura (cena 1) e os últimos 150 quadros do vídeo (fim da cena 17) não têm HUD.
+  progresso). A abertura (cena 1) e os últimos 90 quadros do vídeo (fim da cena 17) não têm HUD.
 - **Faixa da legenda: y 900 a 990, em todas as cenas. Nada importante ali.**
 - **Área de conteúdo: x 96 a 1824, y 150 a 868.** Abertura e fechamento podem usar a tela toda,
   menos a faixa da legenda.
@@ -103,7 +127,7 @@ palavra importante. Os cortes já têm swoosh.
 ## Qualidade (checar antes de entregar)
 
 1. `npx tsc --noEmit` e `npx eslint src/pressagio/cenas/<Arquivo>.tsx` limpos.
-2. Stills: `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell node scripts/stills-pesquisa.mjs <pasta> <quadro global> ...`
+2. Stills (16:9; para o vertical, prefixe `COMP=PesquisaPressagioVertical`): `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell node scripts/stills-pesquisa.mjs <pasta> <quadro global> ...`
    (vários quadros por cena: entrada, cada beat da fala, estado final). Folha de contato com ffmpeg e
    olhe de verdade.
 3. Nada cortado, nada no HUD nem na faixa da legenda, contraste bom, hierarquia clara, grade

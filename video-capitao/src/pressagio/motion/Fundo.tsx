@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 import { clamp, COR } from "../marca";
+import { useFormato } from "./formato";
 
 // Grão de filme leve (mesma textura do planejamento), deslocado a cada quadro
 const LADRILHO = 512;
@@ -83,6 +84,7 @@ export const Radar: React.FC<{ x?: number; y?: number; raio?: number; opacidade?
 // faixa de luz, vinheta e grão. Nunca fundo claro.
 export const Fundo: React.FC<{ grade?: boolean; radar?: boolean }> = ({ grade = true, radar = true }) => {
   const frame = useCurrentFrame();
+  const { vertical } = useFormato();
   const luz = interpolate(frame % 300, [0, 300], [-40, 140], clamp);
   return (
     <AbsoluteFill
@@ -92,7 +94,7 @@ export const Fundo: React.FC<{ grade?: boolean; radar?: boolean }> = ({ grade = 
       }}
     >
       {grade ? <Grade opacidade={0.22} /> : null}
-      {radar ? <Radar /> : null}
+      {radar ? vertical ? <Radar x={900} y={420} raio={560} /> : <Radar /> : null}
       <AbsoluteFill
         style={{
           background: `linear-gradient(110deg, transparent ${luz - 12}%, rgba(255,255,255,0.045) ${luz}%, transparent ${luz + 12}%)`,

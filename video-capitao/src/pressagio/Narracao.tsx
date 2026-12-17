@@ -5,13 +5,15 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp, COR, EASE, FONTE_TEXTO } from "./marca";
 import narracao from "./narracao.json";
+import { useFormato } from "./motion/formato";
 import { CENAS, inicioLocal } from "./roteiro";
 
 // Legenda da narração: páginas curtas, palavra falada em lima, sobre faixa navy translúcida.
-// Fica em y 905 a 985, abaixo da área útil das páginas.
+// Fica na faixa da legenda do formato (motion/formato.ts).
 const Legenda: React.FC<{ legendas: Caption[] }> = ({ legendas }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { vertical, legenda } = useFormato();
   const agoraMs = (frame / fps) * 1000;
   const { pages } = useMemo(
     () =>
@@ -39,7 +41,7 @@ const Legenda: React.FC<{ legendas: Caption[] }> = ({ legendas }) => {
           position: "absolute",
           left: 0,
           right: 0,
-          top: 945,
+          top: legenda.centro,
           translate: `0px calc(-50% + ${interpolate(f, [0, 8], [14, 0], { ...clamp, easing: EASE.entrada })}px)`,
           opacity: interpolate(f, [0, 4], [0, 1], clamp),
           display: "flex",
@@ -48,7 +50,7 @@ const Legenda: React.FC<{ legendas: Caption[] }> = ({ legendas }) => {
       >
         <div
           style={{
-            maxWidth: 1560,
+            maxWidth: vertical ? 940 : 1560,
             background: "rgba(11,21,48,0.93)",
             borderLeft: `8px solid ${COR.lima}`,
             borderRadius: 14,
@@ -56,7 +58,7 @@ const Legenda: React.FC<{ legendas: Caption[] }> = ({ legendas }) => {
             textAlign: "center",
             fontFamily: FONTE_TEXTO,
             fontWeight: 700,
-            fontSize: 38,
+            fontSize: vertical ? 46 : 38,
             lineHeight: 1.25,
             color: COR.branco,
             boxShadow: "0 12px 30px rgba(11,21,48,0.28)",
