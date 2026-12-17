@@ -82,6 +82,18 @@ Quadro global = início global + f.
   usa branco; prefira \`COR.papel\` via \`style\` quando fizer sentido). O palco segue escuro, como no
   vídeo do planejamento.
 
+## Branco nas peças (pedido do cliente, obrigatório)
+
+**Pelo menos 30% da tela em superfície clara** (branco #FFFFFF ou papel #FBFAF7, \`COR.branco\` /
+\`COR.papel\`) no estado principal de cada cena de conteúdo (2 a 17, fase de conteúdo). Gráficos,
+escalas, matrizes, tabelas, linhas do tempo e cartões de dado ficam **sobre painel branco**, com
+barras, texto e linhas em navy (\`COR.navy\`, \`COR.texto\`, \`COR.suave\`), lima como ação e
+\`COR.douradoEscuro\` como dourado sobre claro. Nunca barra azul sobre fundo azul. O palco navy, o
+radar e o título no retângulo azul continuam: o contraste entre palco escuro e painel branco é o
+visual. Meça: \`python3 scripts/branco.py <stills>\` (percentual de pixels claros) e chegue a 30% ou
+mais no estado principal de cada cena de conteúdo. Abertura e fechamento podem ficar abaixo, mas
+ganham ao menos um elemento branco forte.
+
 ## Dois formatos (obrigatório)
 
 A mesma cena roda nas composições \`PesquisaPressagio\` (1920x1080) e \`PesquisaPressagioVertical\`
