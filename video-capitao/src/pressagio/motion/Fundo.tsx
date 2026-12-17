@@ -71,7 +71,7 @@ export const Radar: React.FC<{ x?: number; y?: number; raio?: number; opacidade?
           position: "absolute",
           inset: 0,
           borderRadius: "50%",
-          background: `conic-gradient(from ${angulo}deg, rgba(126,211,33,0.22) 0deg, rgba(126,211,33,0.0) 50deg, transparent 360deg)`,
+          background: `conic-gradient(from ${angulo}deg, rgba(126,211,33,0.09) 0deg, rgba(126,211,33,0.0) 40deg, transparent 360deg)`,
           maskImage: "radial-gradient(circle, black 0%, black 68%, transparent 70%)",
           WebkitMaskImage: "radial-gradient(circle, black 0%, black 68%, transparent 70%)",
         }}

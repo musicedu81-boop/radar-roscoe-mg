@@ -58,7 +58,7 @@ echo "Loudness bruto: $I LUFS, ganho: $GANHO dB"
 
 ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$P/lista.txt" \
   -i "$P/audio.wav" -map 0:v -map 1:a \
-  -c:v libx264 -preset "$PRESET" -crf 19 -profile:v high -pix_fmt yuv420p \
+  -c:v libx264 -preset "$PRESET" -crf "${CRF:-19}" -profile:v high -pix_fmt yuv420p \
   -af "volume=${GANHO}dB,aresample=192000,alimiter=limit=0.80:attack=5:release=50:level=false:latency=1,aresample=48000" \
   -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT"
 echo "Pronto: $OUT"

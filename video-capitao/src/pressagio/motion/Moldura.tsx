@@ -12,7 +12,7 @@ export const Moldura: React.FC = () => {
   const { durationInFrames } = useVideoConfig();
   const { vertical, margem: MARGEM, hudBase } = useFormato();
   const entra = inicioDaCena(1);
-  const fimConteudo = durationInFrames - 90; // fechamento (últimos 3 s) sem HUD
+  const fimConteudo = durationInFrames - 128; // fechamento sem HUD (sai com o mergulho no radar da cena 17)
   const visivel =
     interpolate(frame, [entra - 4, entra + 14], [0, 1], { ...clamp, easing: EASE.entrada }) *
     interpolate(frame, [fimConteudo - 14, fimConteudo + 2], [1, 0], clamp);
