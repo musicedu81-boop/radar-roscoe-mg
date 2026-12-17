@@ -3,17 +3,11 @@ import { fade } from "@remotion/transitions/fade";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, Sequence, staticFile, useVideoConfig } from "remotion";
-import { Cena01, Cena02, Cena03, Cena04, Cena05, Cena06 } from "./cenas/Cenas1";
-import { Cena07, Cena08, Cena09, Cena10, Cena11, Cena12 } from "./cenas/Cenas2";
-import { Cena13, Cena14, Cena15, Cena16, Cena17 } from "./cenas/Cenas3";
+import { COMPONENTES } from "./cenas";
 import { COMPASSO, COR } from "./marca";
+import { Moldura } from "./motion/Moldura";
 import { Narracao } from "./Narracao";
 import { CENAS, duracaoDaSequencia, frasesDaCena, inicioDaCena, TRANSICAO } from "./roteiro";
-
-const COMPONENTES: React.FC[] = [
-  Cena01, Cena02, Cena03, Cena04, Cena05, Cena06, Cena07, Cena08, Cena09,
-  Cena10, Cena11, Cena12, Cena13, Cena14, Cena15, Cena16, Cena17,
-];
 
 // Trilha com ducking: baixa enquanto a narração fala e sobe nos respiros
 const useVolumeDaTrilha = (duracao: number) =>
@@ -36,7 +30,8 @@ const useVolumeDaTrilha = (duracao: number) =>
     return vol;
   }, [duracao]);
 
-// Apresentação em motion da pesquisa Presságio 360 (16:9): 17 cenas, corte suave de 400 ms
+// Apresentação em motion da pesquisa Presságio 360 (16:9): 17 cenas no estilo do planejamento
+// (fundo navy, tipografia grande, 3D, HUD), corte suave de 400 ms, sem glitch
 export const Pesquisa: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
   const volume = useVolumeDaTrilha(durationInFrames);
@@ -56,8 +51,9 @@ export const Pesquisa: React.FC = () => {
         ];
   });
   return (
-    <AbsoluteFill style={{ backgroundColor: COR.papel }}>
+    <AbsoluteFill style={{ backgroundColor: COR.navyProfundo }}>
       <TransitionSeries>{itens}</TransitionSeries>
+      <Moldura />
       <Audio
         name="Trilha"
         src={staticFile("pressagio/trilha.wav")}

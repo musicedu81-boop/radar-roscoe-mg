@@ -5,7 +5,28 @@ import narracao from "./narracao.json";
 // (scripts/gerar-narracao.py). A transição de corte suave de 400 ms é centrada no corte.
 export const TRANSICAO = 12;
 
-export const CENAS = narracao.cenas.map((c) => ({ id: c.id, compassos: c.compassos }));
+// Nome da seção no HUD, na ordem das 17 páginas do documento
+const TITULOS: Record<string, string> = {
+  capa: "Abertura",
+  cenario: "Cenário",
+  escopo: "Escopo",
+  "dupla-regua": "Dupla régua",
+  "leitura-diferenca": "Leitura da diferença",
+  rejeicao: "Rejeição",
+  metodo: "Método de trabalho",
+  segmentacao: "Segmentação",
+  calendario: "Calendário",
+  questionario: "Questionário",
+  metodologia: "Metodologia",
+  "plano-acao": "Plano de ação",
+  "estrategia-entrega": "Estratégia de entrega",
+  reeleicao: "Reeleição",
+  "inteligencia-continua": "Inteligência contínua",
+  "blindagem-juridica": "Blindagem jurídica",
+  "proximos-passos": "Próximos passos",
+};
+
+export const CENAS = narracao.cenas.map((c) => ({ id: c.id, compassos: c.compassos, titulo: TITULOS[c.id] ?? c.id }));
 
 export const frasesDaCena = (i: number) => narracao.cenas[i].frases;
 export const fimDaNarracao = (i: number) => narracao.cenas[i].fimNarracao;

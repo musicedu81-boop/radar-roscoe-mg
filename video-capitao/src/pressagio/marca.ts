@@ -17,6 +17,23 @@ export const COR = {
   nota: "#F1EEE2",
   azulClaro: "#E9EEF6",
   douradoFundo: "#F3EDDC",
+  // Motion (fundo escuro)
+  noite: "#08102A", // borda da vinheta
+  tinta: "#FFFFFF", // texto sobre navy
+  tintaSuave: "#AEB8CC", // texto de apoio sobre navy
+  vidro: "rgba(255,255,255,0.06)", // cartão translúcido sobre navy
+  vidroBorda: "rgba(201,183,126,0.35)", // borda dourada do cartão translúcido
+  alerta: "#E0795B", // só para "não", "risco" e "não fecha"
+};
+
+// Faixas da tela 16:9 (motion). Nada importante na faixa da legenda.
+export const ZONA = {
+  hudTopo: 112, // assinatura e logo, y 0 a 112
+  conteudoTopo: 150,
+  conteudoBase: 868, // área de conteúdo: x 96 a 1824, y 150 a 868
+  legendaTopo: 900,
+  legendaBase: 990, // legenda da narração: y 900 a 990
+  hudBase: 1010, // seção e progresso, y 1010 a 1080
 };
 
 export const FONTE_TITULO = "Manrope";
