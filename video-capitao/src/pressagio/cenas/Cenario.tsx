@@ -114,7 +114,7 @@ const Documento: React.FC<{ escala: number }> = ({ escala }) => {
           top: 0,
           width: 190 * escala,
           height: 248 * escala,
-          background: COR.papel,
+          background: "#FBFAF7",
           borderRadius: 10 * escala,
           boxShadow: "0 24px 40px rgba(2,6,20,0.55)",
           transform: `rotateY(${18 + giro}deg) rotateZ(-4deg)`,

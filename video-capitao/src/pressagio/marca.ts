@@ -9,7 +9,7 @@ export const COR = {
   douradoClaro: "#C9B77E", // dourado sobre azul
   douradoEscuro: "#806B37", // dourado sobre papel
   lima: "#7ED321", // sempre com texto navy ou como preenchimento
-  papel: "#FBFAF7",
+  papel: "#D6DEEB", // painel claro das cenas de motion (cinza-azulado: menos branco que o #FBFAF7 do documento)
   branco: "#FFFFFF",
   borda: "#DAD7CB",
   texto: "#2c3a58",
