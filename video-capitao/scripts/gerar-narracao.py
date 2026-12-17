@@ -46,6 +46,14 @@ PAUSA_PONTO = 0.45
 CAUDA_MIN = 1.2  # respiro depois da última frase antes do próximo corte
 CAUDA_ENCAIXE = 0.9  # respiro mínimo quando a voz do Gemini é acelerada para caber na cena
 ANDAMENTO_MAX = 1.25  # acima disso a fala fica corrida demais: gera de novo
+# Caminhos por projeto: o padrão é o planejamento; a pesquisa usa as variáveis NARRACAO_*
+ROTEIRO = os.environ.get("NARRACAO_ROTEIRO", "src/apresentacao/narracao-roteiro.json")
+PASTA_WAV = os.environ.get("NARRACAO_WAV", "public/apresentacao/narracao")
+SAIDA_JSON = os.environ.get("NARRACAO_JSON", "src/apresentacao/narracao.json")
+ALEX = {  # voz local aprovada (Kokoro), usada com NARRACAO_VOZ=alex
+    "motor": "kokoro", "modelo": "kokoro-multi-lang-v1_0", "falante": 43, "nome": "Alex (pt-BR)",
+    "velocidade": 1.1, "pausaVirgula": 0.22, "pausaPonto": 0.34, "tratamento": "locutor",
+}
 CACHE_TTS = "out/cache-tts"  # áudio recebido do Gemini, por texto (fora do git)
 
 # Energia da trilha por cena: letra por compasso (ver gerar-trilha-motion.py)
@@ -256,6 +264,54 @@ def confere(palavras_asr, texto, direcao):
     return ok, resumo
 
 
+def gravar(x, sr, ouvir, gravacoes):
+    """Troca palavras da voz sintética por gravações reais (ex.: a pronúncia de "Timóteo").
+    `gravacoes` mapeia o começo da palavra (sem acento) para o arquivo de áudio. O corte cai no
+    ponto mais silencioso perto dos limites reconhecidos e o volume da gravação é igualado ao da fala."""
+    if not gravacoes:
+        return x
+    janela = int(0.01 * sr)
+
+    def energia(i):
+        return float(np.mean(x[i : i + janela] ** 2))
+
+    def corte(centro_s):
+        c = int(centro_s * sr)
+        folga = int(0.06 * sr)
+        candidatos = range(max(0, c - folga), min(len(x) - janela, c + folga), janela // 2)
+        return min(candidatos, key=energia)
+
+    def rms_voz(y):
+        quadros = [y[i : i + janela] for i in range(0, len(y) - janela, janela)]
+        fortes = [q for q in quadros if 20 * np.log10(np.sqrt(np.mean(q**2)) + 1e-9) > -42]
+        return float(np.sqrt(np.mean(np.concatenate(fortes) ** 2))) if fortes else 1e-3
+
+    palavras = ouvir(x, sr, len(x) / sr)
+    for prefixo, arquivo in gravacoes.items():
+        achadas = [w for w in palavras if chave(w["text"]).startswith(prefixo)]
+        if not achadas:
+            continue
+        bruto = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", arquivo, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+            capture_output=True, check=True,
+        ).stdout
+        clip = aparar(np.frombuffer(bruto, dtype=np.float32).copy(), sr)
+        ganho = min(rms_voz(x) / rms_voz(clip), 4.0)
+        clip = clip * ganho
+        rampa = int(0.008 * sr)
+        clip[:rampa] *= np.linspace(0, 1, rampa)
+        clip[-rampa:] *= np.linspace(1, 0, rampa)
+        for w in reversed(achadas):  # de trás para frente: os índices anteriores não mudam
+            a, b = corte(w["start"]), corte(w["end"])
+            if b <= a:
+                continue
+            esq = x[:a].copy()
+            esq[-rampa:] *= np.linspace(1, 0, min(rampa, len(esq)))[-len(esq[-rampa:]):]
+            dir_ = x[b:].copy()
+            dir_[:rampa] *= np.linspace(0, 1, min(rampa, len(dir_)))[: len(dir_[:rampa])]
+            x = np.concatenate([esq, clip, dir_]).astype(np.float32)
+    return x
+
 def nivelar(x):
     """RMS da fala em -19 dBFS, pico limitado a -1 dBFS."""
     rms = np.sqrt(np.mean(x**2) + 1e-12)
@@ -321,8 +377,9 @@ def legenda(palavra, a, b):
 
 
 def main(dir_tts, dir_asr):
-    roteiro = json.load(open("src/apresentacao/narracao-roteiro.json", encoding="utf-8"))
-    voz = roteiro["voz"]
+    roteiro = json.load(open(ROTEIRO, encoding="utf-8"))
+    voz = ALEX if os.environ.get("NARRACAO_VOZ") == "alex" else roteiro["voz"]
+    gravacoes = roteiro["voz"].get("gravacoes", {})
     gemini = voz.get("motor") == "gemini"
     tts = None if gemini else carregar_tts(dir_tts, voz)
     spec = importlib.util.spec_from_file_location("transcrever", "scripts/transcrever.py")
@@ -336,7 +393,7 @@ def main(dir_tts, dir_asr):
         res = tr.decode(parakeet, x16)
         return tr.words_from_tokens(res.tokens, res.timestamps, 0.0, dur)
 
-    os.makedirs("public/apresentacao/narracao", exist_ok=True)
+    os.makedirs(PASTA_WAV, exist_ok=True)
     saida = {"voz": voz["nome"], "fps": FPS, "cenas": []}
     mapa = []
 
@@ -360,7 +417,7 @@ def main(dir_tts, dir_asr):
             # cada frase saem dos tempos das palavras
             texto_legenda = " ".join(fr["legenda"] for fr in cena["frases"])
             # Espaço da fala dentro da cena travada (minCompassos), com um respiro antes do corte
-            cabe = cena["minCompassos"] * COMPASSO_S - CAUDA_ENCAIXE - entrada
+            cabe = cena["minCompassos"] * COMPASSO_S - CAUDA_ENCAIXE - entrada if voz.get("encaixar", True) else 1e9
             for tentativa in range(5):
                 # 1ª: o trecho da narração inteira; depois, um pedido só desta cena
                 if tentativa == 0:
@@ -373,7 +430,7 @@ def main(dir_tts, dir_asr):
                 if fator > ANDAMENTO_MAX:
                     print(f"  {cena['id']}: fala longa demais ({len(x) / sr:.1f}s), gerando de novo", flush=True)
                     continue
-                x = preparar(acelerar(x, sr, fator), sr, voz)
+                x = preparar(gravar(acelerar(x, sr, fator), sr, ouvir, gravacoes), sr, voz)
                 dur = len(x) / sr
                 palavras = ouvir(x, sr, dur)
                 ok, conferencia = confere(palavras, texto_legenda, voz["direcao"])
@@ -399,7 +456,7 @@ def main(dir_tts, dir_asr):
             for k, fr in enumerate(cena["frases"]):
                 g = tts.generate(fr["fala"], sid=voz["falante"], speed=voz["velocidade"])
                 sr = g.sample_rate
-                x = preparar(np.array(g.samples, dtype=np.float32), sr, voz)
+                x = preparar(gravar(np.array(g.samples, dtype=np.float32), sr, ouvir, gravacoes), sr, voz)
                 dur = len(x) / sr
                 for palavra, (a, b) in alinhar(fr["legenda"], ouvir(x, sr, dur), 0.0, dur):
                     legendas.append(legenda(palavra, t + a, t + b))
@@ -421,7 +478,7 @@ def main(dir_tts, dir_asr):
         for ini, x in pedacos:
             i = int(ini * sr)
             audio[i : i + len(x)] += x
-        sf.write(f"public/apresentacao/narracao/{cena['id']}.wav", audio, sr)
+        sf.write(f"{PASTA_WAV}/{cena['id']}.wav", audio, sr)
         saida["cenas"].append({
             "id": cena["id"],
             "compassos": compassos,
@@ -429,11 +486,15 @@ def main(dir_tts, dir_asr):
             "frases": frases,
             "legendas": legendas,
         })
-        mapa.append(ENERGIA[cena["id"]](compassos))
+        if "energia" in cena:
+            sufixo = cena["energia"][1:]
+            mapa.append(cena["energia"][0] * (compassos - len(sufixo)) + sufixo)
+        else:
+            mapa.append(ENERGIA[cena["id"]](compassos))
         print(f"{cena['id']:<13} fala {t - entrada:5.1f}s  ->  {compassos} compassos ({compassos * COMPASSO_S:.0f}s)", flush=True)
 
     saida["mapaTrilha"] = " ".join(mapa)
-    json.dump(saida, open("src/apresentacao/narracao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(saida, open(SAIDA_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     total = sum(c["compassos"] for c in saida["cenas"]) * COMPASSO_S
     print(f"Total: {total:.0f}s. Mapa da trilha: {saida['mapaTrilha']}")
 

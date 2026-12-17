@@ -1,45 +1,208 @@
 {
   "voz": {
-    "motor": "gemini", "modelo": "gemini-2.5-flash-preview-tts", "vozGemini": "Puck",
-    "nome": "Puck (Gemini TTS, pt-BR)", "andamento": 1.04,
+    "motor": "gemini",
+    "modelo": "gemini-2.5-flash-preview-tts",
+    "vozGemini": "Puck",
+    "nome": "Puck (Gemini TTS, pt-BR)",
+    "andamento": 1.04,
     "direcao": "Leia em português do Brasil como locutor comercial institucional, voz masculina firme, calorosa e confiante, ritmo ágil e dicção clara",
-    "pronuncias": { "Timótêo": "usar a gravação do usuário (pasta timoteo-vox) quando disponível" }
+    "encaixar": false,
+    "gravacoes": {
+      "timot": "pressagio-fonte/timoteo-palavra.mp3"
+    }
   },
   "cenas": [
-    { "id": "capa", "minCompassos": 6, "frases": [
-      { "fala": "Presságio trezentos e sessenta. Por que pesquisar em dois mil e vinte e sete. Medir o governo, corrigir a rejeição e posicionar a reeleição.", "legenda": "Presságio 360. Por que pesquisar em 2027. Medir o governo, corrigir a rejeição e posicionar a reeleição." },
-      { "fala": "Em Timótêo, com o prefeito Capitão Vítor Prado. Quatro ondas, de janeiro de dois mil e vinte e sete a janeiro de dois mil e vinte e oito.", "legenda": "Em Timóteo, com o prefeito Capitão Vítor Prado. Quatro ondas, de janeiro de 2027 a janeiro de 2028." } ] },
-    { "id": "cenario", "minCompassos": 5, "frases": [
-      { "fala": "Ponto de partida. Circula uma pesquisa que não é nossa, e não conhecemos o método. A rejeição é sentida, mas ninguém mediu. A primeira onda cria a nossa linha de base.", "legenda": "Ponto de partida. Circula uma pesquisa que não é nossa, e não conhecemos o método. A rejeição é sentida, mas ninguém mediu. A primeira onda cria a nossa linha de base." } ] },
-    { "id": "escopo", "minCompassos": 4, "frases": [
-      { "fala": "Seis frentes de medição: Prefeitura, prefeito, secretarias, intenção de voto, Câmara Municipal e reeleição.", "legenda": "Seis frentes de medição: Prefeitura, prefeito, secretarias, intenção de voto, Câmara Municipal e reeleição." } ] },
-    { "id": "dupla-regua", "minCompassos": 5, "frases": [
-      { "fala": "Duas réguas para o mesmo mandato. A primeira mede a Prefeitura, a segunda mede o prefeito, e a terceira mostra a diferença. A rejeição automática soma Ruim e Péssimo.", "legenda": "Duas réguas para o mesmo mandato. A primeira mede a Prefeitura, a segunda mede o prefeito, e a terceira mostra a diferença. A rejeição automática soma Ruim e Péssimo." } ] },
-    { "id": "leitura-diferenca", "minCompassos": 5, "frases": [
-      { "fala": "Cada combinação pede uma ação. Prefeitura acima: aproximar o prefeito das entregas. Prefeito acima: corrigir a secretaria mais fraca. Os dois em alta: proteger. Os dois em baixa: grupo focal.", "legenda": "Cada combinação pede uma ação. Prefeitura acima: aproximar o prefeito das entregas. Prefeito acima: corrigir a secretaria mais fraca. Os dois em alta: proteger. Os dois em baixa: grupo focal." } ] },
-    { "id": "rejeicao", "minCompassos": 4, "frases": [
-      { "fala": "Dois tipos de rejeição. A rejeição por desempenho é recuperável, e é o alvo. A rejeição de lado é pouco recuperável: respeito, sem confronto.", "legenda": "Dois tipos de rejeição. A rejeição por desempenho é recuperável, e é o alvo. A rejeição de lado é pouco recuperável: respeito, sem confronto." } ] },
-    { "id": "metodo", "minCompassos": 4, "frases": [
-      { "fala": "Do dado à decisão, em ciclos de noventa dias: medir, entender, agir e provar. Relatório sem plano é planilha.", "legenda": "Do dado à decisão, em ciclos de 90 dias: medir, entender, agir e provar. Relatório sem plano é planilha." } ] },
-    { "id": "segmentacao", "minCompassos": 4, "frases": [
-      { "fala": "Três públicos. A, consolidados: fidelizar. B, indecisos: converter com entrega e proximidade. C, críticos: recuperar quem rejeita por desempenho.", "legenda": "Três públicos. A, consolidados: fidelizar. B, indecisos: converter com entrega e proximidade. C, críticos: recuperar quem rejeita por desempenho." } ] },
-    { "id": "calendario", "minCompassos": 6, "frases": [
-      { "fala": "Quatro ondas em treze meses. Janeiro de dois mil e vinte e sete, maio, setembro, e janeiro de dois mil e vinte e oito. Três com mil entrevistas, a última com mil e duzentas.", "legenda": "Quatro ondas em treze meses. Janeiro de 2027, maio, setembro, e janeiro de 2028. Três com 1.000 entrevistas, a última com 1.200." } ] },
-    { "id": "questionario", "minCompassos": 4, "frases": [
-      { "fala": "Matriz de conteúdo. A Onda um mede tudo. Da Onda dois em diante o foco muda, mas o núcleo de perguntas se mantém, para comparar com a base.", "legenda": "Matriz de conteúdo. A Onda 1 mede tudo. Da Onda 2 em diante o foco muda, mas o núcleo de perguntas se mantém, para comparar com a base." } ] },
-    { "id": "metodologia", "minCompassos": 5, "frases": [
-      { "fala": "Como medimos: mil entrevistas domiciliares por onda, com cotas por sexo, idade, escolaridade e região. A margem de erro estimada é de três vírgula um pontos percentuais.", "legenda": "Como medimos: 1.000 entrevistas domiciliares por onda, com cotas por sexo, idade, escolaridade e região. A margem de erro estimada é de 3,1 pontos percentuais." } ] },
-    { "id": "plano-acao", "minCompassos": 5, "frases": [
-      { "fala": "Do número ao plano de ação. Rejeição alta numa região pede presença do prefeito no território. Secretaria mal avaliada pede plano de noventa dias. Entrega desconhecida pede comunicação de resultado.", "legenda": "Do número ao plano de ação. Rejeição alta numa região pede presença do prefeito no território. Secretaria mal avaliada pede plano de 90 dias. Entrega desconhecida pede comunicação de resultado." } ] },
-    { "id": "estrategia-entrega", "minCompassos": 4, "frases": [
-      { "fala": "Mostrar o que está sendo feito: anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito na avaliação.", "legenda": "Mostrar o que está sendo feito: anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito na avaliação." } ] },
-    { "id": "reeleicao", "minCompassos": 5, "frases": [
-      { "fala": "Do mandato para a reeleição. No primeiro semestre de dois mil e vinte e sete, medir e corrigir. No segundo, construir a narrativa. Em dois mil e vinte e oito, chegar pronto, com a Onda quatro em janeiro.", "legenda": "Do mandato para a reeleição. No primeiro semestre de 2027, medir e corrigir. No segundo, construir a narrativa. Em 2028, chegar pronto, com a Onda 4 em janeiro." } ] },
-    { "id": "inteligencia-continua", "minCompassos": 5, "frases": [
-      { "fala": "Entre uma onda e outra, um radar contínuo: clipping diário, demandas das secretarias, votação de dois mil e vinte e quatro por zona e grupos focais. A pesquisa mede o quê, o grupo focal explica o porquê.", "legenda": "Entre uma onda e outra, um radar contínuo: clipping diário, demandas das secretarias, votação de 2024 por zona e grupos focais. A pesquisa mede o quê, o grupo focal explica o porquê." } ] },
-    { "id": "blindagem-juridica", "minCompassos": 5, "frases": [
-      { "fala": "Dentro da lei desde o primeiro dia. Dados internos em dois mil e vinte e sete, sem divulgar intenção de voto. Nenhum recurso público. Contratação externa. Tudo validado pela assessoria jurídica eleitoral antes de ir a campo.", "legenda": "Dentro da lei desde o primeiro dia. Dados internos em 2027, sem divulgar intenção de voto. Nenhum recurso público. Contratação externa. Tudo validado pela assessoria jurídica eleitoral antes de ir a campo." } ] },
-    { "id": "proximos-passos", "minCompassos": 6, "frases": [
-      { "fala": "Próximos passos. Até vinte e três de dezembro, auditar a pesquisa do adversário. Em janeiro, fechar contrato, instituto e questionário. De vinte e cinco a trinta de janeiro, a Onda um vai a campo.", "legenda": "Próximos passos. Até 23 de dezembro, auditar a pesquisa do adversário. Em janeiro, fechar contrato, instituto e questionário. De 25 a 30 de janeiro, a Onda 1 vai a campo." } ] }
+    {
+      "id": "capa",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Presságio trezentos e sessenta. Por que pesquisar em dois mil e vinte e sete. Medir o governo, corrigir a rejeição e posicionar a reeleição.",
+          "legenda": "Presságio 360. Por que pesquisar em 2027. Medir o governo, corrigir a rejeição e posicionar a reeleição."
+        },
+        {
+          "fala": "Em Timótêo, com o prefeito Capitão Vítor Prado. Quatro ondas, de janeiro de dois mil e vinte e sete a janeiro de dois mil e vinte e oito.",
+          "legenda": "Em Timóteo, com o prefeito Capitão Vítor Prado. Quatro ondas, de janeiro de 2027 a janeiro de 2028."
+        }
+      ],
+      "energia": "IR",
+      "entradaSegundos": 1.6
+    },
+    {
+      "id": "cenario",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Ponto de partida. Circula uma pesquisa que não é nossa, e não conhecemos o método. A rejeição é sentida, mas ninguém mediu. A primeira onda cria a nossa linha de base.",
+          "legenda": "Ponto de partida. Circula uma pesquisa que não é nossa, e não conhecemos o método. A rejeição é sentida, mas ninguém mediu. A primeira onda cria a nossa linha de base."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "escopo",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Seis frentes de medição: Prefeitura, prefeito, secretarias, intenção de voto, Câmara Municipal e reeleição.",
+          "legenda": "Seis frentes de medição: Prefeitura, prefeito, secretarias, intenção de voto, Câmara Municipal e reeleição."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "dupla-regua",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Duas réguas para o mesmo mandato. A primeira mede a Prefeitura, a segunda mede o prefeito, e a terceira mostra a diferença. A rejeição automática soma Ruim e Péssimo.",
+          "legenda": "Duas réguas para o mesmo mandato. A primeira mede a Prefeitura, a segunda mede o prefeito, e a terceira mostra a diferença. A rejeição automática soma Ruim e Péssimo."
+        }
+      ],
+      "energia": "A"
+    },
+    {
+      "id": "leitura-diferenca",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Cada combinação pede uma ação. Prefeitura acima: aproximar o prefeito das entregas. Prefeito acima: corrigir a secretaria mais fraca. Os dois em alta: proteger. Os dois em baixa: grupo focal.",
+          "legenda": "Cada combinação pede uma ação. Prefeitura acima: aproximar o prefeito das entregas. Prefeito acima: corrigir a secretaria mais fraca. Os dois em alta: proteger. Os dois em baixa: grupo focal."
+        }
+      ],
+      "energia": "A"
+    },
+    {
+      "id": "rejeicao",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Dois tipos de rejeição. A rejeição por desempenho é recuperável, e é o alvo. A rejeição de lado é pouco recuperável: respeito, sem confronto.",
+          "legenda": "Dois tipos de rejeição. A rejeição por desempenho é recuperável, e é o alvo. A rejeição de lado é pouco recuperável: respeito, sem confronto."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "metodo",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Do dado à decisão, em ciclos de noventa dias: medir, entender, agir e provar. Relatório sem plano é planilha.",
+          "legenda": "Do dado à decisão, em ciclos de 90 dias: medir, entender, agir e provar. Relatório sem plano é planilha."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "segmentacao",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Três públicos. A, consolidados: fidelizar. B, indecisos: converter com entrega e proximidade. C, críticos: recuperar quem rejeita por desempenho.",
+          "legenda": "Três públicos. A, consolidados: fidelizar. B, indecisos: converter com entrega e proximidade. C, críticos: recuperar quem rejeita por desempenho."
+        }
+      ],
+      "energia": "A"
+    },
+    {
+      "id": "calendario",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Quatro ondas em treze meses. Janeiro de dois mil e vinte e sete, maio, setembro, e janeiro de dois mil e vinte e oito. Três com mil entrevistas, a última com mil e duzentas.",
+          "legenda": "Quatro ondas em treze meses. Janeiro de 2027, maio, setembro, e janeiro de 2028. Três com 1.000 entrevistas, a última com 1.200."
+        }
+      ],
+      "energia": "A"
+    },
+    {
+      "id": "questionario",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Matriz de conteúdo. A Onda um mede tudo. Da Onda dois em diante o foco muda, mas o núcleo de perguntas se mantém, para comparar com a base.",
+          "legenda": "Matriz de conteúdo. A Onda 1 mede tudo. Da Onda 2 em diante o foco muda, mas o núcleo de perguntas se mantém, para comparar com a base."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "metodologia",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Como medimos: mil entrevistas domiciliares por onda, com cotas por sexo, idade, escolaridade e região. A margem de erro estimada é de três vírgula um pontos percentuais.",
+          "legenda": "Como medimos: 1.000 entrevistas domiciliares por onda, com cotas por sexo, idade, escolaridade e região. A margem de erro estimada é de 3,1 pontos percentuais."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "plano-acao",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Do número ao plano de ação. Rejeição alta numa região pede presença do prefeito no território. Secretaria mal avaliada pede plano de noventa dias. Entrega desconhecida pede comunicação de resultado.",
+          "legenda": "Do número ao plano de ação. Rejeição alta numa região pede presença do prefeito no território. Secretaria mal avaliada pede plano de 90 dias. Entrega desconhecida pede comunicação de resultado."
+        }
+      ],
+      "energia": "A"
+    },
+    {
+      "id": "estrategia-entrega",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Mostrar o que está sendo feito: anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito na avaliação.",
+          "legenda": "Mostrar o que está sendo feito: anunciar antes, mostrar durante, entregar e provar. A pesquisa mede conhecimento, atribuição e efeito na avaliação."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "reeleicao",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Do mandato para a reeleição. No primeiro semestre de dois mil e vinte e sete, medir e corrigir. No segundo, construir a narrativa. Em dois mil e vinte e oito, chegar pronto, com a Onda quatro em janeiro.",
+          "legenda": "Do mandato para a reeleição. No primeiro semestre de 2027, medir e corrigir. No segundo, construir a narrativa. Em 2028, chegar pronto, com a Onda 4 em janeiro."
+        }
+      ],
+      "energia": "A"
+    },
+    {
+      "id": "inteligencia-continua",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Entre uma onda e outra, um radar contínuo: clipping diário, demandas das secretarias, votação de dois mil e vinte e quatro por zona e grupos focais. A pesquisa mede o quê, o grupo focal explica o porquê.",
+          "legenda": "Entre uma onda e outra, um radar contínuo: clipping diário, demandas das secretarias, votação de 2024 por zona e grupos focais. A pesquisa mede o quê, o grupo focal explica o porquê."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "blindagem-juridica",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Dentro da lei desde o primeiro dia. Dados internos em dois mil e vinte e sete, sem divulgar intenção de voto. Nenhum recurso público. Contratação externa. Tudo validado pela assessoria jurídica eleitoral antes de ir a campo.",
+          "legenda": "Dentro da lei desde o primeiro dia. Dados internos em 2027, sem divulgar intenção de voto. Nenhum recurso público. Contratação externa. Tudo validado pela assessoria jurídica eleitoral antes de ir a campo."
+        }
+      ],
+      "energia": "M"
+    },
+    {
+      "id": "proximos-passos",
+      "minCompassos": 3,
+      "frases": [
+        {
+          "fala": "Próximos passos. Até vinte e três de dezembro, auditar a pesquisa do adversário. Em janeiro, fechar contrato, instituto e questionário. De vinte e cinco a trinta de janeiro, a Onda um vai a campo.",
+          "legenda": "Próximos passos. Até 23 de dezembro, auditar a pesquisa do adversário. Em janeiro, fechar contrato, instituto e questionário. De 25 a 30 de janeiro, a Onda 1 vai a campo."
+        }
+      ],
+      "energia": "MF"
+    }
   ]
 }
