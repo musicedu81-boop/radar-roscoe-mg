@@ -4,6 +4,8 @@ import { ALTURA, FPS, LARGURA } from "./apresentacao/marca";
 import { DURACAO_TOTAL } from "./apresentacao/roteiro";
 import meta from "./data/video-meta.json";
 import { VideoCapitao } from "./Main";
+import { Pesquisa } from "./pressagio/Pesquisa";
+import { DURACAO_TOTAL as DURACAO_PESQUISA } from "./pressagio/roteiro";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -24,6 +26,15 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={LARGURA}
         height={ALTURA}
+      />
+      {/* Apresentação em motion da pesquisa Presságio 360 (16:9) */}
+      <Composition
+        id="PesquisaPressagio"
+        component={Pesquisa}
+        durationInFrames={DURACAO_PESQUISA}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
