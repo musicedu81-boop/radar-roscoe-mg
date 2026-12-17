@@ -6,6 +6,14 @@ import { Fundo } from "../motion/Fundo";
 import { Formato, useFormato } from "../motion/formato";
 import { cena } from "../roteiro";
 
+// Cor de cada onda no calendário: [base da barra, topo da barra]
+const CORES_ONDA: [string, string][] = [
+  ["#1A2A4A", "#3A5C99"], // Onda 1: navy
+  ["#3A5C99", "#7F9BD0"], // Onda 2: azul médio
+  ["#806B37", "#C9B77E"], // Onda 3: dourado
+  ["#5FA316", "#7ED321"], // Onda 4: lima
+];
+
 // Cena 9 · Calendário. "Quatro ondas em treze meses": a linha do tempo de jan 2027 a jan 2028
 // num painel branco sobre o palco navy, com um piso em perspectiva. As quatro ondas entram em
 // ordem, cada uma na data falada: um pilar navy sobe da data e o cartão da onda se levanta na
@@ -286,11 +294,11 @@ const Onda: React.FC<{ k: number; geo: Geo }> = ({ k, geo }) => {
     ? { left: geo.xCartao, top: base.y - altura / 2 }
     : { left: base.x - largura / 2, top: base.y - geo.l1000 - (lima ? geo.l1200 - geo.l1000 : 0) * cresce - 16 - altura };
   const pilar: React.CSSProperties = geo.vertical
-    ? { left: base.x, top: base.y - 5, width: comp, height: 10 }
-    : { left: base.x - 5, top: base.y - comp, width: 10, height: comp };
-  const corPilar = lima
-    ? COR.lima
-    : `linear-gradient(${geo.vertical ? 90 : 0}deg, ${COR.navy} 0%, ${COR.navy} 55%, ${COR.douradoEscuro} 100%)`;
+    ? { left: base.x, top: base.y - 11, width: comp, height: 22 }
+    : { left: base.x - 11, top: base.y - comp, width: 22, height: comp };
+  // Uma cor por onda (pedido do cliente): navy, azul médio, dourado e lima
+  const [corBase, corTopo] = CORES_ONDA[k];
+  const corPilar = `linear-gradient(${geo.vertical ? 90 : 0}deg, ${corBase} 0%, ${corBase} 45%, ${corTopo} 100%)`;
   return (
     <>
       <div
@@ -311,10 +319,10 @@ const Onda: React.FC<{ k: number; geo: Geo }> = ({ k, geo }) => {
           width: 28,
           height: 28,
           borderRadius: 999,
-          background: lima ? COR.lima : COR.navy,
+          background: corBase,
           border: `4px solid ${COR.branco}`,
           boxSizing: "border-box",
-          boxShadow: `0 0 0 2px ${lima ? COR.lima : COR.navy}, 0 6px 14px rgba(26,42,74,0.3)`,
+          boxShadow: `0 0 0 2px ${corBase}, 0 6px 14px rgba(26,42,74,0.3)`,
         }}
       />
       {anel > 0 && anel < 1 ? (
