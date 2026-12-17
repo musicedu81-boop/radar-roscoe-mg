@@ -13,7 +13,7 @@ const { p } = cena(INDICE);
 
 const PUBLICOS = [
   { letra: "A", nome: "Consolidados", estrategia: "Fidelizar", cor: COR.lima, ini: p("A") - 6, verbo: p("fidelizar") - 6 },
-  { letra: "B", nome: "Indecisos", estrategia: "Converter com entrega e proximidade", cor: COR.douradoClaro, ini: p("B") - 6, verbo: p("converter") - 6 },
+  { letra: "B", nome: "Indecisos", estrategia: "Converter com entrega e proximidade", cor: COR.douradoEscuro, ini: p("B") - 6, verbo: p("converter") - 6 },
   { letra: "C", nome: "Críticos", estrategia: "Recuperar quem rejeita por desempenho", cor: COR.alerta, ini: p("C") - 6, verbo: p("recuperar") - 6 },
 ];
 
@@ -41,15 +41,15 @@ const layout = (F: Formato): Layout => {
       rodape: { x: x0, y: 1376, w: x1 - x0 },
     };
   }
-  const vao = 48;
+  const vao = 40;
   const w = (x1 - x0 - vao * 2) / 3;
   return {
-    caixas: [0, 1, 2].map((k) => ({ x: x0 + k * (w + vao), y: 336, w, h: 452 })),
+    caixas: [0, 1, 2].map((k) => ({ x: x0 + k * (w + vao), y: 328, w, h: 482 })),
     horizontal: false,
     letra: 240,
     nome: 46,
     texto: 34,
-    rodape: { x: x0, y: 818, w: x1 - x0 },
+    rodape: { x: x0, y: 828, w: x1 - x0 },
   };
 };
 
@@ -68,8 +68,7 @@ const Laje: React.FC<{ k: number; L: Layout; c: Caixa; proximo?: number }> = ({ 
   const flutua = Math.sin((f + k * 25) / 32) * 6 * prog(f, M.todos, 30);
   const face = (extra: React.CSSProperties): React.CSSProperties => ({
     position: "absolute",
-    background: `linear-gradient(180deg, rgba(40,58,98,0.95), rgba(14,24,52,0.95))`,
-    border: `1px solid rgba(201,183,126,0.25)`,
+    background: `linear-gradient(180deg, #D3D9E3, #B9C2D0)`,
     boxSizing: "border-box",
     ...extra,
   });
@@ -84,7 +83,7 @@ const Laje: React.FC<{ k: number; L: Layout; c: Caixa; proximo?: number }> = ({ 
         transformStyle: "preserve-3d",
         transformOrigin: "50% 100%",
         transform: `translateY(${flutua}px) translateZ(${(1 - m) * 60 - 40 * dim}px) rotateX(${(1 - m) * -88}deg)`,
-        opacity: a * (1 - 0.42 * dim),
+        opacity: a,
       }}
     >
       {/* faces de espessura: topo e laterais */}
@@ -97,9 +96,9 @@ const Laje: React.FC<{ k: number; L: Layout; c: Caixa; proximo?: number }> = ({ 
           position: "absolute",
           inset: 0,
           borderRadius: 18,
-          background: `linear-gradient(155deg, rgba(48,68,112,0.96) 0%, rgba(20,34,68,0.97) 55%, rgba(12,22,48,0.98) 100%)`,
-          border: `2px solid ${foco > 0.02 ? `rgba(126,211,33,${0.3 + 0.7 * foco})` : COR.vidroBorda}`,
-          boxShadow: `0 40px 70px rgba(2,6,20,0.55), 0 0 ${50 * foco}px rgba(126,211,33,${0.3 * foco})`,
+          background: `linear-gradient(160deg, ${COR.branco} 0%, ${COR.papel} 100%)`,
+          border: `${2 + 2 * foco}px solid ${foco > 0.02 ? `rgba(126,211,33,${0.4 + 0.6 * foco})` : COR.borda}`,
+          boxShadow: `0 40px 70px rgba(2,6,20,0.55), 0 0 ${44 * foco}px rgba(126,211,33,${0.4 * foco})`,
           overflow: "hidden",
           display: "flex",
           flexDirection: L.horizontal ? "row" : "column",
@@ -114,7 +113,7 @@ const Laje: React.FC<{ k: number; L: Layout; c: Caixa; proximo?: number }> = ({ 
           style={{
             position: "absolute",
             inset: 0,
-            background: `linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.07) 45%, transparent 60%)`,
+            background: `linear-gradient(115deg, transparent 30%, rgba(126,211,33,0.10) 45%, transparent 60%)`,
             translate: `${interpolate(f, [pub.ini + 6, pub.ini + 40], [-100, 100], clamp)}% 0px`,
           }}
         />
@@ -126,23 +125,24 @@ const Laje: React.FC<{ k: number; L: Layout; c: Caixa; proximo?: number }> = ({ 
             lineHeight: 0.86,
             letterSpacing: -6,
             color: pub.cor,
-            textShadow: `0 0 50px ${pub.cor}55`,
+            textShadow: `0 10px 30px ${pub.cor}40`,
             width: L.horizontal ? 190 : undefined,
             flex: "none",
             textAlign: L.horizontal ? "center" : "left",
             marginBottom: L.horizontal ? 0 : 18,
+            opacity: 1 - 0.55 * dim,
           }}
         >
           {pub.letra}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1, minWidth: 0 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1, minWidth: 0, opacity: 1 - 0.5 * dim }}>
           <div
             style={{
               fontFamily: FONTE_TITULO,
               fontWeight: 800,
               fontSize: L.nome,
               letterSpacing: -0.8,
-              color: COR.tinta,
+              color: COR.navy,
               lineHeight: 1.05,
               opacity: nome,
               translate: `0px ${(1 - nome) * 20}px`,
@@ -160,14 +160,16 @@ const Laje: React.FC<{ k: number; L: Layout; c: Caixa; proximo?: number }> = ({ 
               fontWeight: 500,
               fontSize: L.texto,
               lineHeight: 1.25,
-              color: COR.tinta,
+              color: COR.texto,
               opacity: verbo,
               translate: `0px ${(1 - verbo) * 22}px`,
             }}
           >
-            <span style={{ color: COR.lima, fontWeight: 700, flex: "none" }}>→</span>
+            <span style={{ color: COR.navy, fontWeight: 700, flex: "none" }}>→</span>
             <span>
-              <span style={{ fontWeight: 700, color: COR.lima }}>{pub.estrategia.split(" ")[0]}</span>
+              <span style={{ fontWeight: 700, color: COR.navyProfundo, background: COR.lima, borderRadius: 8, padding: "0px 10px", boxDecorationBreak: "clone" }}>
+                {pub.estrategia.split(" ")[0]}
+              </span>
               {pub.estrategia.includes(" ") ? ` ${pub.estrategia.split(" ").slice(1).join(" ")}` : ""}
             </span>
           </div>

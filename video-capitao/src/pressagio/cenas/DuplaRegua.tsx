@@ -42,29 +42,32 @@ type Layout = {
   rotulo: { modo: "lado" | "cima"; x: number; largura: number };
   colchete: number; // topo do colchete da rejeição
   fonte: number; // nome do segmento
+  painel: { x: number; y: number; w: number; h: number }; // painel claro sob as réguas
 };
 
 const layout = (F: Formato): Layout => {
   const { x0, x1 } = F.conteudo;
   if (F.vertical) {
     return {
-      regua: { x: x0, largura: x1 - x0, altura: 138, vao: 10 },
+      regua: { x: x0 + 34, largura: x1 - x0 - 68, altura: 138, vao: 10 },
       r1: 690,
       r2: 1150,
       r3: 975,
-      rotulo: { modo: "cima", x: x0, largura: x1 - x0 },
+      rotulo: { modo: "cima", x: x0 + 34, largura: x1 - x0 - 68 },
       colchete: 1312,
       fonte: 31,
+      painel: { x: x0, y: 506, w: x1 - x0, h: 934 },
     };
   }
   return {
-    regua: { x: 470, largura: x1 - 16 - 470, altura: 122, vao: 14 },
-    r1: 372,
-    r2: 628,
-    r3: 561,
-    rotulo: { modo: "lado", x: x0, largura: 340 },
-    colchete: 770,
+    regua: { x: 500, largura: x1 - 48 - 500, altura: 122, vao: 14 },
+    r1: 358,
+    r2: 610,
+    r3: 545,
+    rotulo: { modo: "lado", x: x0 + 48, largura: 340 },
+    colchete: 758,
     fonte: 38,
+    painel: { x: x0, y: 312, w: x1 - x0, h: 552 },
   };
 };
 
@@ -87,12 +90,12 @@ const Segmento: React.FC<{
         ? COR.lima
         : "linear-gradient(180deg, #A4E25A, #86C93A)"
       : s.tipo === "neutro"
-        ? "linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.16))"
+        ? "linear-gradient(180deg, #F0F3F8, #E6EBF3)"
         : k === 3
-          ? `rgba(224,121,91,${0.26 + 0.3 * alerta})`
-          : `rgba(224,121,91,${0.4 + 0.35 * alerta})`;
-  const corTexto = s.tipo === "ap" ? COR.navyProfundo : COR.tinta;
-  const borda = s.tipo === "rej" ? `rgba(224,121,91,${0.35 + 0.65 * alerta})` : "rgba(255,255,255,0.18)";
+          ? `rgba(224,121,91,${0.3 + 0.35 * alerta})`
+          : `rgba(224,121,91,${0.55 + 0.45 * alerta})`;
+  const corTexto = COR.navy;
+  const borda = s.tipo === "rej" ? `rgba(224,121,91,${0.45 + 0.55 * alerta})` : COR.borda;
   return (
     <div
       style={{
@@ -103,9 +106,9 @@ const Segmento: React.FC<{
         height: L.regua.altura,
         borderRadius: 14,
         border: `2px solid ${borda}`,
-        background: "rgba(8,16,42,0.55)",
+        background: COR.branco,
         overflow: "hidden",
-        boxShadow: alerta > 0 ? `0 0 ${36 * alerta}px rgba(224,121,91,${0.45 * alerta})` : "0 18px 36px rgba(2,6,20,0.45)",
+        boxShadow: alerta > 0 ? `0 0 ${30 * alerta}px rgba(224,121,91,${0.45 * alerta})` : "0 10px 22px rgba(11,21,48,0.12)",
         transformStyle: "preserve-3d",
       }}
     >
@@ -128,8 +131,8 @@ const Segmento: React.FC<{
             bottom: 0,
             left: `calc(${enche * 100}% - 3px)`,
             width: 6,
-            background: COR.branco,
-            boxShadow: `0 0 18px ${COR.branco}`,
+            background: COR.navy,
+            boxShadow: `0 0 14px rgba(26,42,74,0.6)`,
             opacity: 0.85,
           }}
         />
@@ -186,13 +189,13 @@ const Rotulo: React.FC<{ L: Layout; topo: number; n: number; nome: string; papel
         translate: `${(1 - a) * -30}px 0px`,
       }}
     >
-      <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 5, color: COR.douradoClaro }}>
+      <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 5, color: COR.douradoEscuro }}>
         RÉGUA {n}
       </div>
-      <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: cima ? 54 : 46, color: COR.tinta, lineHeight: 1.05 }}>
+      <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: cima ? 54 : 46, color: COR.navy, lineHeight: 1.05 }}>
         {nome}
       </div>
-      <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: 28, color: COR.tintaSuave }}>{papel}</div>
+      <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: 28, color: COR.suave }}>{papel}</div>
     </div>
   );
 };
@@ -202,8 +205,10 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
   const f = useF();
   const a = prog(f, M.r3, 16);
   const seta = prog(f, M.r3 + 6, 22);
-  const cx = L.regua.x + L.regua.largura / 2;
-  const meia = L.regua.largura / 2;
+  // a pílula fica no centro de Ótimo a Regular, longe da moldura da rejeição
+  const cx = xSeg(L, 1) + largSeg(L) / 2;
+  const esq = cx - L.regua.x;
+  const dir = L.regua.x + L.regua.largura - cx;
   const y = L.r3;
   const pilula = 420;
   const cima = L.rotulo.modo === "cima";
@@ -217,7 +222,7 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
           top: L.r1 + L.regua.altura,
           width: 3,
           height: (y - 28 - L.r1 - L.regua.altura) * prog(f, M.r3, 14),
-          background: `repeating-linear-gradient(180deg, ${COR.douradoClaro} 0 8px, transparent 8px 14px)`,
+          background: `repeating-linear-gradient(180deg, ${COR.douradoEscuro} 0 8px, transparent 8px 14px)`,
           opacity: 0.7,
         }}
       />
@@ -228,7 +233,7 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
           top: y + 28 + (L.r2 - (cima ? 104 : 0) - y - 28) * (1 - prog(f, M.r3, 14)),
           width: 3,
           height: (L.r2 - (cima ? 104 : 0) - y - 28) * prog(f, M.r3, 14),
-          background: `repeating-linear-gradient(180deg, ${COR.douradoClaro} 0 8px, transparent 8px 14px)`,
+          background: `repeating-linear-gradient(180deg, ${COR.douradoEscuro} 0 8px, transparent 8px 14px)`,
           opacity: 0.7,
         }}
       />
@@ -240,12 +245,12 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
             position: "absolute",
             top: y - 1.5,
             height: 3,
-            left: lado < 0 ? cx - meia * seta : cx,
-            width: meia * seta,
+            left: lado < 0 ? cx - esq * seta : cx,
+            width: (lado < 0 ? esq : dir) * seta,
             background:
               lado < 0
-                ? `linear-gradient(90deg, rgba(201,183,126,0.9), rgba(201,183,126,0.25))`
-                : `linear-gradient(270deg, rgba(201,183,126,0.9), rgba(201,183,126,0.25))`,
+                ? `linear-gradient(90deg, rgba(128,107,55,0.85), rgba(128,107,55,0.2))`
+                : `linear-gradient(270deg, rgba(128,107,55,0.85), rgba(128,107,55,0.2))`,
           }}
         />
       ))}
@@ -255,13 +260,13 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
           style={{
             position: "absolute",
             top: y - 22,
-            left: cx + lado * meia * seta - 22,
+            left: cx + (lado < 0 ? -esq : dir) * seta - 22,
             width: 44,
             height: 44,
             borderRadius: 22,
-            border: `2px solid ${COR.douradoClaro}`,
-            background: COR.navyProfundo,
-            color: COR.douradoClaro,
+            border: `2px solid ${COR.douradoEscuro}`,
+            background: COR.branco,
+            color: COR.douradoEscuro,
             fontFamily: FONTE_TITULO,
             fontWeight: 800,
             fontSize: 30,
@@ -282,7 +287,7 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
           height: 56,
           borderRadius: 28,
           background: COR.navy,
-          border: `2px solid ${COR.vidroBorda}`,
+          border: `2px solid ${COR.navy}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -292,7 +297,7 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
           fontSize: 24,
           letterSpacing: 2,
           color: COR.tinta,
-          boxShadow: "0 12px 30px rgba(2,6,20,0.5)",
+          boxShadow: "0 10px 24px rgba(11,21,48,0.25)",
           scale: `${0.85 + 0.15 * a}`,
         }}
       >
@@ -302,8 +307,8 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
       </div>
       {!cima ? (
         <div style={{ position: "absolute", left: L.rotulo.x, top: y - 46, opacity: prog(f, M.r3 + 4, 16) }}>
-          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 5, color: COR.douradoClaro }}>RÉGUA 3</div>
-          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: 40, color: COR.tintaSuave, lineHeight: 1.05 }}>Diferença</div>
+          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 5, color: COR.douradoEscuro }}>RÉGUA 3</div>
+          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: 40, color: COR.suave, lineHeight: 1.05 }}>Diferença</div>
         </div>
       ) : (
         <div
@@ -315,7 +320,7 @@ const Diferenca: React.FC<{ L: Layout }> = ({ L }) => {
             fontWeight: 700,
             fontSize: 22,
             letterSpacing: 5,
-            color: COR.douradoClaro,
+            color: COR.douradoEscuro,
             opacity: prog(f, M.r3 + 4, 16),
           }}
         >
@@ -338,7 +343,6 @@ const Rejeicao: React.FC<{ L: Layout }> = ({ L }) => {
   const base = L.r2 + L.regua.altura + 14;
   const h = base - topo;
   const per = 2 * (w + h);
-  const cx = x + w / 2;
   // "+" entre Ruim e Péssimo, em cada régua
   const mais = spring({ frame: f - M.mais, fps: 30, config: { damping: 11, stiffness: 160 } });
   return (
@@ -354,7 +358,7 @@ const Rejeicao: React.FC<{ L: Layout }> = ({ L }) => {
           width={w}
           height={h}
           rx={22}
-          fill={`rgba(224,121,91,${0.07 * desenha})`}
+          fill="none"
           stroke={COR.alerta}
           strokeWidth={3}
           strokeDasharray={per}
@@ -405,16 +409,16 @@ const Rejeicao: React.FC<{ L: Layout }> = ({ L }) => {
       <div
         style={{
           position: "absolute",
-          left: cima ? x : cx - 300,
-          width: cima ? w : 600,
-          top: L.colchete + 54,
+          left: x + w - 700,
+          width: 700,
+          top: L.colchete + (cima ? 54 : 46),
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
+          alignItems: "flex-end",
           gap: 10,
         }}
       >
-        <Etiqueta ini={M.pessimo + 2} variante="alerta" tamanho={cima ? 24 : 26} style={{ alignSelf: "center", background: "rgba(224,121,91,0.12)" }}>
+        <Etiqueta ini={M.pessimo + 2} variante="alerta" tamanho={cima ? 24 : 26} style={{ alignSelf: "flex-end", marginRight: cima ? 0 : (w - 430) / 2, whiteSpace: "nowrap", background: COR.branco }}>
           Rejeição automática
         </Etiqueta>
       </div>
@@ -430,7 +434,7 @@ export const DuplaRegua: React.FC = () => {
   // Plano 3D: entra inclinado e assenta; deriva lenta até o corte
   const assenta = interpolate(f, [M.plano, M.plano + 40], [0, 1], { ...clamp, easing: EASE.entrada });
   const deriva = Math.sin(f / 70);
-  const rx = 26 * (1 - assenta) + 7 + deriva * 1.2;
+  const rx = 26 * (1 - assenta) + 5 + deriva * 1.2;
   const ry = (F.vertical ? -4 : -12) * (1 - assenta) + (F.vertical ? 0 : -5) + deriva * 1.5;
 
   // Preenchimento de cada régua: 0 a 5 (um segmento por vez)
@@ -439,6 +443,7 @@ export const DuplaRegua: React.FC = () => {
   const e2 = enche(M.r2Enche);
   const alertaRuim = prog(f, M.ruim, 12);
   const alertaPessimo = prog(f, M.pessimo, 12);
+  const painel = prog(f, M.plano, 22);
   const entra1 = prog(f, M.r1, 18);
   const entra2 = prog(f, M.r2, 18);
 
@@ -476,6 +481,20 @@ export const DuplaRegua: React.FC = () => {
             transformOrigin: `50% ${F.vertical ? 50 : 55}%`,
           }}
         >
+          <div
+            style={{
+              position: "absolute",
+              left: L.painel.x,
+              top: L.painel.y,
+              width: L.painel.w,
+              height: L.painel.h,
+              borderRadius: 28,
+              background: `linear-gradient(170deg, ${COR.branco} 0%, ${COR.papel} 100%)`,
+              boxShadow: "0 40px 90px rgba(2,6,20,0.55)",
+              opacity: painel,
+              transform: `translateY(${(1 - painel) * 60}px)`,
+            }}
+          />
           <Rotulo L={L} topo={L.r1} altura={L.regua.altura} n={1} nome="Prefeitura" papel="instituição" ini={M.r1} />
           <Rotulo L={L} topo={L.r2} altura={L.regua.altura} n={2} nome="Prefeito" papel="pessoa" ini={M.r2} />
           {regua(L.r1, e1, entra1)}

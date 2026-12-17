@@ -29,6 +29,50 @@ const T = {
   orbita: 6,
   nucleo: 12,
   fantasmas: 24,
+  placa: 2,
+};
+
+// Placa clara com anéis suaves de radar, entra subindo em perspectiva
+const Placa: React.FC<{ x: number; y: number; largura: number; altura: number; cx: number; cy: number }> = ({
+  x,
+  y,
+  largura,
+  altura,
+  cx,
+  cy,
+}) => {
+  const f = useF();
+  const a = prog(f, T.placa, 24);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: largura, height: altura, perspective: 1800 }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: 30,
+          background: COR.papel,
+          border: `2px solid ${COR.borda}`,
+          boxShadow: "0 40px 80px rgba(2,6,20,0.55)",
+          overflow: "hidden",
+          opacity: a,
+          transform: `translateY(${(1 - a) * 90}px) rotateX(${(1 - a) * 18}deg)`,
+          transformOrigin: "50% 100%",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: cx - x - 900,
+            top: cy - y - 900,
+            width: 1800,
+            height: 1800,
+            borderRadius: "50%",
+            background: `repeating-radial-gradient(circle, transparent 0px, transparent 118px, rgba(26,42,74,0.06) 119px, rgba(26,42,74,0.06) 121px)`,
+          }}
+        />
+      </div>
+    </div>
+  );
 };
 
 export const Escopo: React.FC = () => (
@@ -43,9 +87,9 @@ const Conteudo: React.FC = () => {
   const V = F.vertical;
   const { x0, y0 } = F.conteudo;
 
-  const cx = V ? F.largura / 2 : 1000;
+  const cx = V ? F.largura / 2 : 970;
   const cy = V ? 905 : 600;
-  const rx = V ? 330 : 590;
+  const rx = V ? 300 : 560;
   const ry = V ? 392 : 226;
   const raioNucleo = V ? 132 : 128;
   const deriva = interpolate(f, [-6, 240], [0.16, -0.16]);
@@ -69,23 +113,26 @@ const Conteudo: React.FC = () => {
         <TituloCaixa ini={T.titulo} titulo="Seis frentes de *medição*" sobre="Escopo" tamanho={V ? 76 : 70} />
       </div>
 
+      {/* Placa clara onde a órbita vive (contraste palco navy x painel branco) */}
+      <Placa x={x0} y={V ? 452 : 334} largura={F.conteudo.x1 - x0} altura={V ? 960 : 532} cx={cx} cy={cy} />
+
       {/* Órbita, raios e cometa */}
-      <svg width={F.largura} height={F.altura} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        <ellipse cx={cx} cy={cy} rx={rx * 1.12} ry={ry * 1.12} fill="none" stroke={COR.douradoClaro} strokeOpacity={0.12} strokeWidth={1.5} />
+      <svg width={F.largura} height={F.altura} style={{ position: "absolute", inset: 0, overflow: "visible", opacity: prog(f, T.placa + 6, 16) }}>
+        <ellipse cx={cx} cy={cy} rx={rx * 1.12} ry={ry * 1.12} fill="none" stroke={COR.navy} strokeOpacity={0.1} strokeWidth={1.5} />
         <ellipse
           cx={cx}
           cy={cy}
           rx={rx}
           ry={ry}
           fill="none"
-          stroke={COR.douradoClaro}
-          strokeOpacity={0.5}
-          strokeWidth={2}
+          stroke={COR.douradoEscuro}
+          strokeOpacity={0.7}
+          strokeWidth={2.5}
           pathLength={1}
           strokeDasharray={1}
           strokeDashoffset={1 - desenhaOrbita}
         />
-        <ellipse cx={cx} cy={cy} rx={rx * 0.82} ry={ry * 0.82} fill="none" stroke={COR.douradoClaro} strokeOpacity={0.14 * desenhaOrbita} strokeWidth={1.5} strokeDasharray="4 10" />
+        <ellipse cx={cx} cy={cy} rx={rx * 0.82} ry={ry * 0.82} fill="none" stroke={COR.navy} strokeOpacity={0.18 * desenhaOrbita} strokeWidth={1.5} strokeDasharray="4 10" />
         {pos.map((ps, i) => {
           const a = prog(f, ACENDE[i], 16);
           return (
@@ -95,9 +142,9 @@ const Conteudo: React.FC = () => {
               y1={cy}
               x2={cx + (ps.x - cx) * a}
               y2={cy + (ps.y - cy) * a}
-              stroke={COR.lima}
-              strokeWidth={3}
-              strokeOpacity={0.55}
+              stroke="#5FA516"
+              strokeWidth={3.5}
+              strokeOpacity={0.9}
               strokeDasharray="2 9"
               strokeLinecap="round"
             />
@@ -109,7 +156,8 @@ const Conteudo: React.FC = () => {
           r={7}
           fill={COR.lima}
           opacity={desenhaOrbita}
-          style={{ filter: "drop-shadow(0 0 10px rgba(126,211,33,0.9))" }}
+          stroke={COR.navy}
+          strokeWidth={2}
         />
       </svg>
 
@@ -126,7 +174,7 @@ const Conteudo: React.FC = () => {
           scale: `${0.6 + 0.4 * nucleo}`,
           background: `radial-gradient(circle, ${COR.navy} 0%, ${COR.navyProfundo} 70%)`,
           border: `2px solid ${COR.vidroBorda}`,
-          boxShadow: `0 0 70px rgba(201,183,126,0.18), inset 0 0 40px rgba(2,6,20,0.8)`,
+          boxShadow: `0 20px 50px rgba(11,21,48,0.45), inset 0 0 40px rgba(2,6,20,0.8)`,
           overflow: "hidden",
           zIndex: 2,
         }}
@@ -217,12 +265,12 @@ const No: React.FC<{
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: luz > 0 ? `rgba(126,211,33,${luz})` : "rgba(11,21,48,0.85)",
-        border: `2px solid ${luz > 0.5 ? COR.lima : COR.vidroBorda}`,
-        boxShadow: `0 0 ${10 + 50 * flash + 18 * luz}px rgba(126,211,33,${0.2 + 0.5 * flash})`,
+        background: luz > 0.5 ? COR.lima : COR.branco,
+        border: `${luz > 0.5 ? 3 : 2}px solid ${luz > 0.5 ? COR.navy : COR.borda}`,
+        boxShadow: `0 8px 18px rgba(26,42,74,0.18), 0 0 ${50 * flash + 14 * luz}px rgba(126,211,33,${0.15 + 0.6 * flash})`,
       }}
     >
-      <Icone nome={icone} tamanho={D * 0.5} cor={luz > 0.5 ? COR.navyProfundo : COR.tintaSuave} />
+      <Icone nome={icone} tamanho={D * 0.5} cor={luz > 0.5 ? COR.navyProfundo : COR.suave} />
       {flash > 0 ? (
         <div
           style={{
@@ -248,11 +296,11 @@ const No: React.FC<{
         width: vertical ? 280 : undefined,
       }}
     >
-      <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: vertical ? 36 : 34, lineHeight: 1.08, color: COR.tinta, whiteSpace: vertical ? "normal" : "nowrap" }}>
+      <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: vertical ? 36 : 34, lineHeight: 1.08, color: COR.navy, whiteSpace: vertical ? "normal" : "nowrap" }}>
         {nome}
       </div>
       {sub ? (
-        <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: COR.douradoClaro, marginTop: 4 }}>
+        <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: COR.douradoEscuro, marginTop: 4 }}>
           {sub}
         </div>
       ) : null}

@@ -36,35 +36,37 @@ const LINHAS: Linha[] = [
 
 const layout = (fmt: Formato) => {
   if (fmt.vertical) {
-    const x0 = fmt.conteudo.x0;
-    const largura = fmt.conteudo.x1 - x0;
+    const x0 = fmt.conteudo.x0 + 24;
+    const largura = fmt.conteudo.x1 - fmt.conteudo.x0 - 48;
     return {
       vertical: true,
+      painel: { left: fmt.conteudo.x0, top: 432, width: fmt.conteudo.x1 - fmt.conteudo.x0, height: 1010 },
       linha: (k: number) => {
-        const topo = 446 + k * 332;
+        const topo = 456 + k * 328;
         return {
-          sinal: { left: x0, top: topo, width: largura - 100, height: 124 },
-          acao: { left: x0 + 60, top: topo + 176, width: largura - 60, height: 150 },
-          seta: { x: x0 + 110, y0: topo + 124, y1: topo + 176 },
+          sinal: { left: x0, top: topo, width: largura - 90, height: 124 },
+          acao: { left: x0 + 50, top: topo + 170, width: largura - 50, height: 146 },
+          seta: { x: x0 + 100, y0: topo + 124, y1: topo + 170 },
         };
       },
       tituloTam: 58,
       texto: 34,
       textoAcao: 38,
-      selo: { left: x0, top: 396 },
+      selo: { left: fmt.conteudo.x0, top: 390 },
     };
   }
-  const x0 = fmt.conteudo.x0;
-  const larguraSinal = 690;
-  const xAcao = x0 + larguraSinal + 236;
+  const x0 = fmt.conteudo.x0 + 32;
+  const larguraSinal = 660;
+  const xAcao = x0 + larguraSinal + 200;
   return {
     vertical: false,
+    painel: { left: fmt.conteudo.x0, top: 322, width: fmt.conteudo.x1 - fmt.conteudo.x0, height: fmt.conteudo.y1 - 336 },
     linha: (k: number) => {
-      const topo = 352 + k * 172;
+      const topo = 348 + k * 170;
       return {
         sinal: { left: x0, top: topo + 8, width: larguraSinal, height: 132 },
-        acao: { left: xAcao, top: topo, width: fmt.conteudo.x1 - xAcao, height: 148 },
-        seta: { x0: x0 + larguraSinal + 24, x1: xAcao - 24, y: topo + 74 },
+        acao: { left: xAcao, top: topo, width: fmt.conteudo.x1 - 32 - xAcao, height: 148 },
+        seta: { x0: x0 + larguraSinal + 22, x1: xAcao - 22, y: topo + 74 },
       };
     },
     tituloTam: 64,
@@ -99,7 +101,7 @@ const Seta: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
           x2={horizontal ? comp : 20}
           y2={horizontal ? 20 : comp}
         >
-          <stop offset="0" stopColor={COR.douradoClaro} stopOpacity={0.6} />
+          <stop offset="0" stopColor={COR.navy} stopOpacity={0.55} />
           <stop offset="1" stopColor={COR.lima} />
         </linearGradient>
       </defs>
@@ -112,13 +114,15 @@ const Seta: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
           : `M 7 ${comp - 22} L 20 ${comp - 2} L 33 ${comp - 22}`;
         return (
           <>
-            <line {...p1} stroke={COR.lima} strokeOpacity={0.35} strokeWidth={14} strokeLinecap="round" style={{ filter: "blur(5px)" }} />
+            <line {...p1} stroke={COR.lima} strokeOpacity={0.3} strokeWidth={14} strokeLinecap="round" style={{ filter: "blur(5px)" }} />
             <line {...p1} stroke={`url(#seta-${k})`} strokeWidth={6} strokeLinecap="round" />
             <circle
               cx={horizontal ? ponto : 20}
               cy={horizontal ? 20 : ponto}
               r={7}
-              fill={COR.branco}
+              fill={COR.lima}
+              stroke={COR.navy}
+              strokeWidth={2}
               opacity={desenha >= 1 ? 0.95 * Math.sin(pulso * Math.PI) : 0}
             />
             <path d={ponta} fill="none" stroke={COR.lima} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={interpolate(desenha, [0.8, 1], [0, 1], clamp)} />
@@ -142,9 +146,9 @@ const CartaoSinal: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
           height: "100%",
           boxSizing: "border-box",
           borderRadius: 20,
-          background: "linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025))",
-          border: `1.5px solid ${COR.vidroBorda}`,
-          boxShadow: "0 24px 50px rgba(2,6,20,0.45)",
+          background: COR.branco,
+          border: `1.5px solid ${COR.borda}`,
+          boxShadow: "0 16px 36px rgba(26,42,74,0.14)",
           display: "flex",
           alignItems: "center",
           gap: 26,
@@ -161,7 +165,7 @@ const CartaoSinal: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
             flex: "none",
             borderRadius: 999,
             border: `2px solid ${COR.alerta}`,
-            background: "rgba(224,121,91,0.12)",
+            background: "rgba(224,121,91,0.1)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -170,10 +174,10 @@ const CartaoSinal: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
           <Icone nome={l.iconeSinal} tamanho={38} cor={COR.alerta} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 20, letterSpacing: 5, textTransform: "uppercase", color: COR.tintaSuave }}>
+          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 20, letterSpacing: 5, textTransform: "uppercase", color: COR.suave }}>
             Se a pesquisa mostrar
           </div>
-          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 700, fontSize: L.texto, lineHeight: 1.1, color: COR.tinta }}>{l.sinal}</div>
+          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 700, fontSize: L.texto, lineHeight: 1.1, color: COR.navy }}>{l.sinal}</div>
         </div>
       </div>
     </div>
@@ -192,7 +196,12 @@ const CartaoAcao: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
     k === 1 ? (
       <>
         Plano de{" "}
-        <Contador ini={T.noventa} valor={90} dur={20} style={{ color: COR.lima }} />
+        <Contador
+          ini={T.noventa}
+          valor={90}
+          dur={20}
+          style={{ background: COR.lima, color: COR.navyProfundo, borderRadius: 10, padding: "0 10px", display: "inline-block", minWidth: "1.3em", textAlign: "center" }}
+        />
         {" "}dias com meta pública
       </>
     ) : (
@@ -206,9 +215,9 @@ const CartaoAcao: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
           height: "100%",
           boxSizing: "border-box",
           borderRadius: 20,
-          background: `linear-gradient(160deg, rgba(126,211,33,${0.16 + 0.08 * brilho}), rgba(11,21,48,0.85) 70%)`,
-          border: `2px solid ${COR.lima}`,
-          boxShadow: `0 24px 50px rgba(2,6,20,0.5), 0 0 ${18 + 30 * brilho}px rgba(126,211,33,${0.2 + 0.3 * brilho})`,
+          background: COR.branco,
+          border: `2.5px solid ${COR.lima}`,
+          boxShadow: `0 18px 40px rgba(26,42,74,0.16), 0 0 ${10 + 30 * brilho}px rgba(126,211,33,${0.25 + 0.35 * brilho})`,
           display: "flex",
           alignItems: "center",
           gap: 26,
@@ -237,10 +246,11 @@ const CartaoAcao: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
           <Icone nome={l.iconeAcao} tamanho={42} cor={COR.navyProfundo} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 20, letterSpacing: 5, textTransform: "uppercase", color: COR.lima }}>
+          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 20, letterSpacing: 5, textTransform: "uppercase", color: COR.navy, display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ width: 10, height: 10, borderRadius: 999, background: COR.lima }} />
             A ação é
           </div>
-          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: L.textoAcao, lineHeight: 1.08, color: COR.tinta, letterSpacing: -0.5 }}>{texto}</div>
+          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: L.textoAcao, lineHeight: 1.1, color: COR.navy, letterSpacing: -0.5 }}>{texto}</div>
         </div>
       </div>
     </div>
@@ -254,6 +264,7 @@ export const PlanoAcao: React.FC = () => {
   const giroY = interpolate(f, [-6, 240], [L.vertical ? 0 : 7, L.vertical ? 0 : 2], { ...clamp, easing: EASE.suave });
   const giroX = interpolate(f, [-6, 240], [L.vertical ? 8 : 4, L.vertical ? 3 : 1], { ...clamp, easing: EASE.suave });
   const selo = prog(f, T.selo, 14);
+  const painel = prog(f, -6, 22);
   return (
     <Cena indice={I}>
       <TituloCaixa
@@ -268,6 +279,21 @@ export const PlanoAcao: React.FC = () => {
       </div>
       <div style={{ position: "absolute", inset: 0, perspective: 2200, perspectiveOrigin: "50% 55%" }}>
         <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateY(${giroY}deg) rotateX(${giroX}deg)` }}>
+          {/* Painel claro sob as três linhas */}
+          <div
+            style={{
+              position: "absolute",
+              ...L.painel,
+              borderRadius: 28,
+              background: `linear-gradient(170deg, ${COR.papel} 0%, #F4F2EC 100%)`,
+              boxShadow: "0 40px 90px rgba(2,6,20,0.55)",
+              opacity: painel,
+              transform: `translateZ(${-60 * (1 - painel)}px)`,
+              overflow: "hidden",
+            }}
+          >
+            <div style={{ position: "absolute", left: 0, top: 36, width: 8, height: 90, borderRadius: "0 4px 4px 0", background: COR.lima }} />
+          </div>
           {LINHAS.map((l, k) => {
             // A linha mais recente fica em foco; as anteriores recuam um pouco e voltam no fim
             const proxima = k < 2 ? prog(f, T.sinal[k + 1], 14) : 0;

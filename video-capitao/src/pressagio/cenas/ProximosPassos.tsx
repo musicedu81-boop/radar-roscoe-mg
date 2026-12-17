@@ -52,8 +52,10 @@ const Conteudo: React.FC = () => {
 
   // Geometria do trilho: posição (px) de cada marco
   const trilho = V
-    ? { ini: 480, fim: 1420, eixo: 150, marcos: [540, 880, 1220] }
-    : { ini: x0, fim: x1, eixo: 600, marcos: [130, 706, 1282] };
+    ? { ini: 500, fim: 1380, eixo: 150, marcos: [550, 880, 1210] }
+    : { ini: x0 + 44, fim: x1 - 44, eixo: 610, marcos: [196, 752, 1308] };
+  const placa = V ? { x: x0, y: 452, l: x1 - x0, a: 968 } : { x: x0, y: 388, l: x1 - x0, a: 470 };
+  const placaA = e(f, 4, 24);
 
   // Progresso lima: chega a cada marco quando ele entra
   const alvoProgresso = interpolate(
@@ -116,15 +118,33 @@ const Conteudo: React.FC = () => {
             <TituloCaixa ini={T.titulo} titulo="Próximos *passos*" sobre="Do plano à execução" tamanho={V ? 78 : 70} />
           </div>
 
+          {/* Placa clara da linha do tempo */}
+          <div
+            style={{
+              position: "absolute",
+              left: placa.x,
+              top: placa.y,
+              width: placa.l,
+              height: placa.a,
+              borderRadius: 30,
+              background: COR.papel,
+              border: `2px solid ${COR.borda}`,
+              boxShadow: "0 40px 80px rgba(2,6,20,0.55)",
+              opacity: placaA,
+              transform: `perspective(1800px) translateY(${(1 - placaA) * 80}px) rotateX(${(1 - placaA) * 16}deg)`,
+              transformOrigin: "50% 100%",
+            }}
+          />
+
           {/* Trilho e progresso */}
           {V ? (
             <>
-              <div style={{ position: "absolute", left: trilho.eixo - 2, top: trilho.ini, width: 4, height: (trilho.fim - trilho.ini) * desenhaTrilho, background: "rgba(201,183,126,0.35)", borderRadius: 2 }} />
+              <div style={{ position: "absolute", left: trilho.eixo - 2, top: trilho.ini, width: 4, height: (trilho.fim - trilho.ini) * desenhaTrilho, background: COR.borda, borderRadius: 2 }} />
               <div style={{ position: "absolute", left: trilho.eixo - 3, top: trilho.ini, width: 6, height: Math.max(0, alvoProgresso - trilho.ini), background: COR.lima, borderRadius: 3, boxShadow: "0 0 18px rgba(126,211,33,0.6)" }} />
             </>
           ) : (
             <>
-              <div style={{ position: "absolute", top: trilho.eixo - 2, left: trilho.ini, height: 4, width: (trilho.fim - trilho.ini) * desenhaTrilho, background: "rgba(201,183,126,0.35)", borderRadius: 2 }} />
+              <div style={{ position: "absolute", top: trilho.eixo - 2, left: trilho.ini, height: 4, width: (trilho.fim - trilho.ini) * desenhaTrilho, background: COR.borda, borderRadius: 2 }} />
               <div style={{ position: "absolute", top: trilho.eixo - 3, left: trilho.ini, height: 6, width: Math.max(0, alvoProgresso - trilho.ini), background: COR.lima, borderRadius: 3, boxShadow: "0 0 18px rgba(126,211,33,0.6)" }} />
               {/* Marcas de semana no trilho */}
               {Array.from({ length: 25 }, (_, i) => (
@@ -136,8 +156,8 @@ const Conteudo: React.FC = () => {
                     top: trilho.eixo + 12,
                     width: 2,
                     height: i % 4 === 0 ? 14 : 8,
-                    background: COR.douradoClaro,
-                    opacity: 0.35 * e(f, T.trilho + i, 10),
+                    background: COR.suave,
+                    opacity: 0.45 * e(f, T.trilho + i, 10),
                   }}
                 />
               ))}
@@ -153,8 +173,10 @@ const Conteudo: React.FC = () => {
                 width: 18,
                 height: 18,
                 borderRadius: 9,
-                background: "#E9FFD0",
-                boxShadow: "0 0 22px 6px rgba(126,211,33,0.7)",
+                background: COR.lima,
+                border: `3px solid ${COR.navy}`,
+                boxSizing: "border-box",
+                boxShadow: "0 0 18px 4px rgba(126,211,33,0.6)",
               }}
             />
           ) : null}
@@ -166,7 +188,7 @@ const Conteudo: React.FC = () => {
               x={V ? trilho.eixo : trilho.marcos[i]}
               y={V ? trilho.marcos[i] : trilho.eixo}
               vertical={V}
-              largura={V ? x1 - trilho.eixo - 60 : 520}
+              largura={V ? x1 - trilho.eixo - 110 : 500}
               {...m}
             />
           ))}
@@ -219,14 +241,15 @@ const Conteudo: React.FC = () => {
                 fontFamily: FONTE_TEXTO,
                 fontWeight: 700,
                 fontSize: V ? 40 : 38,
-                color: COR.navyProfundo,
-                background: COR.lima,
+                color: COR.navy,
+                background: COR.branco,
                 borderRadius: 999,
-                padding: V ? "14px 36px" : "12px 34px",
+                borderLeft: `10px solid ${COR.lima}`,
+                padding: V ? "16px 40px" : "14px 38px",
                 textAlign: "center",
                 opacity: e(f, T.data, 16),
                 scale: `${0.85 + 0.15 * e(f, T.data, 16)}`,
-                boxShadow: `0 0 ${36 * e(f, T.data, 16)}px rgba(126,211,33,0.35)`,
+                boxShadow: `0 20px 50px rgba(2,6,20,0.5), 0 0 ${40 * e(f, T.data, 16)}px rgba(255,255,255,0.25)`,
               }}
             >
               25 a 30 de janeiro de 2027
@@ -309,7 +332,7 @@ const Marco: React.FC<{
   const flash = interpolate(f, [ini + 12, ini + 16, ini + 42], [0, 1, 0], clamp);
   const topo = e(f, ini, 18);
   const baixo = e(f, ini + 6, 18);
-  const cor = lima ? COR.lima : COR.douradoClaro;
+  const cor = lima ? COR.navy : COR.douradoEscuro;
   const D = lima ? 34 : 26;
 
   const dataBloco = (
@@ -322,9 +345,13 @@ const Marco: React.FC<{
           fontSize: vertical ? (lima ? 56 : 48) : lima ? 62 : 52,
           lineHeight: 1.05,
           letterSpacing: -1,
-          color: lima ? COR.lima : COR.tinta,
+          color: COR.navy,
           whiteSpace: "nowrap",
           marginTop: 4,
+          background: lima ? `linear-gradient(${COR.lima}, ${COR.lima}) no-repeat 0 0 / ${e(f, ini + 10, 16) * 100}% 100%` : undefined,
+          borderRadius: lima ? 12 : undefined,
+          padding: lima ? "4px 14px 6px" : undefined,
+          marginLeft: lima ? -14 : undefined,
         }}
       >
         {data}
@@ -340,7 +367,7 @@ const Marco: React.FC<{
           fontWeight: lima ? 800 : 500,
           fontSize: lima ? (vertical ? 46 : 50) : vertical ? 36 : 38,
           lineHeight: 1.2,
-          color: COR.tinta,
+          color: lima ? COR.navy : COR.texto,
         }}
       >
         {acao}
@@ -355,14 +382,15 @@ const Marco: React.FC<{
             fontFamily: FONTE_TEXTO,
             fontWeight: 700,
             fontSize: vertical ? 28 : 26,
-            color: COR.douradoClaro,
-            border: `2px solid ${COR.vidroBorda}`,
+            color: COR.douradoEscuro,
+            background: COR.douradoFundo,
+            border: `2px solid ${COR.borda}`,
             borderRadius: 999,
             padding: "6px 20px",
             opacity: e(f, ini + 14, 16),
           }}
         >
-          Pré-teste com <Contador ini={ini + 14} valor={30} dur={26} style={{ fontFamily: FONTE_TITULO, fontWeight: 800, color: COR.tinta }} /> entrevistas
+          Pré-teste com <Contador ini={ini + 14} valor={30} dur={26} style={{ fontFamily: FONTE_TITULO, fontWeight: 800, color: COR.navy }} /> entrevistas
         </div>
       ) : null}
     </div>
@@ -377,7 +405,7 @@ const Marco: React.FC<{
         width: D,
         height: D,
         borderRadius: "50%",
-        background: lima ? COR.lima : COR.navyProfundo,
+        background: lima ? COR.lima : COR.branco,
         border: `4px solid ${cor}`,
         boxSizing: "border-box",
         scale: `${no}`,

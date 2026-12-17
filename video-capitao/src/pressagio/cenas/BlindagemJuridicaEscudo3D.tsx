@@ -137,13 +137,13 @@ export const Escudo3D: React.FC<EstadoEscudo> = ({ quadro, entrada, giro, inclin
         {/* Anel de energia com os quatro nós das garantias */}
         <group rotation={[1.25, 0, quadro * 0.006]}>
           <mesh geometry={anelGeo}>
-            <meshBasicMaterial color={COR.douradoClaro} transparent opacity={0.55 * entrada} />
+            <meshBasicMaterial color={COR.douradoEscuro} transparent opacity={0.75 * entrada} />
           </mesh>
           {nos.map((n, k) => {
             const a = (k / 4) * Math.PI * 2 + 0.6;
             return (
               <mesh key={k} geometry={noGeo} position={[Math.cos(a) * 2.3, Math.sin(a) * 2.3, 0]} scale={0.6 + 0.9 * n}>
-                <meshBasicMaterial color={n > 0.05 ? COR.lima : COR.douradoClaro} transparent opacity={(0.4 + 0.6 * n) * entrada} />
+                <meshBasicMaterial color={n > 0.05 ? COR.lima : COR.douradoEscuro} transparent opacity={(0.4 + 0.6 * n) * entrada} />
               </mesh>
             );
           })}

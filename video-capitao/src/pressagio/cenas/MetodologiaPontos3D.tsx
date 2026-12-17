@@ -59,9 +59,12 @@ const gira = (p: [number, number, number], a: number): [number, number, number] 
   return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
 };
 
+// Soltos no palco escuro: dourado claro. Pousados no painel branco: navy (frente) a
+// azul acinzentado (fundo), com alguns pontos em dourado escuro.
 const OURO = new THREE.Color(COR.douradoClaro);
-const BRANCO = new THREE.Color(COR.branco);
-const FUNDO = new THREE.Color("#22345a");
+const NAVY = new THREE.Color(COR.navy);
+const OURO_ESCURO = new THREE.Color(COR.douradoEscuro);
+const NEVOA = new THREE.Color("#B8C1D2");
 
 const Nuvem: React.FC<EstadoPontos> = ({ f, esfera, grupos, forma, divide }) => {
   const { width, height } = useVideoConfig();
@@ -87,6 +90,7 @@ const Nuvem: React.FC<EstadoPontos> = ({ f, esfera, grupos, forma, divide }) => 
     const m4 = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     const cor = new THREE.Color();
+    const pousado = new THREE.Color();
     const escala = new THREE.Vector3();
     const pos = new THREE.Vector3();
     const anguloEsfera = f * 0.012;
@@ -118,7 +122,8 @@ const Nuvem: React.FC<EstadoPontos> = ({ f, esfera, grupos, forma, divide }) => 
       escala.set(tam, tam, tam);
       m4.compose(pos, q, escala);
       malha.setMatrixAt(i, m4);
-      cor.copy(FUNDO).lerp(pt.tom > 0.93 ? BRANCO : OURO, 0.35 + 0.65 * frente);
+      pousado.copy(NEVOA).lerp(pt.tom > 0.9 ? OURO_ESCURO : NAVY, 0.25 + 0.75 * frente);
+      cor.copy(OURO).lerp(pousado, t1);
       malha.setColorAt(i, cor);
     });
     malha.instanceMatrix.needsUpdate = true;

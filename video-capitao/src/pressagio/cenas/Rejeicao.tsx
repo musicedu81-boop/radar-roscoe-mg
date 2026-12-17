@@ -56,11 +56,11 @@ const Curva: React.FC<{ w: number; h: number; ini: number }> = ({ w, h, ini }) =
       <defs>
         <linearGradient id="rej-curva" x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor={COR.alerta} stopOpacity={0.8} />
-          <stop offset="0.45" stopColor={COR.douradoClaro} />
+          <stop offset="0.45" stopColor={COR.dourado} />
           <stop offset="1" stopColor={COR.lima} />
         </linearGradient>
       </defs>
-      <line x1={0} x2={w} y1={h * 0.98} y2={h * 0.98} stroke="rgba(255,255,255,0.12)" strokeWidth={2} />
+      <line x1={0} x2={w} y1={h * 0.98} y2={h * 0.98} stroke="rgba(26,42,74,0.14)" strokeWidth={2} />
       <path
         d={caminho}
         fill="none"
@@ -70,7 +70,7 @@ const Curva: React.FC<{ w: number; h: number; ini: number }> = ({ w, h, ini }) =
         pathLength={1}
         strokeDasharray={1}
         strokeDashoffset={1 - d}
-        style={{ filter: "drop-shadow(0 0 10px rgba(126,211,33,0.45))" }}
+        style={{ filter: "drop-shadow(0 4px 8px rgba(11,21,48,0.15))" }}
       />
       <g transform={`translate(${w - 26} ${h * 0.1}) rotate(-38)`} opacity={ponta}>
         <path d="M -22 -16 L 6 0 L -22 16" fill="none" stroke={COR.lima} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
@@ -107,7 +107,9 @@ const Mira: React.FC<{ ini: number; tamanho: number }> = ({ ini, tamanho }) => {
         }}
       />
       <div style={{ position: "absolute", inset: tamanho * 0.14, opacity: trava }}>
-        <Icone nome="alvo" tamanho={tamanho * 0.72} cor={COR.lima} />
+        <div style={{ width: "100%", height: "100%", borderRadius: "50%", background: COR.lima, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Icone nome="alvo" tamanho={tamanho * 0.5} cor={COR.navy} />
+        </div>
       </div>
     </div>
   );
@@ -171,22 +173,22 @@ export const Rejeicao: React.FC = () => {
             ...cartao(L.c2),
             padding: V ? "34px 40px" : "40px 44px",
             gap: V ? 12 : 16,
-            background: "linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))",
-            border: "2px solid rgba(224,121,91,0.35)",
+            background: `linear-gradient(160deg, ${COR.papel}, ${COR.nota})`,
+            border: "2px solid rgba(224,121,91,0.45)",
             boxShadow: "0 30px 60px rgba(2,6,20,0.5)",
-            opacity: Math.min(1, m2) * (1 - 0.3 * peso),
+            opacity: Math.min(1, m2),
             transform: t2,
             transformOrigin: V ? "50% 0%" : "0% 50%",
-            filter: `saturate(${1 - 0.5 * peso})`,
+
           }}
         >
           <Etiqueta ini={M.pouco} variante="alerta" tamanho={22}>
             Pouco recuperável
           </Etiqueta>
-          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: V ? 64 : 68, color: COR.tinta, lineHeight: 1.02, opacity: t(M.c2, 6) }}>
+          <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: V ? 64 : 68, color: COR.suave, lineHeight: 1.02, opacity: t(M.c2, 6) }}>
             De lado
           </div>
-          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: 30, color: COR.tintaSuave, opacity: t(M.c2, 10) }}>
+          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: 30, color: COR.suave, opacity: t(M.c2, 10) }}>
             Já apoia outro grupo
           </div>
           {/* Linha reta: não muda com a entrega */}
@@ -204,7 +206,7 @@ export const Rejeicao: React.FC = () => {
               fontFamily: FONTE_TITULO,
               fontWeight: 700,
               fontSize: V ? 38 : 42,
-              color: COR.tinta,
+              color: COR.texto,
               opacity: t(M.respeito),
               translate: `0px ${(1 - t(M.respeito)) * 20}px`,
             }}
@@ -219,9 +221,9 @@ export const Rejeicao: React.FC = () => {
             ...cartao(L.c1),
             padding: V ? "38px 44px" : "44px 52px",
             gap: 14,
-            background: "linear-gradient(160deg, rgba(255,255,255,0.13), rgba(255,255,255,0.03))",
-            border: `2px solid rgba(126,211,33,${0.3 + 0.7 * brilho})`,
-            boxShadow: `0 34px 70px rgba(2,6,20,0.55), 0 0 ${60 * brilho}px rgba(126,211,33,${0.28 * brilho})`,
+            background: COR.branco,
+            border: `${2 + 2 * brilho}px solid ${brilho > 0.01 ? `rgba(126,211,33,${0.4 + 0.6 * brilho})` : COR.borda}`,
+            boxShadow: `0 34px 70px rgba(2,6,20,0.55), 0 0 ${60 * brilho}px rgba(126,211,33,${0.4 * brilho})`,
             opacity: Math.min(1, m1),
             transform: t1,
             transformOrigin: V ? "50% 100%" : "100% 50%",
@@ -236,7 +238,7 @@ export const Rejeicao: React.FC = () => {
               fontWeight: 800,
               fontSize: V ? 76 : 84,
               letterSpacing: -1.5,
-              color: COR.tinta,
+              color: COR.navy,
               lineHeight: 1.0,
               opacity: t(M.c1, 6),
               translate: `0px ${(1 - t(M.c1, 6)) * 28}px`,
@@ -244,7 +246,7 @@ export const Rejeicao: React.FC = () => {
           >
             Por desempenho
           </div>
-          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: 30, color: COR.tintaSuave, opacity: t(M.c1, 12) }}>
+          <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: 30, color: COR.suave, opacity: t(M.c1, 12) }}>
             Muda de opinião se a gestão melhorar
           </div>
           <div style={{ flex: 1, display: "flex", alignItems: "center", minHeight: 0 }}>
@@ -257,7 +259,7 @@ export const Rejeicao: React.FC = () => {
                 fontFamily: FONTE_TITULO,
                 fontWeight: 800,
                 fontSize: V ? 56 : 62,
-                color: COR.lima,
+                color: COR.navy,
                 opacity: t(M.alvo, 2),
                 translate: `${(1 - t(M.alvo, 2)) * -20}px 0px`,
               }}

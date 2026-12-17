@@ -5,17 +5,18 @@ import { cena } from "../roteiro";
 import { Cena, Icone, NomeIcone, prog, Sfx, TituloCaixa, useF, useMola } from "../motion/Elementos";
 import { useFormato } from "../motion/formato";
 
-// Cena 13 · Estratégia de entrega. Um trilho de quatro etapas em perspectiva (Anunciar antes,
-// Mostrar durante, Entregar, Provar) que se acende na fala com progresso lima. Em "A pesquisa
-// mede" o trilho recua e três medidores de anel se montam (Conhecimento, Atribuição, Efeito na
-// avaliação). Os anéis são estrutura de medição: marcas e varredura, nunca valor.
-// Horizontal: trilho largo e medidores em colunas. Vertical: trilho no meio, medidores em linhas.
+// Cena 13 · Estratégia de entrega. Sobre um grande painel papel (contraste com o palco navy), um
+// trilho de quatro etapas (Anunciar antes, Mostrar durante, Entregar, Provar) se acende na fala
+// com progresso lima. Em "A pesquisa mede" o trilho recua para o alto do painel e três medidores
+// de anel se montam (Conhecimento, Atribuição, Efeito na avaliação). Os anéis são estrutura de
+// medição: marcas e varredura, nunca valor. Tinta navy sobre claro, lima como ação.
 const I = 12;
 const c = cena(I);
 
 const T = {
+  painel: -4,
   titulo: 0,
-  trilho: 0,
+  trilho: 4,
   etapas: [c.p("anunciar") - 6, c.p("mostrar") - 6, c.p("entregar") - 6, c.p("provar") - 6],
   recua: c.p("pesquisa") - 10,
   medidores: [c.p("conhecimento") - 6, c.p("atribuição") - 6, c.p("efeito") - 6],
@@ -59,22 +60,11 @@ const Trilho: React.FC<{ g: GeoTrilho }> = ({ g }) => {
         style={{
           position: "absolute",
           left: inicio,
-          width: Math.max(0, alcance - inicio),
-          top: TRILHO_Y + 24,
-          height: 90,
-          background: "radial-gradient(ellipse at 50% 0%, rgba(126,211,33,0.22) 0%, rgba(126,211,33,0) 70%)",
-          opacity: vivo ? 1 : 0,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: inicio,
-          top: TRILHO_Y - 3,
+          top: TRILHO_Y - 4,
           width: (fim - inicio) * base,
-          height: 6,
-          borderRadius: 3,
-          background: "linear-gradient(90deg, rgba(201,183,126,0.6), rgba(201,183,126,0.2))",
+          height: 8,
+          borderRadius: 4,
+          background: COR.borda,
         }}
       />
       {Array.from({ length: marcas + 1 }, (_, k) => {
@@ -86,11 +76,11 @@ const Trilho: React.FC<{ g: GeoTrilho }> = ({ g }) => {
             style={{
               position: "absolute",
               left: x - 1,
-              top: TRILHO_Y - (k % 2 === 0 ? 24 : 16),
+              top: TRILHO_Y - (k % 2 === 0 ? 26 : 18),
               width: 2,
               height: k % 2 === 0 ? 14 : 8,
-              background: COR.douradoClaro,
-              opacity: 0.4 * a,
+              background: COR.douradoEscuro,
+              opacity: 0.45 * a,
             }}
           />
         );
@@ -101,23 +91,26 @@ const Trilho: React.FC<{ g: GeoTrilho }> = ({ g }) => {
             style={{
               position: "absolute",
               left: inicio,
-              top: TRILHO_Y - 5,
+              top: TRILHO_Y - 6,
               width: Math.max(0, alcance - inicio),
-              height: 10,
-              borderRadius: 5,
-              background: `linear-gradient(90deg, rgba(126,211,33,0.3), ${COR.lima})`,
-              boxShadow: "0 0 22px rgba(126,211,33,0.55)",
+              height: 12,
+              borderRadius: 6,
+              background: `linear-gradient(90deg, rgba(126,211,33,0.55), ${COR.lima})`,
+              boxShadow: "0 0 16px rgba(126,211,33,0.5)",
             }}
           />
           <div
             style={{
               position: "absolute",
-              left: alcance - 24,
-              top: TRILHO_Y - 24,
-              width: 48,
-              height: 48,
+              left: alcance - 13,
+              top: TRILHO_Y - 13,
+              width: 26,
+              height: 26,
               borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(126,211,33,0.7) 35%, rgba(126,211,33,0) 70%)",
+              background: COR.lima,
+              border: `4px solid ${COR.branco}`,
+              boxSizing: "border-box",
+              boxShadow: "0 0 20px rgba(126,211,33,0.9)",
             }}
           />
         </>
@@ -140,6 +133,9 @@ const Etapa: React.FC<{ k: number; ativo: number; g: GeoTrilho }> = ({ k, ativo,
   const surge = prog(f, T.trilho + 4 + k * 4, 18);
   const x = g.nos[k];
   const NO = g.no;
+  // Atual: lima com ícone navy. Já dita: navy com ícone lima. Futura: branca com contorno.
+  const fundo = aceso ? (atual ? COR.lima : COR.navy) : COR.branco;
+  const corIcone = aceso ? (atual ? COR.navyProfundo : COR.lima) : COR.suave;
   return (
     <>
       {aceso ? (
@@ -151,9 +147,9 @@ const Etapa: React.FC<{ k: number; ativo: number; g: GeoTrilho }> = ({ k, ativo,
             width: NO,
             height: NO,
             borderRadius: "50%",
-            border: `3px solid ${COR.lima}`,
+            border: `4px solid ${COR.lima}`,
             scale: `${1 + 1.1 * pulso}`,
-            opacity: (1 - pulso) * 0.8,
+            opacity: (1 - pulso) * 0.9,
           }}
         />
       ) : null}
@@ -169,27 +165,27 @@ const Etapa: React.FC<{ k: number; ativo: number; g: GeoTrilho }> = ({ k, ativo,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: aceso ? (atual ? COR.lima : "rgba(20,40,30,0.95)") : COR.navyProfundo,
-          border: `3px solid ${aceso ? COR.lima : "rgba(201,183,126,0.45)"}`,
-          boxShadow: aceso ? `0 0 ${18 + 26 * atual}px rgba(126,211,33,${0.3 + 0.3 * atual})` : "0 10px 30px rgba(2,6,20,0.5)",
+          background: fundo,
+          border: `4px solid ${aceso ? COR.lima : COR.borda}`,
+          boxShadow: aceso ? `0 10px 24px rgba(26,42,74,0.25), 0 0 ${10 + 26 * atual}px rgba(126,211,33,${0.3 + 0.4 * atual})` : "0 8px 18px rgba(26,42,74,0.12)",
           opacity: surge,
           scale: `${0.6 + 0.4 * surge + (aceso ? 0.14 * (1 - m) : 0)}`,
         }}
       >
-        <Icone nome={ETAPAS[k].icone} tamanho={NO * 0.46} cor={aceso ? (atual ? COR.navyProfundo : COR.lima) : COR.douradoClaro} />
+        <Icone nome={ETAPAS[k].icone} tamanho={NO * 0.46} cor={corIcone} />
       </div>
       <div
         style={{
           position: "absolute",
           left: x - g.rotuloLargura / 2,
           width: g.rotuloLargura,
-          top: TRILHO_Y + NO / 2 + 26,
+          top: TRILHO_Y + NO / 2 + 24,
           textAlign: "center",
           opacity: aceso ? m : 0,
           translate: `0px ${(1 - m) * 34}px`,
         }}
       >
-        <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 24, letterSpacing: 6, color: COR.douradoClaro }}>
+        <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 24, letterSpacing: 6, color: COR.douradoEscuro }}>
           {String(k + 1).padStart(2, "0")}
         </div>
         <div
@@ -199,10 +195,10 @@ const Etapa: React.FC<{ k: number; ativo: number; g: GeoTrilho }> = ({ k, ativo,
             fontSize: g.rotuloFonte,
             lineHeight: 1.08,
             letterSpacing: -1,
-            marginTop: 8,
-            color: COR.tinta,
+            marginTop: 6,
+            color: COR.navy,
             whiteSpace: g.largura > 1200 ? "nowrap" : "normal",
-            opacity: 0.6 + 0.4 * Math.max(atual, todos, ativo === k ? 1 : 0),
+            opacity: 0.5 + 0.5 * Math.max(atual, todos, ativo === k ? 1 : 0),
           }}
         >
           {ETAPAS[k].nome}
@@ -225,11 +221,11 @@ const Anel: React.FC<{ k: number; tamanho: number }> = ({ k, tamanho }) => {
       <svg viewBox="-130 -130 260 260" width={tamanho} height={tamanho} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
         <defs>
           <linearGradient id={`varre-${k}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={COR.lima} stopOpacity={0.95} />
+            <stop offset="0%" stopColor={COR.lima} stopOpacity={1} />
             <stop offset="100%" stopColor={COR.lima} stopOpacity={0} />
           </linearGradient>
         </defs>
-        <circle r={R + 22} fill="rgba(11,21,48,0.82)" stroke={COR.vidroBorda} strokeWidth={2} />
+        <circle r={R + 22} fill={COR.branco} stroke={COR.borda} strokeWidth={2.5} />
         {Array.from({ length: TICKS }, (_, i) => {
           const ang = (i / TICKS) * Math.PI * 2 - Math.PI / 2;
           const on = monta * TICKS > i;
@@ -242,8 +238,8 @@ const Anel: React.FC<{ k: number; tamanho: number }> = ({ k, tamanho }) => {
               y1={Math.sin(ang) * r1}
               x2={Math.cos(ang) * R}
               y2={Math.sin(ang) * R}
-              stroke={COR.douradoClaro}
-              strokeOpacity={on ? (longo ? 0.9 : 0.5) : 0.08}
+              stroke={on ? COR.navy : COR.borda}
+              strokeOpacity={on ? (longo ? 0.9 : 0.45) : 0.7}
               strokeWidth={longo ? 3.5 : 2.2}
               strokeLinecap="round"
             />
@@ -254,15 +250,15 @@ const Anel: React.FC<{ k: number; tamanho: number }> = ({ k, tamanho }) => {
             d={`M ${R + 11} 0 A ${R + 11} ${R + 11} 0 0 1 ${(R + 11) * Math.cos(1.3)} ${(R + 11) * Math.sin(1.3)}`}
             fill="none"
             stroke={`url(#varre-${k})`}
-            strokeWidth={7}
+            strokeWidth={8}
             strokeLinecap="round"
           />
-          <circle cx={R + 11} cy={0} r={8} fill={COR.lima} />
+          <circle cx={R + 11} cy={0} r={9} fill={COR.lima} stroke={COR.navy} strokeWidth={2.5} />
         </g>
-        <circle r={R - 28} fill="none" stroke={COR.douradoClaro} strokeOpacity={0.2} strokeWidth={1.5} />
+        <circle r={R - 28} fill="none" stroke={COR.douradoEscuro} strokeOpacity={0.35} strokeWidth={1.5} />
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <Icone nome={MEDIDORES[k].icone} tamanho={tamanho * 0.3} cor={COR.lima} />
+        <Icone nome={MEDIDORES[k].icone} tamanho={tamanho * 0.3} cor={COR.navy} />
       </div>
     </div>
   );
@@ -275,44 +271,38 @@ const Medidor: React.FC<{ k: number; vertical: boolean }> = ({ k, vertical }) =>
   const a = Math.min(1, m);
   const texto = prog(f, t + 6, 18);
   const pergunta = prog(f, t + 12, 18);
-  const nome = (
-    <div
-      style={{
-        fontFamily: FONTE_TITULO,
-        fontWeight: 800,
-        fontSize: vertical ? 46 : 40,
-        letterSpacing: -0.5,
-        color: COR.tinta,
-        whiteSpace: "nowrap",
-        opacity: texto,
-        translate: `${vertical ? (1 - texto) * 30 : 0}px ${vertical ? 0 : (1 - texto) * 22}px`,
-      }}
-    >
-      {MEDIDORES[k].nome}
-    </div>
-  );
-  const sub = (
-    <div style={{ marginTop: 6, fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: vertical ? 34 : 30, color: COR.tintaSuave, whiteSpace: "nowrap", opacity: pergunta }}>
-      {MEDIDORES[k].pergunta}
-    </div>
-  );
   return (
     <div
       style={{
         display: "flex",
         flexDirection: vertical ? "row" : "column",
         alignItems: "center",
-        gap: vertical ? 36 : 14,
+        gap: vertical ? 36 : 12,
         width: vertical ? "100%" : 480,
         opacity: f < t - 2 ? 0 : a,
         scale: `${0.8 + 0.2 * m}`,
         transformOrigin: vertical ? "0% 50%" : "50% 30%",
       }}
     >
-      <Anel k={k} tamanho={vertical ? 160 : 210} />
+      <Anel k={k} tamanho={vertical ? 160 : 176} />
       <div style={{ display: "flex", flexDirection: "column", alignItems: vertical ? "flex-start" : "center" }}>
-        {nome}
-        {sub}
+        <div
+          style={{
+            fontFamily: FONTE_TITULO,
+            fontWeight: 800,
+            fontSize: vertical ? 46 : 40,
+            letterSpacing: -0.5,
+            color: COR.navy,
+            whiteSpace: "nowrap",
+            opacity: texto,
+            translate: `${vertical ? (1 - texto) * 30 : 0}px ${vertical ? 0 : (1 - texto) * 22}px`,
+          }}
+        >
+          {MEDIDORES[k].nome}
+        </div>
+        <div style={{ marginTop: 4, fontFamily: FONTE_TEXTO, fontWeight: 500, fontSize: vertical ? 34 : 30, color: COR.suave, whiteSpace: "nowrap", opacity: pergunta }}>
+          {MEDIDORES[k].pergunta}
+        </div>
       </div>
     </div>
   );
@@ -325,22 +315,44 @@ export const EstrategiaEntrega: React.FC = () => {
   const larguraUtil = conteudo.x1 - conteudo.x0;
 
   const g: GeoTrilho = vertical
-    ? { largura: larguraUtil, nos: [0.125, 0.375, 0.625, 0.875].map((p) => p * larguraUtil), no: 100, rotuloLargura: 224, rotuloFonte: 40 }
+    ? { largura: larguraUtil - 40, nos: [0.125, 0.375, 0.625, 0.875].map((p) => p * (larguraUtil - 40)), no: 100, rotuloLargura: 214, rotuloFonte: 40 }
     : { largura: 1600, nos: [170, 590, 1010, 1430], no: 124, rotuloLargura: 440, rotuloFonte: 52 };
 
-  // Horizontal: o trilho domina e depois sobe e recua; vertical: ele fica e os medidores entram abaixo
+  // Painel papel que recebe o trilho e os medidores
+  const painel = Math.min(1, useMola(T.painel, 16));
+  const P = vertical ? { x: conteudo.x0, y: 488, w: larguraUtil, h: conteudo.y1 - 488 } : { x: conteudo.x0, y: 330, w: larguraUtil, h: conteudo.y1 - 330 };
+
+  // Horizontal: o trilho domina o painel e depois sobe e recua; vertical: fica e os medidores entram abaixo
   const recua = vertical ? 0 : interpolate(f, [T.recua, T.recua + 30], [0, 1], { ...clamp, easing: EASE.suave });
   const drift = Math.sin(f / 60) * 1.8;
-  const topoTrilho = vertical ? 530 : interpolate(recua, [0, 1], [470, 332]);
+  const topoTrilho = vertical ? 528 : interpolate(recua, [0, 1], [516, 344]);
   const escala = interpolate(recua, [0, 1], [1, 0.64]);
-  const inclina = vertical ? 12 : interpolate(recua, [0, 1], [14, 20]);
+  const inclina = vertical ? 10 : interpolate(recua, [0, 1], [12, 16]);
   const rotulo = prog(f, T.recua + 8, 18);
-  const xTrilho = vertical ? conteudo.x0 : (fmt.largura - g.largura) / 2;
-  const yRotulo = vertical ? 866 : 518;
-  const yMedidores = vertical ? 924 : 566;
+  const xTrilho = vertical ? conteudo.x0 + 20 : (fmt.largura - g.largura) / 2;
+  const yRotulo = vertical ? 870 : 518;
+  const yMedidores = vertical ? 928 : 558;
 
   return (
     <Cena indice={I}>
+      <div
+        style={{
+          position: "absolute",
+          left: P.x,
+          top: P.y,
+          width: P.w,
+          height: P.h,
+          borderRadius: 28,
+          background: `linear-gradient(170deg, ${COR.branco} 0%, ${COR.papel} 100%)`,
+          boxShadow: "0 40px 90px rgba(2,6,20,0.55)",
+          opacity: painel,
+          translate: `0px ${(1 - painel) * 80}px`,
+          overflow: "hidden",
+        }}
+      >
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: COR.lima, transformOrigin: "50% 100%", scale: `1 ${prog(f, T.painel + 10, 20)}` }} />
+      </div>
+
       <div style={{ position: "absolute", left: conteudo.x0, top: conteudo.y0, width: larguraUtil, display: "flex" }}>
         <TituloCaixa ini={T.titulo} sobre="Estratégia de entrega" titulo="Mostrar o que está sendo *feito*" tamanho={vertical ? 64 : 70} />
       </div>
@@ -354,8 +366,8 @@ export const EstrategiaEntrega: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: 0,
-          width: fmt.largura,
+          left: P.x,
+          width: P.w,
           top: yRotulo,
           display: "flex",
           justifyContent: "center",
@@ -364,18 +376,18 @@ export const EstrategiaEntrega: React.FC = () => {
           opacity: rotulo,
         }}
       >
-        <div style={{ width: (vertical ? 150 : 220) * rotulo, height: 2, background: "linear-gradient(90deg, rgba(201,183,126,0), rgba(201,183,126,0.85))" }} />
-        <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: vertical ? 30 : 26, letterSpacing: 7, color: COR.douradoClaro, textTransform: "uppercase" }}>
+        <div style={{ width: (vertical ? 150 : 220) * rotulo, height: 2, background: "linear-gradient(90deg, rgba(128,107,55,0), rgba(128,107,55,0.8))" }} />
+        <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: vertical ? 30 : 26, letterSpacing: 7, color: COR.douradoEscuro, textTransform: "uppercase" }}>
           A pesquisa mede
         </div>
-        <div style={{ width: (vertical ? 150 : 220) * rotulo, height: 2, background: "linear-gradient(90deg, rgba(201,183,126,0.85), rgba(201,183,126,0))" }} />
+        <div style={{ width: (vertical ? 150 : 220) * rotulo, height: 2, background: "linear-gradient(90deg, rgba(128,107,55,0.8), rgba(128,107,55,0))" }} />
       </div>
 
       <div
         style={{
           position: "absolute",
-          left: conteudo.x0 + (vertical ? 40 : 0),
-          width: larguraUtil - (vertical ? 40 : 0),
+          left: P.x + (vertical ? 48 : 0),
+          width: P.w - (vertical ? 48 : 0),
           top: yMedidores,
           display: "flex",
           flexDirection: vertical ? "column" : "row",

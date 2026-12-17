@@ -2,23 +2,24 @@ import React from "react";
 import { interpolate, random } from "remotion";
 import { clamp, COR, EASE, FONTE_TEXTO, FONTE_TITULO } from "../marca";
 import { cena } from "../roteiro";
-import { Cena, Icone, NomeIcone, prog, Sfx, Titulo, TituloCaixa, useF, useMola } from "../motion/Elementos";
+import { Cena, Icone, NomeIcone, prog, Sfx, TituloCaixa, useF, useMola } from "../motion/Elementos";
 import { useFormato } from "../motion/formato";
 
-// Cena 15 · Inteligência contínua. Um radar grande varre a cidade entre as ondas; cada sinal
-// (Clipping diário, Demandas das secretarias, Votação de 2024 por zona, Grupos focais) acende
-// exatamente quando o feixe passa por ele, no instante em que a voz o nomeia, e entra na lista
-// com um conector. No fim, a regra do documento em destaque sobre o radar esmaecido:
-// "A pesquisa mede o quê. O grupo focal explica o porquê."
+// Cena 15 · Inteligência contínua. Um radar grande (disco claro, tinta navy, feixe lima) varre a
+// cidade entre as ondas; cada sinal (Clipping diário, Demandas das secretarias, Votação de 2024
+// por zona, Grupos focais) acende exatamente quando o feixe passa por ele, no instante em que a
+// voz o nomeia, e entra na lista do painel papel com um conector. No fim, a regra do documento
+// num grande painel claro: "A pesquisa mede o quê. O grupo focal explica o porquê."
 const I = 14;
 const c = cena(I);
 
 const T = {
+  painel: -4,
   titulo: 0,
   radar: 0,
   sinais: [c.p("clipping") - 6, c.p("demandas") - 6, c.p("votação") - 6, c.p("grupos") - 6],
   regra: 165,
-  regra2: 180,
+  regra2: 178,
 };
 
 const SINAIS: { nome: string; icone: NomeIcone; raio: number }[] = [
@@ -60,72 +61,83 @@ const RadarGrande: React.FC<{ g: Geo }> = ({ g }) => {
       <div
         style={{
           position: "absolute",
+          inset: -18,
+          borderRadius: "50%",
+          background: COR.papel,
+          border: `2px solid ${COR.douradoClaro}`,
+          boxShadow: "0 30px 70px rgba(2,6,20,0.5)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
           inset: 0,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(36,55,94,0.75) 0%, rgba(11,21,48,0.9) 70%, rgba(11,21,48,0.95) 100%)",
-          border: `2px solid ${COR.vidroBorda}`,
-          boxShadow: "0 40px 90px rgba(2,6,20,0.55), inset 0 0 80px rgba(2,6,20,0.6)",
+          background: `radial-gradient(circle, ${COR.branco} 0%, ${COR.papel} 70%, #F1EEE2 100%)`,
+          border: `3px solid ${COR.douradoEscuro}`,
         }}
       />
       <svg viewBox={`${-R} ${-R} ${R * 2} ${R * 2}`} width={R * 2} height={R * 2} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        {[0.25, 0.5, 0.75, 1].map((k) => (
-          <circle key={k} r={R * k - 1} fill="none" stroke={COR.douradoClaro} strokeOpacity={k === 1 ? 0.5 : 0.2} strokeWidth={k === 1 ? 2 : 1.4} />
+        {[0.25, 0.5, 0.75].map((k) => (
+          <circle key={k} r={R * k} fill="none" stroke={COR.navy} strokeOpacity={0.16} strokeWidth={1.6} />
         ))}
-        <path d={`M ${-R} 0 H ${R} M 0 ${-R} V ${R}`} stroke={COR.douradoClaro} strokeOpacity={0.14} strokeWidth={1.2} />
+        <path d={`M ${-R} 0 H ${R} M 0 ${-R} V ${R}`} stroke={COR.navy} strokeOpacity={0.1} strokeWidth={1.4} />
         {Array.from({ length: 72 }, (_, i) => {
           const a = (i / 72) * Math.PI * 2;
           const longo = i % 6 === 0;
-          const r1 = R - (longo ? 22 : 12);
+          const r1 = R - (longo ? 24 : 13);
           return (
             <line
               key={i}
               x1={Math.cos(a) * r1}
               y1={Math.sin(a) * r1}
-              x2={Math.cos(a) * (R - 4)}
-              y2={Math.sin(a) * (R - 4)}
-              stroke={COR.douradoClaro}
-              strokeOpacity={longo ? 0.6 : 0.3}
-              strokeWidth={longo ? 2.4 : 1.4}
+              x2={Math.cos(a) * (R - 5)}
+              y2={Math.sin(a) * (R - 5)}
+              stroke={COR.navy}
+              strokeOpacity={longo ? 0.55 : 0.25}
+              strokeWidth={longo ? 2.6 : 1.5}
             />
           );
         })}
-        {/* Pontos de fundo que brilham quando o feixe passa */}
+        {/* Pontos de fundo que escurecem quando o feixe passa */}
         {PONTOS.map((p, i) => {
           const d = atras(feixe, p.ang);
           const b = Math.exp(-d / 50);
           const q = pos(0, 0, p.r * R, p.ang);
-          return <circle key={i} cx={q.x} cy={q.y} r={p.tam} fill={COR.douradoClaro} opacity={0.15 + 0.6 * b} />;
+          return <circle key={i} cx={q.x} cy={q.y} r={p.tam} fill={COR.navy} opacity={0.12 + 0.45 * b} />;
         })}
       </svg>
-      {/* Feixe de varredura */}
+      {/* Feixe de varredura: borda nítida na frente, rastro lima atrás */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           borderRadius: "50%",
-          background: `conic-gradient(from ${feixe}deg, rgba(126,211,33,0.34) 0deg, rgba(126,211,33,0.08) 36deg, rgba(126,211,33,0) 75deg, transparent 360deg)`,
+          background: `conic-gradient(from ${feixe}deg, rgba(126,211,33,0.42) 0deg, rgba(126,211,33,0.1) 36deg, rgba(126,211,33,0) 75deg, transparent 360deg)`,
         }}
       />
       <div
         style={{
           position: "absolute",
-          left: R - 1.5,
+          left: R - 2,
           top: 0,
-          width: 3,
+          width: 4,
           height: R,
           transformOrigin: "50% 100%",
           rotate: `${feixe}deg`,
-          background: `linear-gradient(0deg, rgba(126,211,33,0.2), ${COR.lima})`,
-          boxShadow: "0 0 14px rgba(126,211,33,0.8)",
+          background: `linear-gradient(0deg, rgba(126,211,33,0.3), ${COR.lima})`,
         }}
       />
-      <div style={{ position: "absolute", left: R - 9, top: R - 9, width: 18, height: 18, borderRadius: "50%", background: COR.lima, boxShadow: "0 0 20px rgba(126,211,33,0.9)" }} />
+      <div style={{ position: "absolute", left: R - 11, top: R - 11, width: 22, height: 22, borderRadius: "50%", background: COR.navy, border: `4px solid ${COR.lima}`, boxSizing: "border-box" }} />
       {SINAIS.map((s, k) => (
         <Sinal key={s.nome} k={k} R={R} feixe={feixe} />
       ))}
     </div>
   );
 };
+
+// Mola simples (sem hook) para os sinais
+const molaSimples = (x: number) => (x <= 0 ? 0 : 1 - Math.exp(-x / 5) * Math.cos(x / 4.5));
 
 const Sinal: React.FC<{ k: number; R: number; feixe: number }> = ({ k, R, feixe }) => {
   const f = useF();
@@ -150,33 +162,33 @@ const Sinal: React.FC<{ k: number; R: number; feixe: number }> = ({ k, R, feixe 
           borderRadius: "50%",
           border: `3px solid ${COR.lima}`,
           scale: `${0.4 + 1.6 * Math.min(1, onda)}`,
-          opacity: Math.max(0, 1 - onda) * 0.85,
+          opacity: Math.max(0, 1 - onda),
         }}
       />
       <div
         style={{
           position: "absolute",
-          left: q.x - 13,
-          top: q.y - 13,
-          width: 26,
-          height: 26,
+          left: q.x - 14,
+          top: q.y - 14,
+          width: 28,
+          height: 28,
           borderRadius: "50%",
           background: COR.lima,
-          border: `3px solid ${COR.branco}`,
+          border: `4px solid ${COR.navy}`,
           boxSizing: "border-box",
-          boxShadow: `0 0 ${16 + 30 * brilho}px rgba(126,211,33,${0.6 + 0.4 * brilho})`,
+          boxShadow: `0 0 ${10 + 24 * brilho}px rgba(126,211,33,${0.5 + 0.5 * brilho})`,
           scale: `${m}`,
         }}
       />
       <div
         style={{
           position: "absolute",
-          left: q.x + 18,
-          top: q.y - 34,
+          left: q.x + 20,
+          top: q.y - 36,
           fontFamily: FONTE_TITULO,
           fontWeight: 800,
-          fontSize: 24,
-          color: COR.lima,
+          fontSize: 26,
+          color: COR.navy,
           opacity: m,
         }}
       >
@@ -186,9 +198,6 @@ const Sinal: React.FC<{ k: number; R: number; feixe: number }> = ({ k, R, feixe 
   );
 };
 
-// Mola simples sem hook (usada dentro do mapa de sinais)
-const molaSimples = (x: number) => (x <= 0 ? 0 : 1 - Math.exp(-x / 5) * Math.cos(x / 4.5));
-
 const Item: React.FC<{ k: number; tamanho: number }> = ({ k, tamanho }) => {
   const f = useF();
   const t = T.sinais[k];
@@ -196,29 +205,85 @@ const Item: React.FC<{ k: number; tamanho: number }> = ({ k, tamanho }) => {
   const a = Math.min(1, m);
   const icone = tamanho * 1.7;
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 22, opacity: f < t ? 0 : a, translate: `${(1 - a) * -40}px 0px` }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 20, opacity: f < t ? 0 : a, translate: `${(1 - a) * -40}px 0px` }}>
       <div
         style={{
           width: icone,
           height: icone,
           flex: "none",
           borderRadius: "50%",
-          border: `2.5px solid ${COR.lima}`,
-          background: "rgba(126,211,33,0.12)",
+          background: COR.navy,
+          border: `3px solid ${COR.lima}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: `0 0 ${24 * (1 - prog(f, t + 4, 30))}px rgba(126,211,33,0.7)`,
+          boxShadow: `0 0 ${24 * (1 - prog(f, t + 4, 30))}px rgba(126,211,33,0.8)`,
         }}
       >
         <Icone nome={SINAIS[k].icone} tamanho={icone * 0.52} cor={COR.lima} />
       </div>
-      <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: tamanho * 0.55, letterSpacing: 3, color: COR.douradoClaro }}>
+      <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: tamanho * 0.55, letterSpacing: 3, color: COR.douradoEscuro }}>
         {String(k + 1).padStart(2, "0")}
       </div>
-      <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: tamanho, letterSpacing: -0.5, color: COR.tinta, whiteSpace: "nowrap" }}>
+      <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: tamanho, letterSpacing: -0.5, color: COR.navy, whiteSpace: "nowrap" }}>
         {SINAIS[k].nome}
       </div>
+    </div>
+  );
+};
+
+// Linha da regra: palavras sobem com máscara; a palavra-chave em dourado escuro com sublinhado lima
+const LinhaRegra: React.FC<{ ini: number; texto: string; chave: string; tamanho: number }> = ({ ini, texto, chave, tamanho }) => {
+  const f = useF();
+  const palavras = texto.split(" ");
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        columnGap: tamanho * 0.26,
+        fontFamily: FONTE_TITULO,
+        fontWeight: 800,
+        fontSize: tamanho,
+        lineHeight: 1.08,
+        letterSpacing: -tamanho * 0.02,
+        color: COR.navy,
+      }}
+    >
+      {palavras.map((p, i) => {
+        const a = prog(f, ini + i * 3, 18);
+        const ehChave = p.replace(/[.,]/g, "") === chave;
+        const linha = ehChave ? prog(f, ini + i * 3 + 10, 18) : 0;
+        return (
+          <span key={i} style={{ display: "inline-block", overflow: "hidden", paddingBottom: tamanho * 0.12 }}>
+            <span
+              style={{
+                display: "inline-block",
+                position: "relative",
+                translate: `0px ${(1 - a) * tamanho}px`,
+                opacity: a,
+                color: ehChave ? COR.douradoEscuro : undefined,
+              }}
+            >
+              {p}
+              {ehChave ? (
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    bottom: -tamanho * 0.04,
+                    height: Math.max(5, tamanho * 0.07),
+                    width: `${linha * 100}%`,
+                    background: COR.lima,
+                    borderRadius: 4,
+                  }}
+                />
+              ) : null}
+            </span>
+          </span>
+        );
+      })}
     </div>
   );
 };
@@ -229,13 +294,18 @@ export const InteligenciaContinua: React.FC = () => {
   const { vertical, conteudo } = fmt;
   const larguraUtil = conteudo.x1 - conteudo.x0;
 
-  const g: Geo = vertical ? { cx: fmt.largura / 2, cy: 780, R: 330 } : { cx: 1378, cy: 520, R: 318 };
-  const lista = vertical ? { x: conteudo.x0 + 10, y: 1150, passo: 74, tamanho: 38 } : { x: conteudo.x0, y: 372, passo: 104, tamanho: 40 };
+  const g: Geo = vertical ? { cx: fmt.largura / 2, cy: 764, R: 350 } : { cx: 1410, cy: 548, R: 318 };
+  // Painel papel da lista de sinais
+  const P = vertical
+    ? { x: conteudo.x0, y: 1150, w: larguraUtil, h: conteudo.y1 - 1150 }
+    : { x: conteudo.x0, y: 330, w: 820, h: conteudo.y1 - 330 };
+  const lista = vertical ? { x: P.x + 44, y: P.y + 18, passo: 66, tamanho: 34 } : { x: P.x + 44, y: P.y + 64, passo: 110, tamanho: 38 };
+  const painel = Math.min(1, useMola(T.painel, 16));
 
-  // Na regra final o radar e a lista esmaecem e recuam
+  // Na regra final, o painel claro grande cobre a cena (radar e lista recuam atrás dele)
   const regra = interpolate(f, [T.regra - 8, T.regra + 14], [0, 1], { ...clamp, easing: EASE.suave });
-  const painel = prog(f, T.regra - 4, 18);
-  const xAncora = lista.x + 760;
+  const painelRegra = useMola(T.regra - 6, 15);
+  const xAncora = P.x + P.w;
 
   return (
     <Cena indice={I}>
@@ -243,7 +313,25 @@ export const InteligenciaContinua: React.FC = () => {
         <TituloCaixa ini={T.titulo} sobre="Entre uma onda e outra" titulo="Um *radar* contínuo" tamanho={vertical ? 64 : 70} />
       </div>
 
-      <div style={{ position: "absolute", inset: 0, opacity: 1 - 0.7 * regra, filter: `blur(${4 * regra}px)`, scale: `${1 - 0.04 * regra}` }}>
+      <div style={{ position: "absolute", inset: 0, opacity: 1 - regra, scale: `${1 - 0.04 * regra}` }}>
+        <div
+          style={{
+            position: "absolute",
+            left: P.x,
+            top: P.y,
+            width: P.w,
+            height: P.h,
+            borderRadius: 26,
+            background: `linear-gradient(170deg, ${COR.branco} 0%, ${COR.papel} 100%)`,
+            boxShadow: "0 40px 90px rgba(2,6,20,0.55)",
+            opacity: painel,
+            translate: `${(1 - painel) * -60}px 0px`,
+            overflow: "hidden",
+          }}
+        >
+          <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: COR.lima, transformOrigin: "50% 100%", scale: `1 ${prog(f, T.painel + 10, 20)}` }} />
+        </div>
+
         <RadarGrande g={g} />
 
         {/* Conectores lista → sinal (só no horizontal: a lista fica ao lado do radar) */}
@@ -257,12 +345,12 @@ export const InteligenciaContinua: React.FC = () => {
               }
               const y0 = lista.y + k * lista.passo + lista.tamanho * 0.85;
               const alvo = pos(g.cx, g.cy, s.raio * g.R, anguloSinal(k));
-              const x1 = xAncora + (alvo.x - 16 - xAncora) * d;
+              const x1 = xAncora + (alvo.x - 18 - xAncora) * d;
               const y1 = y0 + (alvo.y - y0) * d;
               return (
                 <g key={s.nome}>
-                  <circle cx={xAncora} cy={y0} r={5} fill={COR.douradoClaro} />
-                  <line x1={xAncora} y1={y0} x2={x1} y2={y1} stroke={COR.douradoClaro} strokeOpacity={0.55} strokeWidth={2} strokeDasharray="6 7" />
+                  <circle cx={xAncora} cy={y0} r={7} fill={COR.lima} stroke={COR.navy} strokeWidth={2} />
+                  <line x1={xAncora} y1={y0} x2={x1} y2={y1} stroke={COR.lima} strokeWidth={3} strokeDasharray="10 8" />
                 </g>
               );
             })}
@@ -276,34 +364,46 @@ export const InteligenciaContinua: React.FC = () => {
         </div>
       </div>
 
-      {/* Regra do documento, em destaque */}
-      {f >= T.regra - 6 ? (
+      {/* Regra do documento, em destaque num painel claro */}
+      {f >= T.regra - 8 ? (
         <div
           style={{
             position: "absolute",
-            left: conteudo.x0 + (vertical ? 0 : 150),
-            width: larguraUtil - (vertical ? 0 : 300),
-            top: vertical ? 650 : 380,
-            padding: vertical ? "56px 40px" : "56px 60px",
+            left: conteudo.x0,
+            width: larguraUtil,
+            top: vertical ? 470 : 330,
+            height: vertical ? conteudo.y1 - 470 : conteudo.y1 - 330,
             boxSizing: "border-box",
+            padding: vertical ? "0 48px" : "0 120px",
             borderRadius: 28,
-            background: "linear-gradient(160deg, rgba(26,42,74,0.92), rgba(11,21,48,0.92))",
-            border: `2px solid ${COR.vidroBorda}`,
+            background: `linear-gradient(170deg, ${COR.branco} 0%, ${COR.papel} 100%)`,
             boxShadow: "0 40px 100px rgba(2,6,20,0.6)",
-            opacity: painel,
-            scale: `${0.94 + 0.06 * painel}`,
+            opacity: Math.min(1, painelRegra * 1.4),
+            translate: `0px ${(1 - Math.min(1, painelRegra)) * 70}px`,
             display: "flex",
             flexDirection: "column",
-            gap: vertical ? 22 : 16,
+            justifyContent: "center",
             alignItems: "center",
+            gap: vertical ? 40 : 26,
+            overflow: "hidden",
           }}
         >
-          <Titulo ini={T.regra} tamanho={vertical ? 64 : 74} alinhar="center">
-            {"A pesquisa mede o *quê.*"}
-          </Titulo>
-          <Titulo ini={T.regra2} tamanho={vertical ? 64 : 74} alinhar="center">
-            {"O grupo focal explica o *porquê.*"}
-          </Titulo>
+          <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 12, background: COR.lima }} />
+          <div
+            style={{
+              fontFamily: FONTE_TEXTO,
+              fontWeight: 700,
+              fontSize: vertical ? 28 : 24,
+              letterSpacing: 7,
+              textTransform: "uppercase",
+              color: COR.douradoEscuro,
+              opacity: prog(f, T.regra, 16),
+            }}
+          >
+            Regra
+          </div>
+          <LinhaRegra ini={T.regra} texto="A pesquisa mede o quê." chave="quê" tamanho={vertical ? 68 : 84} />
+          <LinhaRegra ini={T.regra2} texto="O grupo focal explica o porquê." chave="porquê" tamanho={vertical ? 68 : 84} />
         </div>
       ) : null}
 

@@ -39,31 +39,36 @@ type Layout = {
   baseAoLado: boolean; // rótulo do nó de baixo à direita (longe da legenda)
   intro: { x: number; y: number; w: number };
   frase: { x: number; y: number; w: number; tamanho: number };
+  painel: { x: number; y: number; w: number; h: number }; // painel claro do anel
+  cartao?: { x: number; y: number; w: number; h: number }; // cartão claro da regra (horizontal)
 };
 
 const layout = (F: Formato): Layout =>
   F.vertical
     ? {
         cx: 540,
-        cy: 872,
+        cy: 900,
         r: 214,
         no: 86,
         rotulo: 38,
         lateralAbaixo: false,
         baseAoLado: false,
         intro: { x: F.conteudo.x0, y: 440, w: F.conteudo.x1 - F.conteudo.x0 },
-        frase: { x: F.conteudo.x0, y: 1236, w: F.conteudo.x1 - F.conteudo.x0, tamanho: 70 },
+        frase: { x: F.conteudo.x0 + 44, y: 1240, w: F.conteudo.x1 - F.conteudo.x0 - 88, tamanho: 62 },
+        painel: { x: F.conteudo.x0, y: 548, w: F.conteudo.x1 - F.conteudo.x0, h: 892 },
       }
     : {
         cx: 1330,
-        cy: 490,
-        r: 222,
+        cy: 506,
+        r: 210,
         no: 88,
         rotulo: 44,
         lateralAbaixo: false,
         baseAoLado: false,
         intro: { x: F.conteudo.x0, y: 356, w: 640 },
-        frase: { x: F.conteudo.x0, y: 500, w: 700, tamanho: 76 },
+        frase: { x: F.conteudo.x0 + 44, y: 500, w: 640, tamanho: 68 },
+        painel: { x: 846, y: 150, w: F.conteudo.x1 - 14 - 846, h: 712 },
+        cartao: { x: F.conteudo.x0, y: 466, w: 724, h: 296 },
       };
 
 // Fração do arco: chega a cada nó quando a voz diz o verbo e fecha depois de "provar"
@@ -91,7 +96,7 @@ const Anel: React.FC<{ L: Layout }> = ({ L }) => {
       style={{ position: "absolute", left: L.cx - c, top: L.cy - c, overflow: "visible" }}
     >
       {/* trilho */}
-      <circle cx={c} cy={c} r={L.r} fill="none" stroke="rgba(201,183,126,0.22)" strokeWidth={10} opacity={surge} />
+      <circle cx={c} cy={c} r={L.r} fill="none" stroke="rgba(26,42,74,0.1)" strokeWidth={10} opacity={surge} />
       {/* 90 marcas, uma por dia */}
       {Array.from({ length: 90 }, (_, k) => {
         const fr = k / 90;
@@ -107,8 +112,8 @@ const Anel: React.FC<{ L: Layout }> = ({ L }) => {
             y1={c + r1 * Math.sin(a)}
             x2={c + r2 * Math.cos(a)}
             y2={c + r2 * Math.sin(a)}
-            stroke={acesa ? COR.lima : COR.douradoClaro}
-            strokeOpacity={acesa ? 0.95 : 0.45}
+            stroke={acesa ? COR.lima : COR.douradoEscuro}
+            strokeOpacity={acesa ? 1 : 0.45}
             strokeWidth={k % 15 === 0 ? 3 : 2}
             strokeLinecap="round"
           />
@@ -125,7 +130,7 @@ const Anel: React.FC<{ L: Layout }> = ({ L }) => {
         strokeLinecap="round"
         strokeDasharray={`${circ * arco} ${circ}`}
         transform={`rotate(-90 ${c} ${c})`}
-        style={{ filter: "drop-shadow(0 0 12px rgba(126,211,33,0.6))" }}
+        style={{ filter: "drop-shadow(0 3px 8px rgba(126,211,33,0.45))" }}
       />
       {/* cometa que segue girando depois que o ciclo fecha */}
       {cometa > 0 ? (
@@ -138,7 +143,7 @@ const Anel: React.FC<{ L: Layout }> = ({ L }) => {
                 cx={c + L.r * Math.cos(a)}
                 cy={c + L.r * Math.sin(a)}
                 r={9 - i * 1.3}
-                fill={COR.branco}
+                fill={COR.navy}
                 opacity={1 - i * 0.16}
               />
             );
@@ -179,16 +184,16 @@ const No: React.FC<{ L: Layout; k: number }> = ({ L, k }) => {
           borderRadius: "50%",
           scale: `${(0.6 + 0.4 * vaga) * (1 + 0.12 * acende * (1 - pulso))}`,
           opacity: vaga,
-          background: acende > 0.5 ? COR.lima : COR.navyProfundo,
-          border: `3px solid ${acende > 0.5 ? COR.lima : COR.douradoClaro}`,
-          boxShadow: `0 0 ${40 * acende}px rgba(126,211,33,${0.6 * acende}), 0 14px 30px rgba(2,6,20,0.5)`,
+          background: acende > 0.5 ? COR.lima : COR.branco,
+          border: `3px solid ${acende > 0.5 ? COR.lima : COR.douradoEscuro}`,
+          boxShadow: `0 0 ${30 * acende}px rgba(126,211,33,${0.5 * acende}), 0 10px 22px rgba(11,21,48,0.18)`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           fontFamily: FONTE_TITULO,
           fontWeight: 800,
           fontSize: d * 0.42,
-          color: acende > 0.5 ? COR.navyProfundo : COR.douradoClaro,
+          color: acende > 0.5 ? COR.navyProfundo : COR.douradoEscuro,
         }}
       >
         {k + 1}
@@ -216,8 +221,8 @@ const No: React.FC<{ L: Layout; k: number }> = ({ L, k }) => {
           fontSize: L.rotulo,
           letterSpacing: -0.5,
           whiteSpace: "nowrap",
-          color: acende > 0.5 ? COR.tinta : COR.tintaSuave,
-          opacity: 0.35 * vaga + 0.65 * acende,
+          color: acende > 0.5 ? COR.navy : COR.suave,
+          opacity: 0.45 * vaga + 0.55 * acende,
         }}
       >
         {NOS[k].nome}
@@ -231,7 +236,7 @@ const Frase: React.FC<{ L: Layout }> = ({ L }) => {
   const f = useF();
   const palavras = ["Relatório", "sem", "plano", "é", "planilha."];
   const t = L.frase.tamanho;
-  const regra = prog(f, M.frase[0] - 6, 16);
+  const regra = prog(f, M.frase[0] - 2, 14);
   return (
     <div style={{ position: "absolute", left: L.frase.x, top: L.frase.y, width: L.frase.w }}>
       <div
@@ -243,7 +248,7 @@ const Frase: React.FC<{ L: Layout }> = ({ L }) => {
           fontWeight: 700,
           fontSize: 22,
           letterSpacing: 6,
-          color: COR.douradoClaro,
+          color: COR.douradoEscuro,
           opacity: regra,
           marginBottom: 14,
         }}
@@ -275,7 +280,7 @@ const Frase: React.FC<{ L: Layout }> = ({ L }) => {
                   position: "relative",
                   translate: `0px ${(1 - a) * t}px`,
                   opacity: a,
-                  color: chave ? COR.douradoClaro : COR.tinta,
+                  color: chave ? COR.douradoEscuro : COR.navy,
                 }}
               >
                 {w}
@@ -307,9 +312,11 @@ export const Metodo: React.FC = () => {
   const L = layout(F);
   const assenta = interpolate(f, [0, 50], [0, 1], { ...clamp, easing: EASE.entrada });
   const deriva = Math.sin(f / 70);
-  const rx = 30 * (1 - assenta) + 12 + deriva * 1.5;
-  const ry = (F.vertical ? 0 : -16) * (1 - assenta) + (F.vertical ? 0 : -8) + deriva * 2;
+  const rx = 30 * (1 - assenta) + (F.vertical ? 5 : 8) + deriva * 1.2;
+  const ry = (F.vertical ? 0 : -16) * (1 - assenta) + (F.vertical ? 0 : -5) + deriva * 1.5;
   const centro = prog(f, M.conta, 14);
+  const painel = prog(f, M.marcas - 10, 20);
+  const cartao = prog(f, M.frase[0] - 4, 14);
   const intro = prog(f, M.intro, 18);
   // a introdução cede lugar à regra no horizontal (mesma coluna)
   const introSai = F.vertical ? 1 : interpolate(f, [M.frase[0] - 10, M.frase[0]], [1, 0.35], clamp);
@@ -326,6 +333,20 @@ export const Metodo: React.FC = () => {
             transformOrigin: `${L.cx}px ${L.cy}px`,
           }}
         >
+          <div
+            style={{
+              position: "absolute",
+              left: L.painel.x,
+              top: L.painel.y,
+              width: L.painel.w,
+              height: L.painel.h,
+              borderRadius: 28,
+              background: `radial-gradient(ellipse at 50% 40%, ${COR.branco} 0%, ${COR.papel} 100%)`,
+              boxShadow: "0 40px 90px rgba(2,6,20,0.55)",
+              opacity: painel,
+              transform: `translateY(${(1 - painel) * 60}px)`,
+            }}
+          />
           <Anel L={L} />
           {NOS.map((_, k) => (
             <No key={k} L={L} k={k} />
@@ -348,9 +369,9 @@ export const Metodo: React.FC = () => {
               ini={M.conta}
               valor={90}
               dur={26}
-              style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: 150, lineHeight: 0.95, color: COR.douradoClaro, letterSpacing: -4 }}
+              style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: 150, lineHeight: 0.95, color: COR.navy, letterSpacing: -4 }}
             />
-            <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 26, letterSpacing: 10, color: COR.tinta, marginTop: 6, paddingLeft: 10 }}>
+            <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 26, letterSpacing: 10, color: COR.douradoEscuro, marginTop: 6, paddingLeft: 10 }}>
               DIAS
             </div>
           </div>
@@ -374,6 +395,24 @@ export const Metodo: React.FC = () => {
       >
         Cada onda fecha um ciclo. A pesquisa só vale quando muda uma <span style={{ color: COR.lima, fontWeight: 700 }}>decisão</span>.
       </div>
+      {L.cartao ? (
+        <div
+          style={{
+            position: "absolute",
+            left: L.cartao.x,
+            top: L.cartao.y,
+            width: L.cartao.w,
+            height: L.cartao.h,
+            borderRadius: 26,
+            background: COR.branco,
+            borderLeft: `12px solid ${COR.lima}`,
+            boxShadow: "0 34px 70px rgba(2,6,20,0.55)",
+            opacity: cartao,
+            transform: `perspective(1400px) rotateY(${(1 - cartao) * 30}deg) translateX(${(1 - cartao) * -40}px)`,
+            transformOrigin: "0% 50%",
+          }}
+        />
+      ) : null}
       <Frase L={L} />
 
       <div style={{ position: "absolute", left: F.margem, top: F.conteudo.y0, maxWidth: F.conteudo.x1 - F.margem }}>

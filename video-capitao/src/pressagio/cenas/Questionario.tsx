@@ -59,42 +59,46 @@ const FRENTES: { nome: string; celulas: string[] }[] = [
 
 const grade = (fmt: Formato) => {
   if (fmt.vertical) {
-    const x0 = fmt.conteudo.x0;
-    const rotulo = 236;
+    const pad = 22;
+    const x0 = fmt.conteudo.x0 + pad;
+    const largura = fmt.conteudo.x1 - fmt.conteudo.x0 - 2 * pad;
+    const rotulo = 222;
     const gap = 8;
-    const col = (fmt.conteudo.x1 - x0 - rotulo - gap * 4) / 4;
     return {
+      pad,
       x0,
       rotulo,
       gap,
-      col,
-      topo: 440,
+      col: (largura - rotulo - gap * 4) / 4,
+      topo: 442,
       cab: 96,
-      linha: 136,
+      linha: 132,
       vgap: 12,
       fonteRotulo: 26,
       fonteCelula: 22,
       tituloTam: 58,
-      largura: fmt.conteudo.x1 - x0,
+      largura,
     };
   }
-  const x0 = fmt.conteudo.x0;
-  const rotulo = 400;
+  const pad = 30;
+  const x0 = fmt.conteudo.x0 + pad;
+  const largura = fmt.conteudo.x1 - fmt.conteudo.x0 - 2 * pad;
+  const rotulo = 384;
   const gap = 10;
-  const col = (fmt.conteudo.x1 - x0 - rotulo - gap * 4) / 4;
   return {
+    pad,
     x0,
     rotulo,
     gap,
-    col,
-    topo: 326,
-    cab: 74,
-    linha: 68,
+    col: (largura - rotulo - gap * 4) / 4,
+    topo: 346,
+    cab: 66,
+    linha: 62,
     vgap: 8,
     fonteRotulo: 26,
     fonteCelula: 24,
     tituloTam: 64,
-    largura: fmt.conteudo.x1 - x0,
+    largura,
   };
 };
 type Grade = ReturnType<typeof grade>;
@@ -110,10 +114,10 @@ const Celula: React.FC<{ g: Grade; j: number; r: number; texto: string }> = ({ g
   const nucleo = r === NUCLEO ? prog(f, T.nucleo + j * 5, 14) : 0;
   const peso = r === NUCLEO ? 0.9 : j === 0 ? 1 : (PESO[texto] ?? 0.6);
   const flash = interpolate(f, [ini, ini + 6, ini + 26], [0, 1, 0], clamp);
-  const fundo =
-    nucleo > 0
-      ? `rgba(126,211,33,${0.2 + 0.8 * nucleo})`
-      : `linear-gradient(160deg, rgba(201,183,126,${(0.05 + 0.2 * peso) * acende + 0.3 * flash}), rgba(36,55,94,${0.35 + 0.4 * acende}))`;
+  // Sobre o painel claro: célula vazia é só um contorno; acesa vira cartão branco (ou dourado
+  // claro quando o rótulo pesa mais, azul claro na coluna da linha de base) que sobe em Z
+  const corAcesa = j === 0 ? COR.azulClaro : peso >= 0.8 ? COR.douradoFundo : COR.branco;
+  const fundo = nucleo > 0 ? `rgba(126,211,33,${0.25 + 0.75 * nucleo})` : acende > 0 ? corAcesa : "rgba(26,42,74,0.03)";
   return (
     <div
       style={{
@@ -124,9 +128,14 @@ const Celula: React.FC<{ g: Grade; j: number; r: number; texto: string }> = ({ g
         height: g.linha,
         boxSizing: "border-box",
         borderRadius: 12,
-        border: `1.5px solid ${nucleo > 0.5 ? COR.lima : `rgba(201,183,126,${0.16 + 0.5 * peso * acende})`}`,
+        border: nucleo > 0.5 ? `2px solid ${COR.lima}` : acende > 0 ? `1.5px solid rgba(26,42,74,${0.12 + 0.3 * peso})` : "1.5px dashed rgba(26,42,74,0.16)",
         background: fundo,
-        boxShadow: nucleo > 0 ? `0 0 ${26 * nucleo}px rgba(126,211,33,0.45)` : acende > 0 ? `0 10px 24px rgba(2,6,20,${0.4 * acende})` : undefined,
+        boxShadow:
+          nucleo > 0
+            ? `0 0 ${24 * nucleo}px rgba(126,211,33,0.55)`
+            : acende > 0
+              ? `0 ${10 * acende}px ${22 * acende}px rgba(26,42,74,${0.16 * acende}), 0 0 0 ${4 * flash}px rgba(126,211,33,${0.6 * flash})`
+              : undefined,
         transform: `translateZ(${18 * acende + 14 * nucleo}px)`,
         display: "flex",
         alignItems: "center",
@@ -136,7 +145,7 @@ const Celula: React.FC<{ g: Grade; j: number; r: number; texto: string }> = ({ g
         overflow: "hidden",
       }}
     >
-      {/* Peso do rótulo: barra dourada na base da célula */}
+      {/* Peso do rótulo: barra na base da célula */}
       <div
         style={{
           position: "absolute",
@@ -144,8 +153,8 @@ const Celula: React.FC<{ g: Grade; j: number; r: number; texto: string }> = ({ g
           bottom: 0,
           height: 4,
           width: `${peso * acende * (1 - nucleo) * 100}%`,
-          background: COR.douradoClaro,
-          opacity: 0.85,
+          background: j === 0 ? COR.navy : COR.douradoEscuro,
+          opacity: 0.8,
         }}
       />
       <span
@@ -154,8 +163,8 @@ const Celula: React.FC<{ g: Grade; j: number; r: number; texto: string }> = ({ g
           fontWeight: 700,
           fontSize: g.fonteCelula,
           lineHeight: 1.15,
-          color: nucleo > 0.5 ? COR.navyProfundo : COR.tinta,
-          opacity: acende * (0.6 + 0.4 * peso),
+          color: nucleo > 0.5 ? COR.navyProfundo : COR.navy,
+          opacity: acende * (0.7 + 0.3 * peso),
           translate: `0px ${(1 - acende) * 10}px`,
         }}
       >
@@ -183,9 +192,9 @@ const Arcos: React.FC<{ g: Grade }> = ({ g }) => {
         const desenha = prog(f, T.comparar + (j - 1) * 5, 22);
         return (
           <g key={j} opacity={desenha > 0 ? 1 : 0}>
-            <path d={d} fill="none" stroke={COR.lima} strokeOpacity={0.35} strokeWidth={10} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - desenha} style={{ filter: "blur(4px)" }} />
-            <path d={d} fill="none" stroke={COR.lima} strokeWidth={3.5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - desenha} />
-            <circle cx={x1 + 14} cy={y + 2} r={7} fill={COR.lima} opacity={interpolate(desenha, [0.85, 1], [0, 1], clamp)} />
+            <path d={d} fill="none" stroke={COR.navy} strokeOpacity={0.18} strokeWidth={9} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - desenha} style={{ filter: "blur(3px)" }} />
+            <path d={d} fill="none" stroke={COR.lima} strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - desenha} />
+            <circle cx={x1 + 14} cy={y + 2} r={8} fill={COR.lima} stroke={COR.navy} strokeWidth={2.5} opacity={interpolate(desenha, [0.85, 1], [0, 1], clamp)} />
           </g>
         );
       })}
@@ -201,6 +210,7 @@ export const Questionario: React.FC = () => {
   const desliza = interpolate(f, [-6, 240], [fmt.vertical ? -4 : -5, fmt.vertical ? 2 : 3], clamp);
   const foco = prog(f, T.nucleo, 14) * (1 - prog(f, T.volta, 30));
   const altura = g.cab + 6 * (g.linha + g.vgap);
+  const painel = prog(f, -6, 22);
   return (
     <Cena indice={I}>
       <TituloCaixa
@@ -220,11 +230,29 @@ export const Questionario: React.FC = () => {
             transform: `rotateX(${giro}deg) rotateY(${desliza}deg)`,
           }}
         >
+          {/* Painel branco da matriz, inclinado junto com ela */}
+          <div
+            style={{
+              position: "absolute",
+              left: -g.pad,
+              top: -g.pad,
+              width: g.largura + 2 * g.pad,
+              height: altura + 2 * g.pad,
+              borderRadius: 26,
+              background: `linear-gradient(170deg, ${COR.branco} 0%, ${COR.papel} 100%)`,
+              boxShadow: "0 40px 90px rgba(2,6,20,0.55)",
+              opacity: painel,
+              transform: `translateZ(${-60 * (1 - painel)}px)`,
+              overflow: "hidden",
+            }}
+          >
+            <div style={{ position: "absolute", left: 0, top: 30, width: 8, height: 80, borderRadius: "0 4px 4px 0", background: COR.lima }} />
+          </div>
           {/* Cabeçalho das ondas */}
           {ONDAS.map((o, j) => {
             const a = prog(f, T.cabecalho + j * 4, 16);
             const aceso = j === 0 ? prog(f, T.onda1, 12) : prog(f, T.foco + (j - 1) * 10, 12);
-            const cor = j === 0 ? COR.lima : COR.douradoClaro;
+            const cor = j === 0 ? COR.lima : COR.douradoEscuro;
             return (
               <div
                 key={o.nome}
@@ -242,14 +270,13 @@ export const Questionario: React.FC = () => {
                   opacity: a,
                   translate: `0px ${(1 - a) * -20}px`,
                   borderBottom: `4px solid ${cor}`,
-                  borderBottomColor: aceso > 0 ? cor : "rgba(201,183,126,0.25)",
-                  boxShadow: aceso > 0 ? `0 12px 24px -14px ${cor}` : undefined,
+                  borderBottomColor: aceso > 0 ? cor : "rgba(26,42,74,0.15)",
                 }}
               >
-                <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: fmt.vertical ? 30 : 30, lineHeight: 1, color: aceso > 0 ? cor : COR.tinta }}>
+                <div style={{ fontFamily: FONTE_TITULO, fontWeight: 800, fontSize: fmt.vertical ? 30 : 30, lineHeight: 1, color: COR.navy }}>
                   {o.nome}
                 </div>
-                <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: COR.tintaSuave }}>
+                <div style={{ fontFamily: FONTE_TEXTO, fontWeight: 700, fontSize: 22, letterSpacing: 3, textTransform: "uppercase", color: COR.suave }}>
                   {o.quando}
                 </div>
               </div>
@@ -278,14 +305,14 @@ export const Questionario: React.FC = () => {
                     translate: `${(1 - a) * -40}px 0px`,
                   }}
                 >
-                  <div style={{ width: 6, alignSelf: "stretch", margin: "10px 0", borderRadius: 3, background: nucleo > 0 ? COR.lima : COR.douradoClaro, opacity: 0.5 + 0.5 * nucleo }} />
+                  <div style={{ width: 6, alignSelf: "stretch", margin: "10px 0", borderRadius: 3, background: nucleo > 0 ? COR.lima : COR.douradoEscuro, opacity: 0.6 + 0.4 * nucleo }} />
                   <div
                     style={{
                       fontFamily: FONTE_TITULO,
                       fontWeight: 800,
                       fontSize: g.fonteRotulo,
                       lineHeight: 1.15,
-                      color: nucleo > 0.5 ? COR.lima : COR.tinta,
+                      color: COR.navy,
                     }}
                   >
                     {fr.nome}
@@ -311,7 +338,7 @@ export const Questionario: React.FC = () => {
                   top: yLin(g, NUCLEO) - 10,
                   width: 240,
                   height: g.linha + 20,
-                  background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0))",
+                  background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.8), rgba(255,255,255,0))",
                   transform: "translateZ(50px)",
                 }}
               />
