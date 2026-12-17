@@ -1,8 +1,7 @@
 import React from "react";
 import { interpolate } from "remotion";
 import { clamp, COR, EASE, FONTE_TEXTO, FONTE_TITULO } from "../marca";
-import { Cena, Etiqueta, prog, Sfx, TituloCaixa, useF, useMola } from "../motion/Elementos";
-import { Pilula } from "../ui";
+import { Cena, Etiqueta, prog, Selo, Sfx, TituloCaixa, useF, useMola } from "../motion/Elementos";
 import { useFormato } from "../motion/formato";
 import { cena } from "../roteiro";
 
@@ -56,12 +55,13 @@ const Painel: React.FC<{
           gap: vertical ? 34 : 22,
           padding: vertical ? "26px 34px" : "30px 34px 34px",
           borderRadius: 26,
-          background: COR.papel,
-          border: `${destaque > 0 ? 4 : 2}px solid ${destaque > 0 ? `rgba(126,211,33,${0.5 + 0.5 * destaque})` : COR.borda}`,
-          boxShadow: `0 34px 70px rgba(2,6,20,0.55)${destaque > 0 ? `, 0 0 ${60 * destaque}px rgba(126,211,33,${0.4 * destaque})` : ""}`,
-          opacity: a,
-          transform: `translateY(${(1 - m) * 120}px) rotateX(${(1 - m) * 28}deg) translateZ(${(1 - m) * -200 - (1 - foco) * 120}px)`,
+          background: "linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.025))",
+          border: `2px solid ${destaque > 0 ? `rgba(126,211,33,${0.4 + 0.6 * destaque})` : COR.vidroBorda}`,
+          boxShadow: `0 34px 70px rgba(2,6,20,0.5)${destaque > 0 ? `, 0 0 ${50 * destaque}px rgba(126,211,33,${0.28 * destaque})` : ""}`,
+          opacity: a * (0.5 + 0.5 * foco),
+          transform: `translateY(${(1 - m) * 120}px) rotateX(${(1 - m) * 28}deg) translateZ(${(1 - m) * -200 - (1 - foco) * 60}px)`,
           transformOrigin: "50% 100%",
+          filter: foco < 0.99 ? `saturate(${0.6 + 0.4 * foco})` : undefined,
         }}
       >
         <div
@@ -73,8 +73,6 @@ const Painel: React.FC<{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: COR.azulClaro,
-            borderRadius: 18,
           }}
         >
           {grafico}
@@ -87,7 +85,7 @@ const Painel: React.FC<{
               fontWeight: 800,
               fontSize: vertical ? 42 : 38,
               lineHeight: 1.1,
-              color: COR.navy,
+              color: COR.tinta,
               opacity: texto,
               translate: `0px ${(1 - texto) * 18}px`,
             }}
@@ -95,22 +93,10 @@ const Painel: React.FC<{
             {titulo}
           </div>
           {sub ? (
-            <div style={{ fontFamily: FONTE_TEXTO, fontSize: vertical ? 32 : 30, color: COR.suave, opacity: e(f, ini + 16, 18) }}>{sub}</div>
+            <div style={{ fontFamily: FONTE_TEXTO, fontSize: vertical ? 32 : 30, color: COR.tintaSuave, opacity: e(f, ini + 16, 18) }}>{sub}</div>
           ) : null}
         </div>
       </div>
-    </div>
-  );
-};
-
-// Selo claro (sobre o painel branco), como no documento
-const SeloClaro: React.FC<{ ini: number; tipo: "fato" | "int"; texto: string }> = ({ ini, tipo, texto }) => {
-  const a = e(useF(), ini, 14);
-  return (
-    <div style={{ opacity: a, scale: `${0.85 + 0.15 * a}`, transformOrigin: "0% 50%", alignSelf: "flex-start" }}>
-      <Pilula tipo={tipo} tamanho={20}>
-        {texto}
-      </Pilula>
     </div>
   );
 };
@@ -130,8 +116,7 @@ const Documento: React.FC<{ escala: number }> = ({ escala }) => {
           height: 248 * escala,
           background: COR.papel,
           borderRadius: 10 * escala,
-          boxShadow: "0 18px 34px rgba(26,42,74,0.28)",
-          border: `1.5px solid ${COR.borda}`,
+          boxShadow: "0 24px 40px rgba(2,6,20,0.55)",
           transform: `rotateY(${18 + giro}deg) rotateZ(-4deg)`,
           padding: 18 * escala,
           boxSizing: "border-box",
@@ -181,10 +166,10 @@ const Documento: React.FC<{ escala: number }> = ({ escala }) => {
               border: `${3 * escala}px solid ${COR.alerta}`,
               borderRadius: 8 * escala,
               padding: `${4 * escala}px ${14 * escala}px`,
-              background: COR.branco,
+              background: "rgba(11,21,48,0.82)",
               opacity: a,
               scale: `${1.8 - 0.8 * a}`,
-              boxShadow: `0 6px 14px rgba(26,42,74,0.18), 0 0 ${26 * brilho}px rgba(224,121,91,${0.6 * brilho})`,
+              boxShadow: `0 0 ${26 * brilho}px rgba(224,121,91,${0.6 * brilho})`,
             }}
           >
             {t}
@@ -203,11 +188,11 @@ const Medidor: React.FC<{ escala: number }> = ({ escala }) => {
   const L = 300 * escala;
   return (
     <svg viewBox="-160 -150 320 175" width={L} height={(L * 175) / 320} style={{ overflow: "visible" }}>
-      <path d="M-130 0 A130 130 0 0 1 130 0" fill="none" stroke={COR.borda} strokeWidth={14} strokeLinecap="round" />
+      <path d="M-130 0 A130 130 0 0 1 130 0" fill="none" stroke={COR.vidroBorda} strokeWidth={14} strokeLinecap="round" />
       <path
         d="M-130 0 A130 130 0 0 1 130 0"
         fill="none"
-        stroke={COR.douradoEscuro}
+        stroke={COR.douradoClaro}
         strokeWidth={3}
         strokeDasharray="3 13"
         pathLength={408}
@@ -223,16 +208,16 @@ const Medidor: React.FC<{ escala: number }> = ({ escala }) => {
             y1={-Math.sin(t) * 104}
             x2={Math.cos(t) * 116}
             y2={-Math.sin(t) * 116}
-            stroke={COR.suave}
+            stroke={COR.tintaSuave}
             strokeWidth={2}
-            opacity={0.6 * a}
+            opacity={0.5 * a}
           />
         );
       })}
       <g transform={`rotate(${angulo})`} opacity={0.45 + 0.4 * a}>
-        <line x1={0} y1={0} x2={0} y2={-104} stroke={COR.navy} strokeWidth={4} strokeLinecap="round" strokeDasharray="10 7" />
+        <line x1={0} y1={0} x2={0} y2={-104} stroke={COR.tinta} strokeWidth={4} strokeLinecap="round" strokeDasharray="10 7" />
       </g>
-      <circle r={10} fill={COR.navy} />
+      <circle r={10} fill={COR.douradoClaro} />
       <text
         x={0}
         y={-36}
@@ -240,7 +225,7 @@ const Medidor: React.FC<{ escala: number }> = ({ escala }) => {
         fontFamily={FONTE_TITULO}
         fontWeight={800}
         fontSize={84}
-        fill={COR.douradoEscuro}
+        fill={COR.douradoClaro}
         opacity={e(f, T.medidor + 14, 18)}
       >
         ?
@@ -261,11 +246,11 @@ const LinhaDeBase: React.FC<{ escala: number }> = ({ escala }) => {
   const y0 = 120;
   return (
     <svg viewBox={`0 0 ${W} 200`} width={W * escala} height={200 * escala} style={{ overflow: "visible" }}>
-      <line x1={20} y1={20} x2={20} y2={175} stroke={COR.suave} strokeWidth={2} opacity={0.7 * eixo} />
-      <line x1={20} y1={175} x2={20 + 370 * eixo} y2={175} stroke={COR.suave} strokeWidth={2} opacity={0.7} />
+      <line x1={20} y1={20} x2={20} y2={175} stroke={COR.douradoClaro} strokeWidth={2} opacity={0.6 * eixo} />
+      <line x1={20} y1={175} x2={20 + 370 * eixo} y2={175} stroke={COR.douradoClaro} strokeWidth={2} opacity={0.6} />
       {xs.map((x, i) => (
         <g key={x} opacity={eixo}>
-          <line x1={x} y1={30} x2={x} y2={175} stroke={COR.suave} strokeWidth={1.5} strokeDasharray="4 8" opacity={i === 0 ? 0.8 : 0.4} />
+          <line x1={x} y1={30} x2={x} y2={175} stroke={COR.tintaSuave} strokeWidth={1.5} strokeDasharray="4 8" opacity={i === 0 ? 0.7 : 0.35} />
           <text
             x={x}
             y={198}
@@ -274,7 +259,7 @@ const LinhaDeBase: React.FC<{ escala: number }> = ({ escala }) => {
             fontWeight={700}
             fontSize={22}
             letterSpacing={1}
-            fill={i === 0 ? COR.navy : COR.suave}
+            fill={i === 0 ? COR.lima : COR.tintaSuave}
           >
             {i === 0 ? "ONDA 1" : `${i + 1}`}
           </text>
@@ -290,11 +275,11 @@ const LinhaDeBase: React.FC<{ escala: number }> = ({ escala }) => {
         strokeLinecap="round"
         style={{ filter: "drop-shadow(0 0 8px rgba(126,211,33,0.7))" }}
       />
-      <text x={xs[0] + 14} y={y0 - 18} fontFamily={FONTE_TEXTO} fontWeight={700} fontSize={20} letterSpacing={2} fill={COR.navy} opacity={e(f, T.linha + 10, 16)}>
+      <text x={xs[0] + 14} y={y0 - 18} fontFamily={FONTE_TEXTO} fontWeight={700} fontSize={20} letterSpacing={2} fill={COR.lima} opacity={e(f, T.linha + 10, 16)}>
         LINHA DE BASE
       </text>
       {f > T.ondaUm ? <circle cx={xs[0]} cy={y0} r={12 + pulso * 26} fill="none" stroke={COR.lima} strokeWidth={2} opacity={(1 - pulso) * 0.8} /> : null}
-      <circle cx={xs[0]} cy={y0} r={12 * ponto} fill={COR.lima} stroke={COR.navy} strokeWidth={3 * ponto} />
+      <circle cx={xs[0]} cy={y0} r={12 * ponto} fill={COR.lima} />
     </svg>
   );
 };
@@ -347,7 +332,7 @@ const Conteudo: React.FC = () => {
           largura={painelL}
           altura={painelA}
           grafico={<Documento escala={escala} />}
-          topo={<SeloClaro ini={T.doc + 8} tipo="fato" texto="Fato" />}
+          topo={<Selo ini={T.doc + 8} tipo="fato" tamanho={20} />}
           titulo="Uma pesquisa que não é nossa"
         />
         <Painel
@@ -357,7 +342,7 @@ const Conteudo: React.FC = () => {
           largura={painelL}
           altura={painelA}
           grafico={<Medidor escala={escala} />}
-          topo={<SeloClaro ini={T.medidor + 8} tipo="int" texto="Interpretação" />}
+          topo={<Selo ini={T.medidor + 8} tipo="int" tamanho={20} />}
           titulo="Rejeição sentida"
           sub="Ninguém mediu"
         />
